@@ -19,6 +19,11 @@ The complete RL grammar (Profiles §6.3) keeps
 
 whereas EL and QL say "does not support anonymous individuals" and set
 `Individual := NamedIndividual` (Profiles §2.2.1, §3.2.1).
+`FunctionalObjectProperty` is an RL axiom as in the structural specification
+(Profiles §4.2.5, "OWL 2 RL axioms about property expressions are as in the
+structural specification"); the fragment has no property chains or transitive
+properties, so every object property is simple and the global restriction on
+functional properties (Structural Spec §11.2) holds.
 https://www.w3.org/TR/owl2-profiles/
 -/
 
@@ -29,11 +34,12 @@ namespace OwlRlPr1
 /-- IRIs that an ontology may use as entity names. The reserved RDF, RDFS and
 OWL vocabulary lives in a separate type (`Reserved`, in `RDF.lean`), so no
 entity name can collide with it. `C`, `dp`, `op`, `a`, `b`, `n` are the names
-the examples use; `other k` is an unbounded supply of further IRIs, so an
+the examples use (`c`, `d` and `f` are the extra names of the third
+example); `other k` is an unbounded supply of further IRIs, so an
 interpretation must interpret infinitely many names, not only the mentioned
 ones. -/
 inductive IRI where
-  | C | dp | op | a | b | n
+  | C | dp | op | a | b | n | c | d | f
   | other (k : Nat)
   deriving DecidableEq, Repr
 
@@ -66,6 +72,7 @@ inductive Axiom where
   | declAnnotationProperty (p : IRI)
   | declNamedIndividual (i : IRI)
   | hasKey (c : IRI) (ops dps : List IRI)
+  | functionalObjectProperty (p : IRI)
   | classAssertion (c : IRI) (x : Individual)
   | objectPropertyAssertion (p : IRI) (x y : Individual)
   | dataPropertyAssertion (p : IRI) (x : Individual) (v : Lit)
@@ -98,6 +105,7 @@ def Axiom.uses : Axiom → List (IRI × Kind)
   | .declNamedIndividual i => [(i, .individual)]
   | .hasKey c ops dps =>
       (c, .cls) :: (ops.map fun p => (p, .objectProperty)) ++ (dps.map fun p => (p, .dataProperty))
+  | .functionalObjectProperty p => [(p, .objectProperty)]
   | .classAssertion c x => (c, .cls) :: x.uses
   | .objectPropertyAssertion p x y => (p, .objectProperty) :: (x.uses ++ y.uses)
   | .dataPropertyAssertion p x _ => (p, .dataProperty) :: x.uses

@@ -10,6 +10,8 @@ https://www.w3.org/TR/owl2-direct-semantics/
   interpretation functions, and "NAMED is a subset of ΔI such that (a)I ∈ NAMED
   for each named individual a ∈ VI". Named and anonymous individuals are
   interpreted by the same function ⋅I.
+* §2.3.2: `FunctionalObjectProperty( OPE )` is "∀ x , y1 , y2 : ( x , y1 ) ∈
+  (OPE)OP and ( x , y2 ) ∈ (OPE)OP imply y1 = y2".
 * §2.3.5, Table 9: keys hold only between elements of NAMED.
 * §2.3.6, Table 10: the assertions.
 * "OWL 2 declarations ... are not mentioned explicitly in this document", and
@@ -72,6 +74,7 @@ def Interp.sat (I : Interp) : Axiom → Prop
         (∀ p ∈ ops, ∃ z, I.op p x z ∧ I.op p y z ∧ I.named z) →
         (∀ p ∈ dps, ∃ w, I.dp p x w ∧ I.dp p y w) →
         x = y
+  | .functionalObjectProperty p => ∀ x y₁ y₂, I.op p x y₁ → I.op p x y₂ → y₁ = y₂
   | .classAssertion c a => I.cls c (I.ind a)
   | .objectPropertyAssertion p a b => I.op p (I.ind a) (I.ind b)
   | .dataPropertyAssertion p a v => I.dp p (I.ind a) (I.lit v)

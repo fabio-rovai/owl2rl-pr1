@@ -144,13 +144,13 @@ def AnonFree (O : Ontology) : Prop := O.anons = []
 instance (O : Ontology) : Decidable (AnonFree O) := by
   unfold AnonFree; exact inferInstance
 
-/-- The rules covered: prp-key for every key length, and the six equality
-rules of Table 4 whose head is an atom (eq-diff1 to eq-diff3 have head
-`false`). -/
+/-- The rules covered: prp-key for every key length, prp-fp, and the six
+equality rules of Table 4 whose head is an atom (eq-diff1 to eq-diff3 have
+head `false`). -/
 def SafeRule (φ : Formula) : Prop :=
   φ = eqRef.toFormula ∨ φ = eqSym.toFormula ∨ φ = eqTrans.toFormula ∨
   φ = eqRepS.toFormula ∨ φ = eqRepP.toFormula ∨ φ = eqRepO.toFormula ∨
-  ∃ n, φ = (prpKey n).toFormula
+  φ = prpFp.toFormula ∨ ∃ n, φ = (prpKey n).toFormula
 
 /-- The domain of the structure built from a model. -/
 inductive Dom (Obj Dat : Type) where
@@ -183,6 +183,7 @@ def cst : Node → D J
 
 def typeT (s o : D J) : Prop :=
   match o with
+  | .rsv .owlFunctionalProperty => ∃ P, s = .sym P ∧ Axiom.functionalObjectProperty P ∈ O
   | .rsv _ => True
   | .sym C => match s with
     | .obj x => J.named x ∧ J.cls C x
@@ -208,7 +209,7 @@ def propT (P : IRI) : D J → D J → Prop
 def T (s p o : D J) : Prop :=
   match p with
   | .rsv .owlSameAs => s = o
-  | .rsv .rdfType => typeT J s o
+  | .rsv .rdfType => typeT J O s o
   | .rsv .owlHasKey => hasKeyT J O s o
   | .rsv .rdfFirst => firstT J O s o
   | .rsv .rdfRest => restT J O s o
@@ -386,7 +387,7 @@ theorem uses_of_mem {ax : Axiom} {u : IRI × Kind} (hax : ax ∈ O) (hu : u ∈ 
     u ∈ O.uses :=
   List.mem_flatMap.2 ⟨ax, hax, hu⟩
 
-theorem typeT_sym {s : D J} {C : IRI} (h : typeT J s (.sym C)) :
+theorem typeT_sym {s : D J} {C : IRI} (h : typeT J O s (.sym C)) :
     ∃ x, s = .obj x ∧ J.named x ∧ J.cls C x := by
   cases s with
   | obj o => exact ⟨o, rfl, h⟩
@@ -409,8 +410,8 @@ theorem prpKey_holds (hJ : ∀ ax ∈ O, J.sat ax) (n : Nat) : (prpKey n).Holds 
   simp only [prpKey] at mem
   have hA : hasKeyT J O (σ .c) ((keyListHead n).eval (model J O) σ) :=
     mem ⟨.var .c, rsv .owlHasKey, keyListHead n⟩ (by simp)
-  have hX : typeT J (σ .x) (σ .c) := mem ⟨.var .x, rsv .rdfType, .var .c⟩ (by simp)
-  have hY : typeT J (σ .y) (σ .c) := mem ⟨.var .y, rsv .rdfType, .var .c⟩ (by simp)
+  have hX : typeT J O (σ .x) (σ .c) := mem ⟨.var .x, rsv .rdfType, .var .c⟩ (by simp)
+  have hY : typeT J O (σ .y) (σ .c) := mem ⟨.var .y, rsv .rdfType, .var .c⟩ (by simp)
   have hXs : ∀ i < n, (model J O).T (σ .x) (σ (.key i)) (σ (.val i)) := fun i hi =>
     mem ⟨.var .x, .var (.key i), .var (.val i)⟩ (by simp [hi])
   have hYs : ∀ i < n, (model J O).T (σ .y) (σ (.key i)) (σ (.val i)) := fun i hi =>
@@ -489,6 +490,33 @@ theorem prpKey_holds (hJ : ∀ ax ∈ O, J.sat ax) (n : Nat) : (prpKey n).Holds 
         · rw [hw] at hw'; cases hw'
           exact ⟨w, hxw, hyw⟩
   rw [hx', hy', heq]
+
+theorem prpFp_holds (hJ : ∀ ax ∈ O, J.sat ax) : prpFp.Holds (model J O) := by
+  intro σ hb a ha
+  simp only [prpFp, List.mem_singleton] at ha
+  subst ha
+  show σ .y = σ .z
+  have h1 : typeT J O (σ .p) (.rsv .owlFunctionalProperty) := hb _ (List.mem_cons_self ..)
+  have h2 : (model J O).T (σ .x) (σ .p) (σ .y) :=
+    hb ⟨.var .x, .var .p, .var .y⟩ (by simp [prpFp])
+  have h3 : (model J O).T (σ .x) (σ .p) (σ .z) :=
+    hb ⟨.var .x, .var .p, .var .z⟩ (by simp [prpFp])
+  obtain ⟨P, hP, hfun⟩ := h1
+  have hobj : (P, Kind.objectProperty) ∈ O.uses := uses_of_mem hfun (by simp [Axiom.uses])
+  rw [hP] at h2 h3
+  change propT J O P (σ .x) (σ .y) at h2
+  change propT J O P (σ .x) (σ .z) at h3
+  have hsat := hJ _ hfun
+  simp only [Interp.sat] at hsat
+  cases hx : σ .x with
+  | obj x =>
+    rw [hx] at h2 h3
+    rcases propT_obj h2 with ⟨z1, hz1, -, -, h21⟩ | ⟨w, -, hno, -⟩
+    · rcases propT_obj h3 with ⟨z2, hz2, -, -, h31⟩ | ⟨w, -, hno, -⟩
+      · rw [hz1, hz2, hsat x z1 z2 h21 h31]
+      · exact absurd hobj hno
+    · exact absurd hobj hno
+  | _ => rw [hx] at h2; exact absurd h2 id
 
 /-! ### FO(RDF(O)) holds -/
 
@@ -626,11 +654,17 @@ theorem graph_holds (hJ : ∀ ax ∈ O, J.sat ax) (hpun : PunningFree O) (hanon 
       · show restT J O _ _
         refine ⟨k, m, C, ops, dps, hk, by simp [cst], hm, ?_⟩
         rw [cst_seqNode, Nat.zero_add]
+  | functionalObjectProperty P =>
+    simp only [Axiom.toRDF, List.mem_singleton] at ht
+    subst ht
+    change typeT J O (cst J O (.iri P)) (.rsv .owlFunctionalProperty)
+    rw [hsym P .objectProperty (by decide) (by simp [Axiom.uses])]
+    exact ⟨P, rfl, hax⟩
   | classAssertion C x =>
     obtain ⟨a, rfl⟩ := named_of_anons (by simpa [Axiom.anons] using hanx)
     simp only [Axiom.toRDF, List.mem_singleton] at ht
     subst ht
-    show typeT J _ _
+    show typeT J O _ _
     simp only [Individual.node]
     rw [hind a (by simp [Axiom.uses, Individual.uses]),
         hsym C .cls (by decide) (by simp [Axiom.uses])]
@@ -703,20 +737,21 @@ theorem chain_eq {α : Type} (g : Individual → α) :
 
 theorem rule_holds (hJ : ∀ ax ∈ O, J.sat ax) (φ : Formula) (hφ : SafeRule φ)
     (ρ : Var → D J) : φ.sat (model J O) ρ := by
-  rcases hφ with rfl | rfl | rfl | rfl | rfl | rfl | ⟨n, rfl⟩
+  rcases hφ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | ⟨n, rfl⟩
   · exact (Rule.sat_toFormula _ _ _).2 (eqRef_holds J O)
   · exact (Rule.sat_toFormula _ _ _).2 (eqSym_holds J O)
   · exact (Rule.sat_toFormula _ _ _).2 (eqTrans_holds J O)
   · exact (Rule.sat_toFormula _ _ _).2 (eqRepS_holds J O)
   · exact (Rule.sat_toFormula _ _ _).2 (eqRepP_holds J O)
   · exact (Rule.sat_toFormula _ _ _).2 (eqRepO_holds J O)
+  · exact (Rule.sat_toFormula _ _ _).2 (prpFp_holds hJ)
   · exact (Rule.sat_toFormula _ _ _).2 (prpKey_holds hJ n)
 
 end Build
 
 /-- The repaired direction of PR1, on the fragment: if O1 has no anonymous
 individual and no punning, O2 consists of PR1 assertions, and the rule set
-consists of prp-key instances and the equality rules eq-ref, eq-sym,
+consists of prp-key instances, prp-fp and the equality rules eq-ref, eq-sym,
 eq-trans, eq-rep-s, eq-rep-p, eq-rep-o, then FO(RDF(O1)) ∪ R ⊨ FO(RDF(O2))
 implies that O1 entails O2 under the Direct Semantics. The premise graph is
 read with Skolem constants, which gives the most first-order entailments. -/
@@ -812,7 +847,7 @@ theorem repaired_direct_via_general : DEntails O1n O2 :=
     (fun φ hφ => by
       simp only [R', Theory.ofList, List.mem_cons, List.mem_nil_iff, or_false] at hφ
       rcases hφ with rfl | rfl
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨1, rfl⟩)))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨1, rfl⟩))))))
       · exact Or.inr (Or.inr (Or.inr (Or.inl rfl))))
     (by decide) (by decide) (by decide)
     (repaired_fo R' (by simp [R', Theory.ofList]) (by simp [R', Theory.ofList]))

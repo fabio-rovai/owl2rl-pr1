@@ -17,9 +17,33 @@ the rule matches it like any other term, and derives
 `T(_:x, owl:sameAs, :a)`; eq-rep-s then moves `_:x`'s other triples onto `:a`.
 
 * Example 1 (`O1`, `O2`): O2 = `ObjectPropertyAssertion( :op :a :b )`.
-* Example 2 (`O1s`, `O2s`): O2 = `SameIndividual( :a :b )`. This one also
-  meets the OWL 2 DL typing constraints for O2, which example 1 cannot (see
-  `InRLUntyped`).
+  PR1's third hypothesis allows only assertions in O2, and the OWL 2 DL
+  typing constraints (Structural Spec §5.8.1) require `:op` to be declared in
+  O2's axiom closure, so this O2 cannot meet both (`only_assertions_untyped`).
+  Read either way it still refutes PR1: as stated (`pr1_fails`, O2 untyped),
+  or with the declaration added to O2 (`pr1_fails_declared`, O2 typed but no
+  longer assertions only).
+* Example 2 (`O1s`, `O2s`): O2 = `SameIndividual( :a :b )`, rules prp-key and
+  eq-rep-s. Meets every hypothesis to the letter (`pr1_fails_strict`).
+* Example 3 (`O1f`, `O2f`): O2 = `SameIndividual( :c :d )`, rules prp-key,
+  eq-rep-s and prp-fp. Also meets every hypothesis to the letter
+  (`pr1_fails_letter`).
+
+In examples 2 and 3, O2 is a `SameIndividual` assertion on named
+individuals, and "An IRI I can be used as an individual in O even if I is not
+declared as an individual in O" (§5.8.1), so O2 is an OWL 2 DL and OWL 2 RL
+ontology whose only axiom is a PR1 assertion. O1 declares every class and
+property it uses. No reading of the typing constraints rescues PR1.
+
+Prior art. This is an independent reproduction, not a discovery. The same
+defect is published as PROF-2 in Robert Hoehndorf's
+bio-ontology-research-group/lean-semantic-web (commit 061a7181d1,
+10 December 2026), with a witness whose O2 is a `ClassAssertion` (so it has
+the typing issue of example 1). The OWL Working Group discussed in April 2009
+that the RL rule for `owl:hasKey` fires on blank nodes, in the context of the
+RDF-Based Semantics (public-owl-wg 2009Apr/0096 and 0099), and in September
+2011 Boris Motik confirmed on public-owl-comments that under the Direct
+Semantics "keys don't take into account blank nodes" (2011Sep/0001-0003).
 -/
 
 set_option linter.constructorNameAsVariable false
@@ -233,6 +257,16 @@ def Iws : Interp where
     intro i
     cases i <;> simp
 
+/-- As for example 1, NAMED is exactly the image of the named individuals. -/
+theorem Iws_named_exact (o : W) : Iws.named o ↔ ∃ i, Iws.ind (.named i) = o := by
+  cases o
+  · exact ⟨fun _ => ⟨.a, rfl⟩, fun _ => Or.inl rfl⟩
+  · exact ⟨fun _ => ⟨.b, rfl⟩, fun _ => Or.inr rfl⟩
+  · constructor
+    · intro h; simp [Iws] at h
+    · rintro ⟨i, hi⟩
+      cases i <;> simp [Iws] at hi
+
 theorem Iws_model : IsModel Iws O1s := by
   refine ⟨fun _ => W.e, ?_⟩
   intro ax hax
@@ -287,6 +321,176 @@ theorem fo_entailed_s_of (R : Theory) (hk : R (prpKey 1).toFormula) (he : R eqRe
   · exact hβ _ (by decide)
   · exact hab
 
+/-! ## Example 3: O2 = SameIndividual( :c :d ), with prp-fp -/
+
+/-- O1f = { Declaration( Class( :C ) ) Declaration( DataProperty( :dp ) )
+Declaration( ObjectProperty( :f ) ) HasKey( :C () ( :dp ) )
+ClassAssertion( :C :a ) ClassAssertion( :C _:x )
+DataPropertyAssertion( :dp :a "1" ) DataPropertyAssertion( :dp _:x "1" )
+FunctionalObjectProperty( :f ) ObjectPropertyAssertion( :f _:x :c )
+ObjectPropertyAssertion( :f :a :d ) } -/
+def O1f : Ontology :=
+  [ .declClass .C, .declDataProperty .dp, .declObjectProperty .f,
+    .hasKey .C [] [.dp],
+    .classAssertion .C (.named .a),
+    .classAssertion .C (.anon .x),
+    .dataPropertyAssertion .dp (.named .a) .one,
+    .dataPropertyAssertion .dp (.anon .x) .one,
+    .functionalObjectProperty .f,
+    .objectPropertyAssertion .f (.anon .x) (.named .c),
+    .objectPropertyAssertion .f (.named .a) (.named .d) ]
+
+/-- O2f = { SameIndividual( :c :d ) } -/
+def O2f : Ontology := [.sameIndividual [.named .c, .named .d]]
+
+/-- Every hypothesis of PR1 to the letter: O1f is an OWL 2 RL ontology that
+declares each class and property it uses and has no annotation axiom; O2f's
+only axiom is `SameIndividual` on named individuals, needs no declaration, and
+so is an OWL 2 RL ontology too; neither puns. -/
+theorem hyp_f : PR1HypStrict O1f O2f :=
+  ⟨⟨by decide, by decide, by decide, by decide, by decide, by decide⟩, by decide⟩
+
+/-- Four objects: `a`, `c`, `d` named, `e` for `_:x`. -/
+inductive W4 where
+  | a | c | d | e
+  deriving DecidableEq, Repr
+
+/-- The countermodel: NAMED = {a, c, d}, `_:x` ↦ `e`; `:f` = {(e, c), (a, d)}
+is functional; `e` shares :C and the :dp value "1" with `a`, but is not in
+NAMED, so the key does not identify them, and `c ≠ d`. -/
+def Iwf : Interp where
+  Obj := W4
+  Dat := Lit
+  cls := fun c o => c = .C ∧ (o = .a ∨ o = .e)
+  op := fun p o o' => p = .f ∧ ((o = .e ∧ o' = .c) ∨ (o = .a ∧ o' = .d))
+  dp := fun p o v => p = .dp ∧ (o = .a ∨ o = .e) ∧ v = .one
+  ind := fun
+    | .named .c => .c
+    | .named .d => .d
+    | .named _ => .a
+    | .anon _ => .e
+  lit := id
+  named := fun o => o = .a ∨ o = .c ∨ o = .d
+  named_ok := by
+    intro i
+    cases i <;> simp
+
+theorem Iwf_named_exact (o : W4) : Iwf.named o ↔ ∃ i, Iwf.ind (.named i) = o := by
+  cases o
+  · exact ⟨fun _ => ⟨.a, rfl⟩, fun _ => Or.inl rfl⟩
+  · exact ⟨fun _ => ⟨.c, rfl⟩, fun _ => Or.inr (Or.inl rfl)⟩
+  · exact ⟨fun _ => ⟨.d, rfl⟩, fun _ => Or.inr (Or.inr rfl)⟩
+  · constructor
+    · intro h; simp [Iwf] at h
+    · rintro ⟨i, hi⟩
+      cases i <;> simp [Iwf] at hi
+
+theorem Iwf_model : IsModel Iwf O1f := by
+  refine ⟨fun _ => W4.e, ?_⟩
+  intro ax hax
+  simp only [O1f, List.mem_cons, List.mem_nil_iff, or_false] at hax
+  rcases hax with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp [Interp.sat, Interp.reinterp, Iwf]
+  · intro x y hx hnx hy hny _
+    cases x <;> cases y <;> simp_all
+  · intro x y₁ y₂ h1 h2
+    cases x <;> cases y₁ <;> cases y₂ <;> simp_all
+
+theorem O1f_consistent : Consistent O1f := ⟨Iwf, Iwf_model⟩
+
+theorem not_direct_entailed_f : ¬ DEntails O1f O2f := by
+  intro h
+  obtain ⟨f, hf⟩ := h Iwf Iwf_model
+  have := hf _ (List.mem_singleton_self _)
+  simp [Interp.sat, Interp.reinterp, Iwf] at this
+
+/-- prp-key gives `T(_:x, owl:sameAs, :a)`, eq-rep-s gives `T(:a, :f, :c)`,
+prp-fp with `T(:a, :f, :d)` gives `T(:c, owl:sameAs, :d)`. -/
+theorem derive_f (M : Structure) (β : BNode → M.D) (hG : M.GraphHolds β (RDF O1f))
+    (hK : (prpKey 1).Holds M) (hE : eqRepS.Holds M) (hF : prpFp.Holds M) :
+    M.T (M.const (.iri .c)) (M.r .owlSameAs) (M.const (.iri .d)) := by
+  have h1 := hG ⟨.iri .C, .rsv .owlHasKey, .bnode (.cell 3 0)⟩ (by decide)
+  have h2 := hG ⟨.bnode (.cell 3 0), .rsv .rdfFirst, .iri .dp⟩ (by decide)
+  have h3 := hG ⟨.bnode (.cell 3 0), .rsv .rdfRest, .rsv .rdfNil⟩ (by decide)
+  have ha := hG ⟨.iri .a, .rsv .rdfType, .iri .C⟩ (by decide)
+  have hx := hG ⟨.bnode (.anon .x), .rsv .rdfType, .iri .C⟩ (by decide)
+  have ha1 := hG ⟨.iri .a, .iri .dp, .lit .one⟩ (by decide)
+  have hx1 := hG ⟨.bnode (.anon .x), .iri .dp, .lit .one⟩ (by decide)
+  have hfp := hG ⟨.iri .f, .rsv .rdfType, .rsv .owlFunctionalProperty⟩ (by decide)
+  have hxc := hG ⟨.bnode (.anon .x), .iri .f, .iri .c⟩ (by decide)
+  have had := hG ⟨.iri .a, .iri .f, .iri .d⟩ (by decide)
+  have hxa := prpKey_one_apply M hK (M.const (.iri .C)) (β (.cell 3 0))
+    (M.const (.iri .dp)) (β (.anon .x)) (M.const (.lit .one)) (M.const (.iri .a))
+    h1 h2 h3 hx hx1 ha ha1
+  have hac := eqRepS_apply M hE _ _ _ _ hxa hxc
+  exact prpFp_apply M hF _ _ _ _ hfp hac had
+
+theorem fo_entailed_f_of (R : Theory) (hk : R (prpKey 1).toFormula) (he : R eqRepS.toFormula)
+    (hf : R prpFp.toFormula) :
+    FOEntails (R.add (FOex (RDF O1f))) (FOex (RDF O2f)) := by
+  intro M ρ hΓ
+  obtain ⟨β, hβ⟩ := sat_FOex.1 (hΓ _ (Or.inl rfl))
+  have hcd := derive_f M β hβ ((Rule.sat_toFormula _ M ρ).1 (hΓ _ (Or.inr hk)))
+    ((Rule.sat_toFormula _ M ρ).1 (hΓ _ (Or.inr he)))
+    ((Rule.sat_toFormula _ M ρ).1 (hΓ _ (Or.inr hf)))
+  refine sat_FOex.2 ⟨β, ?_⟩
+  intro t ht
+  simp only [RDF, O2f, axiomsRDF, Axiom.toRDF, sameChain, Individual.node, List.cons_append,
+    List.nil_append, List.mem_cons, List.mem_nil_iff, or_false] at ht
+  rcases ht with rfl | rfl
+  · exact hβ _ (by decide)
+  · exact hcd
+
+/-! ## The typing constraints and O2 -/
+
+theorem decls_nil_of_assertions {O : Ontology} (h : OnlyPR1Assertions O) : O.decls = [] := by
+  unfold Ontology.decls
+  apply List.eq_nil_iff_forall_not_mem.2
+  intro u hu
+  obtain ⟨ax, hax, hu⟩ := List.mem_flatMap.1 hu
+  have := h ax hax
+  cases ax <;> simp [Axiom.isPR1Assertion, Axiom.decls] at this hu
+
+/-- PR1's third hypothesis and the OWL 2 DL typing constraints exclude each
+other as soon as O2 contains a class or property assertion: such an O2 uses a
+class or property, the typing constraints require it to be declared in O2, and
+an O2 of assertions declares nothing. Only `SameIndividual` assertions (on
+individuals, which need no declaration) satisfy both. -/
+theorem only_assertions_untyped {O : Ontology} (h : OnlyPR1Assertions O)
+    {u : IRI × Kind} (hu : u ∈ O.uses) (hk : u.2 ≠ .individual) : ¬ TypingConstraints O := by
+  intro ht
+  have := ht u hu hk
+  rw [decls_nil_of_assertions h] at this
+  simp at this
+
+/-- Example 1's O2 with the declaration of `:op` added: it now meets the
+typing constraints, and is no longer made of assertions only. -/
+def O2d : Ontology :=
+  [.declObjectProperty .op, .objectPropertyAssertion .op (.named .a) (.named .b)]
+
+theorem O2d_typed : TypingConstraints O2d ∧ ¬ OnlyPR1Assertions O2d := by decide
+
+theorem not_direct_entailed_d : ¬ DEntails O1 O2d := by
+  intro h
+  obtain ⟨f, hf⟩ := h Iw Iw_model
+  have := hf (.objectPropertyAssertion .op (.named .a) (.named .b)) (by simp [O2d])
+  simp [Interp.sat, Interp.reinterp, Iw] at this
+
+theorem fo_entailed_d_of (R : Theory) (hk : R (prpKey 1).toFormula) (he : R eqRepS.toFormula) :
+    FOEntails (R.add (FOex (RDF O1))) (FOex (RDF O2d)) := by
+  intro M ρ hΓ
+  obtain ⟨β, hβ⟩ := sat_FOex.1 (hΓ _ (Or.inl rfl))
+  have hab := derive M β hβ ((Rule.sat_toFormula _ M ρ).1 (hΓ _ (Or.inr hk)))
+    ((Rule.sat_toFormula _ M ρ).1 (hΓ _ (Or.inr he)))
+  refine sat_FOex.2 ⟨β, ?_⟩
+  intro t ht
+  simp only [RDF, O2d, axiomsRDF, Axiom.toRDF, Individual.node, List.cons_append,
+    List.nil_append, List.mem_cons, List.mem_nil_iff, or_false] at ht
+  rcases ht with rfl | rfl | rfl
+  · exact hβ _ (by decide)
+  · exact hβ _ (by decide)
+  · exact hab
+
 /-! ## PR1, refuted -/
 
 /-- Example 1: PR1's hypotheses hold (O2 read as `InRLUntyped`), the rules
@@ -301,7 +505,7 @@ theorem pr1_fails (R : Theory) (hk : R (prpKey 1).toFormula) (he : R eqRepS.toFo
   ⟨hyp, fo_entailed_of R hk he, fo_entailed_sk_of R hk he, not_direct_entailed⟩
 
 /-- Example 2, with every hypothesis of PR1 including the typing constraints
-for O2. -/
+for O2; it needs only prp-key and eq-rep-s. -/
 theorem pr1_fails_strict (R : Theory) (hk : R (prpKey 1).toFormula) (he : R eqRepS.toFormula) :
     PR1HypStrict O1s O2s ∧
     FOEntails (R.add (FOex (RDF O1s))) (FOex (RDF O2s)) ∧
@@ -309,6 +513,30 @@ theorem pr1_fails_strict (R : Theory) (hk : R (prpKey 1).toFormula) (he : R eqRe
     ¬ DEntails O1s O2s :=
   ⟨hyp_s, fo_entailed_s_of R hk he, (fo_entailed_s_of R hk he).strengthen FOsk_imp_FOex,
     not_direct_entailed_s⟩
+
+/-- Example 3, the witness that meets PR1's hypotheses to the letter: O2f
+is `SameIndividual( :c :d )` on named individuals, so it needs no declaration
+and is an OWL 2 RL ontology whose only axiom is a PR1 assertion, and O1f
+declares every class and property it uses. Any rule set containing prp-key,
+eq-rep-s and prp-fp, in particular the OWL 2 RL/RDF rules, entails
+FO(RDF(O2f)) under the existential and the Skolem reading; the Direct
+Semantics does not. -/
+theorem pr1_fails_letter (R : Theory) (hk : R (prpKey 1).toFormula) (he : R eqRepS.toFormula)
+    (hf : R prpFp.toFormula) :
+    PR1HypStrict O1f O2f ∧
+    FOEntails (R.add (FOex (RDF O1f))) (FOex (RDF O2f)) ∧
+    FOEntails (R.add (FOsk (RDF O1f))) (FOex (RDF O2f)) ∧
+    ¬ DEntails O1f O2f :=
+  ⟨hyp_f, fo_entailed_f_of R hk he hf, (fo_entailed_f_of R hk he hf).strengthen FOsk_imp_FOex,
+    not_direct_entailed_f⟩
+
+/-- Example 1 with O2 typed: `O2d` declares `:op`, so it meets the typing
+constraints, and the rules still entail what the Direct Semantics does not. -/
+theorem pr1_fails_declared (R : Theory) (hk : R (prpKey 1).toFormula) (he : R eqRepS.toFormula) :
+    TypingConstraints O2d ∧
+    FOEntails (R.add (FOex (RDF O1))) (FOex (RDF O2d)) ∧
+    ¬ DEntails O1 O2d :=
+  ⟨O2d_typed.1, fo_entailed_d_of R hk he, not_direct_entailed_d⟩
 
 /-- The statement of PR1, for a rule set `R`, under the existential reading. -/
 def PR1Statement (R : Theory) : Prop :=

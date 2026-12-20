@@ -402,6 +402,13 @@ def eqRepO : Rule where
   body := [⟨.var .o, rsv .owlSameAs, .var .o'⟩, ⟨.var .s, .var .p, .var .o⟩]
   head := [⟨.var .s, .var .p, .var .o'⟩]
 
+/-- prp-fp (Table 5): `T(?p, rdf:type, owl:FunctionalProperty) T(?x, ?p, ?y1)
+T(?x, ?p, ?y2)` then `T(?y1, owl:sameAs, ?y2)`; `?y1` is `?y` and `?y2` is `?z`. -/
+def prpFp : Rule where
+  body := [⟨.var .p, rsv .rdfType, rsv .owlFunctionalProperty⟩,
+           ⟨.var .x, .var .p, .var .y⟩, ⟨.var .x, .var .p, .var .z⟩]
+  head := [⟨.var .y, rsv .owlSameAs, .var .z⟩]
+
 /-- `LIST[h, ?p(i+1), ..., ?p(i+n)]`, Table 3:
 
     T(h, rdf:first, e1)  T(h, rdf:rest, z2)
@@ -472,6 +479,18 @@ theorem eqRepS_apply (h : eqRepS.Holds M) (s s' p o : M.D)
     intro a ha
     simp [eqRepS] at ha
     rcases ha with rfl | rfl <;> assumption)
+  exact this _ (List.mem_singleton_self _)
+
+/-- prp-fp, as a statement about domain elements. -/
+theorem prpFp_apply (h : prpFp.Holds M) (p x y₁ y₂ : M.D)
+    (h1 : M.T p (M.r .rdfType) (M.r .owlFunctionalProperty))
+    (h2 : M.T x p y₁) (h3 : M.T x p y₂) : M.T y₁ (M.r .owlSameAs) y₂ := by
+  let σ : Var → M.D := fun
+    | .p => p | .x => x | .y => y₁ | .z => y₂ | _ => x
+  have := h σ (by
+    intro a ha
+    simp [prpFp] at ha
+    rcases ha with rfl | rfl | rfl <;> assumption)
   exact this _ (List.mem_singleton_self _)
 
 end

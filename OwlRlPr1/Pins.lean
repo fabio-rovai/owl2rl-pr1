@@ -100,6 +100,10 @@ fails. `AxiomAudit.lean` checks every constant of the library, pinned or not.
 #guard_msgs in
 #print axioms OwlRlPr1.eqRepS_apply
 
+/-- info: 'OwlRlPr1.prpFp_apply' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.prpFp_apply
+
 /-- info: 'OwlRlPr1.Counterexample.hyp' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Counterexample.hyp
@@ -156,6 +160,10 @@ fails. `AxiomAudit.lean` checks every constant of the library, pinned or not.
 #guard_msgs in
 #print axioms OwlRlPr1.Counterexample.hyp_s
 
+/-- info: 'OwlRlPr1.Counterexample.Iws_named_exact' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.Iws_named_exact
+
 /-- info: 'OwlRlPr1.Counterexample.Iws_model' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Counterexample.Iws_model
@@ -176,6 +184,54 @@ fails. `AxiomAudit.lean` checks every constant of the library, pinned or not.
 #guard_msgs in
 #print axioms OwlRlPr1.Counterexample.fo_entailed_s_of
 
+/-- info: 'OwlRlPr1.Counterexample.hyp_f' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.hyp_f
+
+/-- info: 'OwlRlPr1.Counterexample.Iwf_named_exact' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.Iwf_named_exact
+
+/-- info: 'OwlRlPr1.Counterexample.Iwf_model' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.Iwf_model
+
+/-- info: 'OwlRlPr1.Counterexample.O1f_consistent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.O1f_consistent
+
+/-- info: 'OwlRlPr1.Counterexample.not_direct_entailed_f' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.not_direct_entailed_f
+
+/-- info: 'OwlRlPr1.Counterexample.derive_f' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.derive_f
+
+/-- info: 'OwlRlPr1.Counterexample.fo_entailed_f_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.fo_entailed_f_of
+
+/-- info: 'OwlRlPr1.Counterexample.decls_nil_of_assertions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.decls_nil_of_assertions
+
+/-- info: 'OwlRlPr1.Counterexample.only_assertions_untyped' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.only_assertions_untyped
+
+/-- info: 'OwlRlPr1.Counterexample.O2d_typed' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.O2d_typed
+
+/-- info: 'OwlRlPr1.Counterexample.not_direct_entailed_d' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.not_direct_entailed_d
+
+/-- info: 'OwlRlPr1.Counterexample.fo_entailed_d_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.fo_entailed_d_of
+
 /-- info: 'OwlRlPr1.Counterexample.pr1_fails' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Counterexample.pr1_fails
@@ -183,6 +239,14 @@ fails. `AxiomAudit.lean` checks every constant of the library, pinned or not.
 /-- info: 'OwlRlPr1.Counterexample.pr1_fails_strict' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Counterexample.pr1_fails_strict
+
+/-- info: 'OwlRlPr1.Counterexample.pr1_fails_letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.pr1_fails_letter
+
+/-- info: 'OwlRlPr1.Counterexample.pr1_fails_declared' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Counterexample.pr1_fails_declared
 
 /-- info: 'OwlRlPr1.Counterexample.pr1_false' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
@@ -271,6 +335,10 @@ fails. `AxiomAudit.lean` checks every constant of the library, pinned or not.
 /-- info: 'OwlRlPr1.Repair.prpKey_holds' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Repair.prpKey_holds
+
+/-- info: 'OwlRlPr1.Repair.prpFp_holds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Repair.prpFp_holds
 
 /-- info: 'OwlRlPr1.Repair.cst_iri_ind' depends on axioms: [propext] -/
 #guard_msgs in
