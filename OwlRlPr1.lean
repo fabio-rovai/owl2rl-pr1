@@ -5,3 +5,9 @@ import OwlRlPr1.Fragment.FO
 import OwlRlPr1.Fragment.Counterexample
 import OwlRlPr1.Fragment.Repair
 import OwlRlPr1.Fragment.Pins
+import OwlRlPr1.Full.Syntax
+import OwlRlPr1.Full.Datatype
+import OwlRlPr1.Full.Uses
+import OwlRlPr1.Full.RL
+import OwlRlPr1.Full.Direct
+import OwlRlPr1.Full.Pinned.DirectSemantics
