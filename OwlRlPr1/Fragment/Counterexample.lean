@@ -1,5 +1,5 @@
-import OwlRlPr1.Direct
-import OwlRlPr1.FO
+import OwlRlPr1.Fragment.Direct
+import OwlRlPr1.Fragment.FO
 
 /-!
 # Theorem PR1 fails: two counterexamples

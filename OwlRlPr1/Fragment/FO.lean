@@ -1,4 +1,4 @@
-import OwlRlPr1.RDF
+import OwlRlPr1.Fragment.RDF
 
 /-!
 # The first-order layer: FO(G), the rules, and entailment

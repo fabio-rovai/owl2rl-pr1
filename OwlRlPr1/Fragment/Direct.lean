@@ -1,4 +1,4 @@
-import OwlRlPr1.Syntax
+import OwlRlPr1.Fragment.Syntax
 
 /-!
 # The OWL 2 Direct Semantics, for the fragment

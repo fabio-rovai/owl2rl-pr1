@@ -1,5 +1,5 @@
-import OwlRlPr1.Counterexample
-import OwlRlPr1.Repair
+import OwlRlPr1.Fragment.Counterexample
+import OwlRlPr1.Fragment.Repair
 
 /-!
 # Axiom pins

@@ -1,7 +1,7 @@
-import OwlRlPr1.Syntax
-import OwlRlPr1.Direct
-import OwlRlPr1.RDF
-import OwlRlPr1.FO
-import OwlRlPr1.Counterexample
-import OwlRlPr1.Repair
-import OwlRlPr1.Pins
+import OwlRlPr1.Fragment.Syntax
+import OwlRlPr1.Fragment.Direct
+import OwlRlPr1.Fragment.RDF
+import OwlRlPr1.Fragment.FO
+import OwlRlPr1.Fragment.Counterexample
+import OwlRlPr1.Fragment.Repair
+import OwlRlPr1.Fragment.Pins

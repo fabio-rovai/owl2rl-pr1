@@ -1,4 +1,4 @@
-import OwlRlPr1.Syntax
+import OwlRlPr1.Fragment.Syntax
 
 /-!
 # RDF(O): the mapping to RDF graphs, for the fragment
