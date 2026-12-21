@@ -15,3 +15,6 @@ import OwlRlPr1.Full.RDF
 import OwlRlPr1.Full.FO
 import OwlRlPr1.Full.Rules
 import OwlRlPr1.Full.Pinned.Rules
+import OwlRlPr1.Full.Statement
+import OwlRlPr1.Full.SafeModel
+import OwlRlPr1.Full.SafeModelRules
