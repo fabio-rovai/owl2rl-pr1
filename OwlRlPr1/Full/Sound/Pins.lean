@@ -1,0 +1,886 @@
+import OwlRlPr1.Full.Sound.Rules
+
+/-!
+# Axiom pins for the soundness development
+
+One `#guard_msgs` pin per theorem stated in `OwlRlPr1/Full/Sound/`
+(structure projections and generated equation lemmas excluded), grouped by
+module. Each pin records the exact `#print axioms` footprint; every
+footprint is a subset of `[propext, Classical.choice, Quot.sound]`. A
+`sorry` (`sorryAx`), `native_decide` (`Lean.ofReduceBool`) or a new
+`axiom` changes the footprint and fails the build.
+-/
+
+/-! ## OwlRlPr1.Full.Sound.Basic -/
+
+/-- info: 'OwlRlPr1.Full.Sound.Tm_ent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Tm_ent
+
+/-- info: 'OwlRlPr1.Full.Sound.Tm_free' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Tm_free
+
+/-- info: 'OwlRlPr1.Full.Sound.Tm_prop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Tm_prop
+
+/-- info: 'OwlRlPr1.Full.Sound.cext1Ent_thing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.cext1Ent_thing
+
+/-- info: 'OwlRlPr1.Full.Sound.isDataPropI_user' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.isDataPropI_user
+
+/-- info: 'OwlRlPr1.Full.Sound.isDataProp_not_obj' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.isDataProp_not_obj
+
+/-- info: 'OwlRlPr1.Full.Sound.isObjPropI_user' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.isObjPropI_user
+
+/-- info: 'OwlRlPr1.Full.Sound.isObjProp_not_data' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.isObjProp_not_data
+
+/-- info: 'OwlRlPr1.Full.Sound.isProp_cases' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.isProp_cases
+
+/-- info: 'OwlRlPr1.Full.Sound.listVal_cons' does not depend on any axioms -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.listVal_cons
+
+/-- info: 'OwlRlPr1.Full.Sound.listVal_eq_nil' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.listVal_eq_nil
+
+/-- info: 'OwlRlPr1.Full.Sound.listVal_inj' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.listVal_inj
+
+/-- info: 'OwlRlPr1.Full.Sound.listVal_ne_nil_lst' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.listVal_ne_nil_lst
+
+/-- info: 'OwlRlPr1.Full.Sound.litVal_nn01' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.litVal_nn01
+
+/-- info: 'OwlRlPr1.Full.Sound.litVal_of_value' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.litVal_of_value
+
+/-- info: 'OwlRlPr1.Full.Sound.litVal_some' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.litVal_some
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_adc' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_adc
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_adp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_adp
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_allDiff' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_allDiff
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_annotation' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_annotation
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_annotationProperty' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_annotationProperty
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_asyp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_asyp
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_axiom' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_axiom
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_cls' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_cls
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_dataProp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_dataProp
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_datatype' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_datatype
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_fp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_fp
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_ifp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_ifp
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_irp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_irp
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_named' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_named
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_nothing' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_nothing
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_npa' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_npa
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_objProp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_objProp
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_ontology' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_ontology
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_rdf' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_rdf
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_rdfs' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_rdfs
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_restriction' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_restriction
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_symp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_symp
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_thing' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_thing
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_trp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_trp
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_user' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_user
+
+/-- info: 'OwlRlPr1.Full.Sound.mk_xsd' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mk_xsd
+
+/-- info: 'OwlRlPr1.Full.Sound.nn_le_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.nn_le_one
+
+/-- info: 'OwlRlPr1.Full.Sound.nonMeta_of_ne_ent' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.nonMeta_of_ne_ent
+
+/-- info: 'OwlRlPr1.Full.Sound.pextI_data' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pextI_data
+
+/-- info: 'OwlRlPr1.Full.Sound.pextI_obj' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pextI_obj
+
+/-- info: 'OwlRlPr1.Full.Sound.pext_data' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pext_data
+
+/-- info: 'OwlRlPr1.Full.Sound.pext_obj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pext_obj
+
+/-- info: 'OwlRlPr1.Full.Sound.pext_subj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pext_subj
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_aprop' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_aprop
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_avf' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_avf
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_com' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_com
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_diff' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_diff
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_distinctMembers' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_distinctMembers
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_dom' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_dom
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_dw' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_dw
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_eqc' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_eqc
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_eqp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_eqp
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_first' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_first
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_hv' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_hv
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_int' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_int
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_inv' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_inv
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_key' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_key
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_maxc' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_maxc
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_maxqc' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_maxqc
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_members' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_members
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_onClass' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_onClass
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_onDR' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_onDR
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_onProp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_onProp
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_oneOf' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_oneOf
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_pca' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_pca
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_pdw' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_pdw
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_rest' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_rest
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_rng' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_rng
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_same' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_same
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_sco' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_sco
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_spo' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_spo
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_src' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_src
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_svf' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_svf
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_tgtI' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_tgtI
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_tgtV' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_tgtV
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_type' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_type
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_uni' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_uni
+
+/-- info: 'OwlRlPr1.Full.Sound.pk_user' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.pk_user
+
+/-- info: 'OwlRlPr1.Full.Sound.typ_ce' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.typ_ce
+
+/-- info: 'OwlRlPr1.Full.Sound.typ_dr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.typ_dr
+
+/-- info: 'OwlRlPr1.Full.Sound.typ_meta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.typ_meta
+
+/-- info: 'OwlRlPr1.Full.Sound.typ_none' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.typ_none
+
+/-- info: 'OwlRlPr1.Full.Sound.typ_nothing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.typ_nothing
+
+/-- info: 'OwlRlPr1.Full.Sound.typ_of_nonMeta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.typ_of_nonMeta
+
+/-- info: 'OwlRlPr1.Full.Sound.typ_thing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.typ_thing
+
+/-- info: 'OwlRlPr1.Full.Sound.valIRI_cases' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.valIRI_cases
+
+/-- info: 'OwlRlPr1.Full.Sound.valIRI_ent' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.valIRI_ent
+
+/-- info: 'OwlRlPr1.Full.Sound.valIRI_inj_ind' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.valIRI_inj_ind
+
+/-- info: 'OwlRlPr1.Full.Sound.valIRI_owl' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.valIRI_owl
+
+/-- info: 'OwlRlPr1.Full.Sound.valIRI_rdf' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.valIRI_rdf
+
+/-- info: 'OwlRlPr1.Full.Sound.valIRI_rdfs' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.valIRI_rdfs
+
+/-- info: 'OwlRlPr1.Full.Sound.valIRI_res' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.valIRI_res
+
+/-- info: 'OwlRlPr1.Full.Sound.valIRI_xsd' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.valIRI_xsd
+
+/-! ## OwlRlPr1.Full.Sound.Model -/
+
+/-- info: 'OwlRlPr1.Full.nnInt_eq' does not depend on any axioms -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.nnInt_eq
+
+/-! ## OwlRlPr1.Full.Sound.Rules -/
+
+/-- info: 'OwlRlPr1.Full.Sound.LIST_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.LIST_val
+
+/-- info: 'OwlRlPr1.Full.Sound.avf_cx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.avf_cx
+
+/-- info: 'OwlRlPr1.Full.Sound.body_atom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.body_atom
+
+/-- info: 'OwlRlPr1.Full.Sound.caxAdc_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.caxAdc_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.caxDw_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.caxDw_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.caxEqc1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.caxEqc1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.caxEqc2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.caxEqc2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.caxSco_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.caxSco_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.chainRel_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.chainRel_of
+
+/-- info: 'OwlRlPr1.Full.Sound.clsAvf_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsAvf_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsCom_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsCom_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsHv1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsHv1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsHv2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsHv2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsInt1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsInt1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsInt2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsInt2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsMaxc1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsMaxc1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsMaxc2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsMaxc2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsMaxdqc1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsMaxdqc1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsMaxdqc2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsMaxdqc2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsMaxqc1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsMaxqc1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsMaxqc2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsMaxqc2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsMaxqc3_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsMaxqc3_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsMaxqc4_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsMaxqc4_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsNothing1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsNothing1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsNothing2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsNothing2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsOo_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsOo_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsSvf1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsSvf1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsSvf2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsSvf2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsThing_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsThing_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.clsUni_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.clsUni_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.dtDiff_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.dtDiff_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.dtEq_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.dtEq_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.dtNotType_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.dtNotType_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.dtType1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.dtType1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.dtType2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.dtType2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.eqDiff1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eqDiff1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.eqDiff2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eqDiff2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.eqDiff3_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eqDiff3_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.eqRef_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eqRef_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.eqRepO_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eqRepO_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.eqRepP_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eqRepP_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.eqRepS_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eqRepS_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.eqSym_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eqSym_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.eqTrans_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eqTrans_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.eval_c' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eval_c
+
+/-- info: 'OwlRlPr1.Full.Sound.eval_lit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eval_lit
+
+/-- info: 'OwlRlPr1.Full.Sound.eval_nn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eval_nn
+
+/-- info: 'OwlRlPr1.Full.Sound.eval_v' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eval_v
+
+/-- info: 'OwlRlPr1.Full.Sound.eval_var' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eval_var
+
+/-- info: 'OwlRlPr1.Full.Sound.eval_vi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.eval_vi
+
+/-- info: 'OwlRlPr1.Full.Sound.getElem?_idx_eval' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.getElem?_idx_eval
+
+/-- info: 'OwlRlPr1.Full.Sound.holds_ne_key' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.holds_ne_key
+
+/-- info: 'OwlRlPr1.Full.Sound.holds_tr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.holds_tr
+
+/-- info: 'OwlRlPr1.Full.Sound.hv_cx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.hv_cx
+
+/-- info: 'OwlRlPr1.Full.Sound.idx_eval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.idx_eval
+
+/-- info: 'OwlRlPr1.Full.Sound.idx_ne_nil' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.idx_ne_nil
+
+/-- info: 'OwlRlPr1.Full.Sound.indName_cext1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.indName_cext1
+
+/-- info: 'OwlRlPr1.Full.Sound.keyAtoms_mem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.keyAtoms_mem
+
+/-- info: 'OwlRlPr1.Full.Sound.key_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.key_apply
+
+/-- info: 'OwlRlPr1.Full.Sound.listGo_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.listGo_val
+
+/-- info: 'OwlRlPr1.Full.Sound.list_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.list_of
+
+/-- info: 'OwlRlPr1.Full.Sound.maxc_cx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.maxc_cx
+
+/-- info: 'OwlRlPr1.Full.Sound.maxdqc_cx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.maxdqc_cx
+
+/-- info: 'OwlRlPr1.Full.Sound.maxqc_cx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.maxqc_cx
+
+/-- info: 'OwlRlPr1.Full.Sound.mem_idx_eval' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.mem_idx_eval
+
+/-- info: 'OwlRlPr1.Full.Sound.models_RLTheory' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.models_RLTheory
+
+/-- info: 'OwlRlPr1.Full.Sound.models_RLTheoryData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.models_RLTheoryData
+
+/-- info: 'OwlRlPr1.Full.Sound.models_RLTheoryGuarded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.models_RLTheoryGuarded
+
+/-- info: 'OwlRlPr1.Full.Sound.prpAdp_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpAdp_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpAp_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpAp_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpAsyp_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpAsyp_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpDom_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpDom_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpEqp1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpEqp1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpEqp2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpEqp2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpFp_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpFp_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpIfp_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpIfp_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpInv1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpInv1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpInv2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpInv2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpIrp_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpIrp_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpKeyNamed_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpKeyNamed_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpKey_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpKey_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpNpa1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpNpa1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpNpa2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpNpa2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpPdw_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpPdw_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpRng_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpRng_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpSpo1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpSpo1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpSpo2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpSpo2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpSymp_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpSymp_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.prpTrp_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.prpTrp_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.rProp_isProp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.rProp_isProp
+
+/-- info: 'OwlRlPr1.Full.Sound.rl_dt_reserved' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.rl_dt_reserved
+
+/-- info: 'OwlRlPr1.Full.Sound.scmAvf1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmAvf1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmAvf2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmAvf2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmCls_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmCls_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmDom1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmDom1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmDom2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmDom2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmDp_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmDp_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmEqc1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmEqc1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmEqc2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmEqc2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmEqp1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmEqp1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmEqp2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmEqp2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmHv_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmHv_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmInt_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmInt_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmOp_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmOp_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmRng1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmRng1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmRng2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmRng2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmSco_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmSco_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmSpo_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmSpo_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmSvf1_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmSvf1_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmSvf2_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmSvf2_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.scmUni_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.scmUni_holds
+
+/-- info: 'OwlRlPr1.Full.Sound.svf_cx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.svf_cx
+
+/-- info: 'OwlRlPr1.Full.Sound.svf_thing_obj' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.svf_thing_obj
+
+/-- info: 'OwlRlPr1.Full.Sound.tables_hold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.tables_hold
+
+/-- info: 'OwlRlPr1.Full.Sound.typ_valCE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.typ_valCE
+
+/-- info: 'OwlRlPr1.Full.Sound.typ_valDR' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.typ_valDR
+
+/-- info: 'OwlRlPr1.Full.Sound.valCE_thing' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.valCE_thing

@@ -22,3 +22,4 @@ import OwlRlPr1.Full.Port
 import OwlRlPr1.Full.Findings
 import OwlRlPr1.Full.NonVacuity
 import OwlRlPr1.Full.Pins
+import OwlRlPr1.Full.Sound.Pins
