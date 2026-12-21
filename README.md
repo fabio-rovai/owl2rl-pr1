@@ -1,6 +1,6 @@
-# OWL 2 RL Theorem PR1 in Lean 4: the full definitions, the statement as written and repaired, and counterexamples
+# OWL 2 RL Theorem PR1 in Lean 4: the full definitions, counterexamples, and a proof of the corrected theorem
 
-This project now has the full definitions needed to state Theorem PR1 of the OWL 2 Profiles Recommendation and to prove a repaired version. We have the whole OWL 2 syntax, with OWL 2 RL as checks, the Direct Semantics with the datatype map as a parameter, the RDF mapping with annotations, and all 78 rules. We have also stated PR1 as written and as a repaired version, and have refuted the original.
+This project now has the full definitions needed to state Theorem PR1 of the OWL 2 Profiles Recommendation and to prove a repaired version. We have the whole OWL 2 syntax, with OWL 2 RL as checks, the Direct Semantics with the datatype map as a parameter, the RDF mapping with annotations, and all 78 rules. We have also stated PR1 as written and as a repaired version, and have refuted the original. We have also proved a corrected version of PR1, in both directions.
 
 Lean 4.33.1, core only, no Mathlib, no dependencies. Local project.
 
@@ -11,6 +11,40 @@ OWL 2 Web Ontology Language Profiles (Second Edition), W3C Recommendation 11 Dec
 > Theorem PR1. Let R be the OWL 2 RL/RDF rules as defined above. Furthermore, let O1 and O2 be OWL 2 RL ontologies satisfying the following properties: neither O1 nor O2 contains a IRI that is used for more than one type of entity (i.e., no IRIs is used both as, say, a class and an individual); O1 does not contain SubAnnotationPropertyOf, AnnotationPropertyDomain, and AnnotationPropertyRange axioms; and each axiom in O2 is an assertion of the form as specified below, for a, a1, ..., an named individuals: ClassAssertion( C a ) where C is a class, ObjectPropertyAssertion( OP a1 a2 ) where OP is an object property, DataPropertyAssertion( DP a v ) where DP is a data property, or SameIndividual( a1 ... an ). Furthermore, let RDF(O1) and RDF(O2) be translations of O1 and O2, respectively, into RDF graphs as specified in the OWL 2 Mapping to RDF Graphs [OWL 2 RDF Mapping]; and let FO(RDF(O1)) and FO(RDF(O2)) be the translation of these graphs into first-order theories in which triples are represented using the T predicate — that is, T(s, p, o) represents an RDF triple with the subject s, predicate p, and the object o. Then, O1 entails O2 under the OWL 2 Direct Semantics [OWL 2 Direct Semantics] if and only if FO(RDF(O1)) ∪ R entails FO(RDF(O2)) under the standard first-order semantics.
 
 The Recommendation gives a proof sketch only.
+
+## The corrected theorem (`OwlRlPr1/Full/Corrected/`)
+
+We have proven the corrected version of Theorem PR1 in Lean. We have done this in both directions for every datatype map and both readings of the blank nodes. The theorem is pr1Corrected, over all 78 rules.
+
+There are two variants. pr1CorrectedData adds the following rules: cls-maxdqc1 and cls-maxdqc2. pr1CorrectedGuarded keeps anonymous individuals in O1 and guards prp-key.
+
+```lean
+structure PR1CorrectedHyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop
+    extends PR1RepairedHyp D O1 O2 where
+  fresh1 : O1.FreshDatatypes D
+  reserved1 : O1.ReservedOK
+  cards : D.SeparatesCards
+
+def PR1Corrected (D : DatatypeMap) (rd : Reading) : Prop :=
+  ∀ O1 O2 : Ontology, PR1CorrectedHyp D O1 O2 → PR1Conclusion D (RLTheory D) rd O1 O2
+
+theorem pr1Corrected (D : DatatypeMap) (rd : Reading) : PR1Corrected D rd
+```
+
+PR1CorrectedHyp adds three conditions to PR1RepairedHyp. The first one is repair (e) for datatype definitions. Finding 8 shows that this is necessary. The second and third conditions are the ones of Gaps A and B. The Recommendation asks for both, but our first formalisation did not include them. pr1Corrected_nonvacuous shows that the hypotheses can hold, with both sides of the theorem true, for a datatype map that meets the §2.1 requirement.
+
+Witnesses.lean checks that no counterexample depends on the gaps. Every witness ontology meets Structural Spec §5. The datatype maps of Finding 8 meet the §2.1 requirement. Finding 8 still holds, with both gaps closed. PR1 is still false for a datatype map that meets the §2.1 requirement.
+
+| Theorem | Statement |
+|---|---|
+| `pr1Corrected` | `PR1Corrected D rd` for every `D` and `rd`: completeness from `Complete.pr1Repaired2_complete`, soundness from `Sound.pr1_sound` |
+| `pr1CorrectedData` | `PR1CorrectedData D rd`, for `RLTheoryData D` under `PR1RepairedDataHyp` with the three conditions |
+| `pr1CorrectedGuarded` | `PR1CorrectedGuarded D rd`, for `RLTheoryGuarded D` under `PR1RepairedGuardedHyp` with the three conditions, from `Complete.pr1RepairedGuarded_complete` and `Sound.pr1Guarded_sound` |
+| `pr1Corrected_nonvacuous` | `PR1CorrectedHyp Sound.Gap.Dnni Onv O2nv`, and both the Direct and the first-order entailment hold |
+| `Witnesses.witnesses_reservedOK` | the witnesses of Findings 1 to 4, of the PROF-2 port, of Finding 8 and of `GuardedNV` meet `ReservedOK` |
+| `Witnesses.finding8_maps_coincide` | `D8`, `D9` and `Dbar` meet `CoincidesNNI`, since none contains xsd:nonNegativeInteger |
+| `Witnesses.finding8_survives_gaps`, `finding8_nonempty_survives_gaps` | the Finding 8 witnesses meet `PR1SoundHyp`; the Direct entailment holds and the first-order one fails |
+| `Witnesses.pr1_original_false_closed` | `¬ PR1Original Sound.Gap.Dnni rd`, with `CoincidesNNI Dnni` and a witness that meets `ReservedOK` |
 
 ## The full development
 
@@ -55,10 +89,13 @@ We use one syntax for all of OWL 2. We carve out OWL 2 RL with three decidable s
 | `OwlRlPr1/Full/Complete/Guarded.lean` | 564 | completeness of the guarded rule sets, and an instance with a key and an anonymous individual |
 | `OwlRlPr1/Full/Complete/NonVacuity.lean` | 47 | `PR1Repaired2Hyp` and `PR1RepairedData2Hyp` with a non-trivial entailment |
 | `OwlRlPr1/Full/Complete/Pins.lean` | 1467 | 362 axiom pins |
+| `OwlRlPr1/Full/Corrected/Theorem.lean` | 102 | `PR1CorrectedHyp`, `pr1Corrected`, `pr1CorrectedData`, `pr1CorrectedGuarded`, `pr1Corrected_nonvacuous` |
+| `OwlRlPr1/Full/Corrected/Witnesses.lean` | 84 | every counterexample meets Structural Spec §5 and the §2.1 requirement |
+| `OwlRlPr1/Full/Corrected/Pins.lean` | 46 | 9 axiom pins |
 
 ## The statements
 
-PR1Original is the theorem as the Recommendation states it. PR1Repaired adds 4 repairs. The table below contains the repairs with their reasons. Both take a datatype map and a reading of blank nodes. Neither is proved yet.
+PR1Original is the theorem as the Recommendation states it. PR1Repaired adds 4 repairs. The table below contains the repairs with their reasons. Both take a datatype map and a reading of blank nodes. Both statements are false. The counterexamples below refute PR1Original. Finding 8 and Gaps A and B refute PR1Repaired. PR1Corrected adds repair (e) and the two gap conditions to PR1Repaired. In Lean, we have proven PR1Corrected.
 
 ```lean
 def PR1Conclusion (D : DatatypeMap) (R : Theory) (rd : Reading) (O1 O2 : Ontology) : Prop :=
@@ -93,6 +130,9 @@ def PR1Repaired (D : DatatypeMap) (rd : Reading) : Prop :=
 | `PR1RepairedGuardedXY` | as above with the guard on `?x`, `?y` only; complete with repair (e), not sound by Finding 1 |
 | `PR1Repaired2` | `PR1Repaired` with repair (e) |
 | `PR1RepairedData2` | `PR1RepairedDataRules` with repair (e) |
+| `PR1Corrected` | `PR1Repaired2` with `reserved1` (Gap A) and `cards` (Gap B); proved, `pr1Corrected` |
+| `PR1CorrectedData` | `PR1RepairedData2` with the two gap conditions; proved, `pr1CorrectedData` |
+| `PR1CorrectedGuarded` | `PR1RepairedGuarded` with repair (e) and the two gap conditions; proved, `pr1CorrectedGuarded` |
 
 ## The completeness direction
 
@@ -106,7 +146,7 @@ This means that J is a model of O1 and, therefore, a model of O2. This means tha
 
 The proof does not use repair (a), the punning condition, the ban on annotation property axioms in O1, or the import conditions. So completeness holds with anonymous individuals in O1. The datatype rules are required only for the literals of RDF(O1) and RDF(O2), which proves the sufficiency half of Finding 6.
 
-We add two rules to the current set of rules, cls-maxdqc1 and cls-maxdqc2. With these rules, DataMaxCardinality with a data range can stay in O1 and completeness is preserved. This means that the second variant of repair (b) is also complete, once repair (e) is added. The statement is PR1RepairedData2.
+We add two rules to the current set of rules, cls-maxdqc1 and cls-maxdqc2 (Hoehndorf's repair of PROF-1, see Prior art). With these rules, DataMaxCardinality with a data range can stay in O1 and completeness is preserved. This means that the second variant of repair (b) is also complete, once repair (e) is added. The statement is PR1RepairedData2.
 
 The proof also provides for consistency checking. If an OWL 2 RL ontology O1 with repairs (b) and (e) is inconsistent under the Direct Semantics, then FO(RDF(O1)) together with the rules entails false. The datatype rules are necessary only for the literals of RDF(O1).
 
@@ -159,14 +199,16 @@ When O1 declares its named individuals, the rules are complete with either guard
 
 ## Findings
 
-Formalising the full definitions forced 4 new findings beyond the two known counterexamples. Each of the new findings is a Lean theorem. The most important of these is that the guarding of prp-key on the two key subjects is not enough, the key values must also be named. A guard on the key subjects alone is how some 2026 engines restrict the rule.
+Findings 1 to 4 and 8 are defects of the Recommendation. Each of these is a Lean theorem. Finding 9 is about the Recommendation, but it is argued, not proved. Findings 5 to 7 record how we read parts of the text that are loose. The DS1 part of Finding 8 is Hoehndorf's OWLSTRUCT-2. The consequence for PR1 is ours. Gaps A and B are not about the Recommendation. They are gaps in our own first formalisation.
+
+The most important of the findings is that the guarding of prp-key on the two key subjects is not enough, the key values must also be named. A guard on the key subjects alone is how some 2026 engines restrict the rule.
 
 | # | Finding | Spec text it contradicts | Lean |
 |---|---|---|---|
 | 1 | A guard on `?x` and `?y` does not repair prp-key: with `HasKey( :C ( :p ) () )`, `:p(:a _:x)`, `:p(:b _:y)`, `FunctionalObjectProperty( :q )`, `:q(_:w _:x)`, `:q(_:w _:y)`, the rules derive `SameIndividual( :a :b )` and the Direct Semantics does not. The same witness refutes PR1Original for every datatype map, with named key subjects and no literal | Table 9: "( x , zi ) ∈ (OPEi)OP and ( y , zi ) ∈ (OPEi)OP and zi ∈ NAMED for each 1 ≤ i ≤ m"; §11.2 allows the anonymous tree `_:x - _:w - _:y` | `Findings.finding1`, `guardedXY_false`, `pr1_original_false_any` |
 | 2 | O2 with an ontology IRI, or with only an ontology annotation, meets PR1's hypotheses, is entailed by every ontology, and its header triple is never derived, so the "only if" direction fails | Table 1: "ontologyIRI rdf:type owl:Ontology", "TANN(annotation1, ontologyIRI)"; Direct Semantics §1: annotations "have no semantic meaning" | `Findings.finding2_iri`, `finding2_annotation`, `pr1_original_false_only_if` |
 | 3 | An annotated assertion in O2 is entailed but its reification triples are not, so "an assertion of the form ClassAssertion( C a )" must exclude axiom annotations | Mapping §2.3.1: "_:x rdf:type owl:Axiom . _:x owl:annotatedSource s ..." | `Findings.finding3` |
-| 4 | PROF-1 holds to the letter with O2 = `ClassAssertion( owl:Nothing :a )`, which needs no declaration | Structural Spec §5.8, Table 5: "Declaration( Class( owl:Nothing ) )" is built in | `Findings.prof1_letter` |
+| 4 | PROF-1 (lean-semantic-web) holds to the letter with O2 = `ClassAssertion( owl:Nothing :a )`, which needs no declaration | Structural Spec §5.8, Table 5: "Declaration( Class( owl:Nothing ) )" is built in | `Findings.prof1_letter` |
 | 8 | A datatype map may contain a datatype O1 defines: with `:foo` in NDT and an empty value space, `DatatypeDefinition( :foo rdfs:Literal )` is inconsistent and no rule fires; nonempty value spaces fail the same way, and so does the guarded variant; the same pairs refute Theorem DS1, which OWLSTRUCT-2 of lean-semantic-web refuted first | Direct Semantics §2.2: "⋅ DT is the same as in D for each datatype DT ∈ NDT"; Table 8: "(DT)DT = (DR)DT"; Theorem DS1: "each datatype mentioned in O1 and O2 is rdfs:Literal, a datatype defined in the respective ontology, or it occurs in NDT" | `Complete.finding8`, `finding8_data`, `pr1Repaired_false_D8`, `pr1RepairedDataRules_false_D8`, `ds1_false`; `finding8_nonempty`, `pr1Repaired_false_nonempty`, `pr1RepairedDataRules_false_nonempty`, `ds1_false_nonempty`; `pr1RepairedGuarded_false_D8`, `pr1RepairedGuarded_false_nonempty` |
 
 | # | Recorded, not proved | Spec text | Where |
@@ -188,7 +230,7 @@ The counterexamples carry over to the full definitions. The letter witness refut
 | `Findings.pr1_original_false_any` | `¬ PR1Original D rd` for every D |
 | `Findings.pr1_original_false_only_if` | the "only if" direction fails too |
 
-repaired_sound is the soundness direction for the fragment, with 8 of the 78 rules. It is not yet a special case of PR1Repaired. The full theorem requires that every rule be sound on the full syntax. This is the next step.
+repaired_sound is the soundness direction for the fragment, with 8 of the 78 rules. The soundness direction for the full syntax and all 78 rules is Sound.pr1_sound, in the next section.
 
 ## The soundness direction (`OwlRlPr1/Full/Sound/`)
 
@@ -323,16 +365,19 @@ The six equality rules are eq-ref, eq-sym, eq-trans, eq-rep-s, eq-rep-p and eq-r
 
 ## What is not proved
 
-We have done the completeness direction for PR1Repaired2, PR1RepairedData2 and the guarded variant with repair (e). We have not done the soundness direction. We know that PR1Repaired is not complete for some datatype maps (Finding 8). We have not proved in Lean the witness that the guards are incomplete without declarations. We have not modelled imports, so both statements assume none. We have not formalised the XSD value spaces, so every result holds for any datatype map that has the stated fields, the OWL 2 one included.
+We have done the proof in both directions of PR1Corrected, and of its two variants. PR1Repaired itself is false. Finding 8 refutes it, and so do Gaps A and B. We have not proved Finding 9 in Lean. We have also not proved the witness that shows the guards are not complete without declarations. We have not modelled imports. Every statement assumes there are no imports. Apart from xsd:nonNegativeInteger, which Gap B needs, we have not formalised the XSD value spaces. Therefore, every result holds for any datatype map that has the stated fields and meets the stated conditions.
 
 ## Prior art
 
-This is an independent reproduction, not a discovery. Robert Hoehndorf published the same defect as PROF-2 in bio-ontology-research-group/lean-semantic-web, commit 061a7181d1, on 10 December 2026. In April 2009 the OWL Working Group discussed that the hasKey rule fires on blank nodes. In 2011 Boris Motik said that keys do not take blank nodes into account.
+The prp-key counterexample is an independent reproduction, not a discovery. Robert Hoehndorf published the same defect as PROF-2 in bio-ontology-research-group/lean-semantic-web, commit 061a7181d1, on 10 December 2026. In April 2009 the OWL Working Group discussed that the hasKey rule fires on blank nodes. In 2011 Boris Motik said that keys do not take blank nodes into account.
 
-Hoehndorf also refuted Theorem DS1 first as OWLSTRUCT-2 in the same repository and same commit. His witness extends a map with xsd:integer by a datatype ex:dt with string values. His repair keeps the datatypes defined in O1 and O2 outside the larger map. His witness is different from the one we use in ds1_false.
+Hoehndorf also refuted Theorem DS1 first as OWLSTRUCT-2 in the same repository and same commit. His witness is different from the one we use in ds1_false.
+
+PROF-1 is in Hoehndorf's repository too. His repair for it adds two rules, cls-maxdqc1 and cls-maxdqc2. Our two rules are the same. They have the same names. pr1CorrectedData proves both directions with those two rules, given repair (e) and the two gap conditions.
 
 - PROF-2: https://github.com/bio-ontology-research-group/lean-semantic-web/commit/061a7181d1 (witness O2 = `ClassAssertion( :D :a )`, with a declaration in the conclusion file).
 - OWLSTRUCT-2, same commit, now in `defects/logic/owl-structural.md`, Lean `TheoremDS1_false` in `LeanSemanticWeb/Specs/OwlDirectSemantics/Findings.lean`: D = {xsd:integer}, D' = D with ex:dt, O1 = { Declaration( Datatype( ex:dt ) ), DatatypeDefinition( ex:dt xsd:integer ) }, O2 = { SubClassOf( owl:Thing owl:Nothing ) }; repair: "require that datatypes defined in O1, O2 are not in NDT'".
+- PROF-1 and its repair: `defects/logic/owl-profiles.md` and `defects/logic/repairs/owl-profiles.md` in the same repository, where the two rules are new rows of Profiles Table 6.
 - Michael Schneider, 6 April 2009: "the OWL 2 RL rules would become unsound w.r.t. OWL 2 Full, because they would fire "without restriction" (even on bNodes, for example)", if owl:hasKey were restricted to owl:NamedIndividual; Peter Patel-Schneider replied "This is fine by me." https://lists.w3.org/Archives/Public/public-owl-wg/2009Apr/0096.html and https://lists.w3.org/Archives/Public/public-owl-wg/2009Apr/0099.html
 - "Scope of haskey?" thread, September 2011, where Boris Motik wrote "The ontology should be consistent because keys don't take into account blank nodes": https://lists.w3.org/Archives/Public/public-owl-comments/2011Sep/0001.html to 0003.html
 
@@ -363,5 +408,7 @@ python3 ~/projects/w3c-pinned/check.py --doc profiles --lean --module OwlRlPr1.F
 ```
 
 We have a lake build with three gates: the axiom pins, the audit and the rule-name gate. We broke each of them on purpose; the build failed every time, and then we reverted.
+
+The gates are only valid from lake clean. The audit reads the pin files through IO, so an incremental lake build will not notice a deleted pin. We tested this: gates.sh caught a deleted pin, and an incremental build did not.
 
 Every footprint is a subset of `[propext, Classical.choice, Quot.sound]`.
