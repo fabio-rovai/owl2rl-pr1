@@ -464,52 +464,82 @@ theorem lits_append_right {G₁ G₂ : Graph} {lt : Literal} (h : lt ∈ G₂.li
 namespace Ctx
 variable {D : DatatypeMap} (K : Ctx D)
 
-/-- J is a model of O1, for an OWL 2 RL ontology O1 whose triples hold in
-`M` and whose literals are covered by the datatype rules. -/
-theorem j_model {O1 : Ontology} (hdtx : K.dtx = dtxOf D O1) (hG : K.Holds (RDF O1))
+/-- What the axiom-level lemmas need holds of every axiom of O1, at the
+index of its triples in RDF(O1). -/
+theorem axOK_of_mem {O1 : Ontology} (hG : K.Holds (RDF O1))
+    (hlits : ∀ lt ∈ (RDF O1).lits, K.L lt) (wf1 : O1.WellFormed) (grammar1 : O1.RLGrammar)
+    (typing1 : O1.Typing) (map1 : O1.OverMap D) (fresh1 : O1.FreshDatatypes D)
+    (hq : ∀ ax ∈ O1.axs, K.QD ax.hasQDataMax) {a : AnnAxiom} (ha : a ∈ O1.axioms) :
+    ∃ k, K.AxOK a.ax k := by
+  have hax : a.ax ∈ O1.axs := List.mem_map.2 ⟨a, ha, rfl⟩
+  obtain ⟨k, hk⟩ := rdf_mem_of_axiom ha
+  exact ⟨k,
+    { rl := grammar1.1 a ha
+      wf := wf1 a ha
+      qd := hq a.ax hax
+      uses := K.good_of_typing hG grammar1 typing1 map1 fresh1 ha
+      lits := fun lt hlt => ⟨map1.1 lt
+        (List.mem_append_left _ (List.mem_flatMap.2 ⟨a, ha, List.mem_append_left _ hlt⟩)),
+        hlits lt (lit_mem_rdf ha hlt)⟩
+      holds := fun t ht => hG t (hk t ht) }⟩
+
+/-- Every axiom of O1 other than a key holds in J, for an OWL 2 RL ontology
+O1 whose triples hold in `M` and whose literals are covered by the datatype
+rules. -/
+theorem sat_of_mem {O1 : Ontology} (hdtx : K.dtx = dtxOf D O1) (hG : K.Holds (RDF O1))
     (hlits : ∀ lt ∈ (RDF O1).lits, K.L lt) (wf1 : O1.WellFormed) (grammar1 : O1.RLGrammar)
     (typing1 : O1.Typing) (dtr1 : O1.DatatypeRestrictions) (map1 : O1.OverMap D)
     (fresh1 : O1.FreshDatatypes D) (hq : ∀ ax ∈ O1.axs, K.QD ax.hasQDataMax) :
+    ∀ ax ∈ O1.axs, (∀ CE ops dps, ax ≠ .hasKey CE ops dps) → K.J.sat ax := by
+  intro ax hax hnk
+  obtain ⟨a, ha, rfl⟩ := List.mem_map.1 hax
+  have huses := K.good_of_typing hG grammar1 typing1 map1 fresh1 ha
+  obtain ⟨k, hok⟩ := K.axOK_of_mem hG hlits wf1 grammar1 typing1 map1 fresh1 hq ha
+  refine K.sat_axiom hok ?_ (fun CE ops dps h => absurd h (hnk CE ops dps))
+  intro DT DR hdd
+  have hrl := hok.rl
+  have hwf := hok.wf
+  rw [hdd] at hax hrl hwf huses ⊢
+  simp only [Axiom.isRL] at hrl
+  simp only [Axiom.wf, Bool.and_eq_true] at hwf
+  have hdef : DT ∈ O1.definedDatatypes := List.mem_filterMap.2 ⟨_, hax, rfl⟩
+  obtain ⟨hn, hl, hm⟩ := fresh1 DT hdef
+  have hDT : DT ∈ O1.datatypes :=
+    List.mem_flatMap.2 ⟨_, hax, by simp [Axiom.datatypes]⟩
+  have hcount : O1.definedDatatypes.count DT = 1 := by
+    have := dtr1.1 DT hDT
+    have hl' : (DT == V.rdfsLiteral) = false := by simpa using hl
+    have hm' : owl2DatatypeMapIRIs.contains DT = false := by simpa using hm
+    rw [hl', hm'] at this
+    simp only [List.count_cons, List.count_nil] at this
+    by_cases hc : (O1.definedDatatypes.count DT == 1) = true
+    · simpa using hc
+    · simp [hc] at this
+  exact K.sat_datatypeDefinition hdtx hn hl
+    (fun DR' h' => by
+      have := filterMap_count_unique _ DT O1.axs h' hax rfl rfl hcount
+      cases this; rfl)
+    hax hrl hwf.2 (fun u hu => huses u (by simp [Axiom.uses, hu]))
+
+/-- J is a model of O1, for an OWL 2 RL ontology O1 whose triples hold in
+`M` and whose literals are covered by the datatype rules, when `M` also
+satisfies prp-key. -/
+theorem j_model {O1 : Ontology} (hdtx : K.dtx = dtxOf D O1) (hG : K.Holds (RDF O1))
+    (hlits : ∀ lt ∈ (RDF O1).lits, K.L lt) (wf1 : O1.WellFormed) (grammar1 : O1.RLGrammar)
+    (typing1 : O1.Typing) (dtr1 : O1.DatatypeRestrictions) (map1 : O1.OverMap D)
+    (fresh1 : O1.FreshDatatypes D) (hq : ∀ ax ∈ O1.axs, K.QD ax.hasQDataMax)
+    (h19 : ∀ n, 1 ≤ n → (Rules.prpKey n).Holds K.M) :
     IsModel K.J O1 := by
   have hsat : ∀ ax ∈ O1.axs, K.J.sat ax := by
     intro ax hax
-    obtain ⟨a, ha, rfl⟩ := List.mem_map.1 hax
-    obtain ⟨k, hk⟩ := rdf_mem_of_axiom ha
-    have huses := K.good_of_typing hG grammar1 typing1 map1 fresh1 ha
-    have hok : K.AxOK a.ax k :=
-      { rl := grammar1.1 a ha
-        wf := wf1 a ha
-        qd := hq a.ax hax
-        uses := huses
-        lits := fun lt hlt => ⟨map1.1 lt
-          (List.mem_append_left _ (List.mem_flatMap.2 ⟨a, ha, List.mem_append_left _ hlt⟩)),
-          hlits lt (lit_mem_rdf ha hlt)⟩
-        holds := fun t ht => hG t (hk t ht) }
-    apply K.sat_axiom hok
-    intro DT DR hdd
-    have hrl := hok.rl
-    have hwf := hok.wf
-    rw [hdd] at hax hrl hwf huses ⊢
-    simp only [Axiom.isRL] at hrl
-    simp only [Axiom.wf, Bool.and_eq_true] at hwf
-    have hdef : DT ∈ O1.definedDatatypes := List.mem_filterMap.2 ⟨_, hax, rfl⟩
-    obtain ⟨hn, hl, hm⟩ := fresh1 DT hdef
-    have hDT : DT ∈ O1.datatypes :=
-      List.mem_flatMap.2 ⟨_, hax, by simp [Axiom.datatypes]⟩
-    have hcount : O1.definedDatatypes.count DT = 1 := by
-      have := dtr1.1 DT hDT
-      have hl' : (DT == V.rdfsLiteral) = false := by simpa using hl
-      have hm' : owl2DatatypeMapIRIs.contains DT = false := by simpa using hm
-      rw [hl', hm'] at this
-      simp only [List.count_cons, List.count_nil] at this
-      by_cases hc : (O1.definedDatatypes.count DT == 1) = true
-      · simpa using hc
-      · simp [hc] at this
-    exact K.sat_datatypeDefinition hdtx hn hl
-      (fun DR' h' => by
-        have := filterMap_count_unique _ DT O1.axs h' hax rfl rfl hcount
-        cases this; rfl)
-      hax hrl hwf.2 (fun u hu => huses u (by simp [Axiom.uses, hu]))
+    by_cases hk : ∃ CE ops dps, ax = .hasKey CE ops dps
+    · obtain ⟨CE, ops, dps, rfl⟩ := hk
+      obtain ⟨a, ha, hae⟩ := List.mem_map.1 hax
+      obtain ⟨k, hok⟩ := K.axOK_of_mem hG hlits wf1 grammar1 typing1 map1 fresh1 hq ha
+      rw [hae] at hok
+      exact K.sat_hasKey h19 hok
+    · exact K.sat_of_mem hdtx hG hlits wf1 grammar1 typing1 dtr1 map1 fresh1 hq ax hax
+        (fun CE ops dps h => hk ⟨CE, ops, dps, h⟩)
   exact ⟨fun x => K.q (.bnode (.anon x)), by rw [K.reinterp_J]; exact hsat⟩
 
 end Ctx
@@ -532,14 +562,15 @@ theorem complete_gen (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (Rs : T
     · exact this
     · exact FOsk_imp_FOex M ρ this
   obtain ⟨β, hβ⟩ := sat_FOex.1 hF
-  let K : Ctx D := ⟨M, β, rules47_of_on hI, _, dtOn_of_on hI, dtxOf D O1⟩
+  have hR := rules47_of_on hI
+  let K : Ctx D := ⟨M, β, ⟨hR.1, T5K.of_T5 hR.2.1, hR.2.2⟩, _, dtOn_of_on hI, dtxOf D O1⟩
   have hG : K.Holds (RDF O1) := hβ
   have hM1 : IsModel K.J O1 := K.j_model rfl hG (fun _ h => lits_append_left h) h.wf1 h.grammar1
     h.typing1 h.dtr1 h.map1 h.fresh1 (fun ax hax => by
       rcases hq with hq | ⟨h₁, h₂⟩
       · exact Or.inl (hq ax hax)
       · exact Or.inr ⟨(Rule.sat_toFormula _ M ρ).1 (hΓ _ (Or.inr h₁)),
-          (Rule.sat_toFormula _ M ρ).1 (hΓ _ (Or.inr h₂))⟩)
+          (Rule.sat_toFormula _ M ρ).1 (hΓ _ (Or.inr h₂))⟩) hR.2.1.t5_r19
   obtain ⟨f', hf'⟩ := hE K.J hM1
   -- the facts of O2's assertions
   have hfacts : ∀ a ∈ O2.axioms, a.ax.isPR1Assertion = true → ∀ k, _ :=
@@ -688,9 +719,10 @@ theorem inconsistent_complete (D : DatatypeMap) (rd : Reading) (O1 : Ontology)
     · exact this
     · exact FOsk_imp_FOex M ρ this
   obtain ⟨β, hβ⟩ := sat_FOex.1 hF
-  let K : Ctx D := ⟨M, β, rules47_of_on hI, _, dtOn_of_on hI, dtxOf D O1⟩
+  have hR := rules47_of_on hI
+  let K : Ctx D := ⟨M, β, ⟨hR.1, T5K.of_T5 hR.2.1, hR.2.2⟩, _, dtOn_of_on hI, dtxOf D O1⟩
   exact hinc ⟨K.J, K.j_model rfl hβ (fun _ h => h) h.rl.1 h.rl.2.1 h.rl.2.2.1 h.rl.2.2.2.2.1 h.map
-    h.fresh (fun ax hax => Or.inl (h.noQDMax ax hax))⟩
+    h.fresh (fun ax hax => Or.inl (h.noQDMax ax hax)) hR.2.1.t5_r19⟩
 
 /-- The same with all instances of the rules. -/
 theorem inconsistent_complete_all (D : DatatypeMap) (rd : Reading) (O1 : Ontology)
