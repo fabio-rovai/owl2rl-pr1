@@ -1,6 +1,7 @@
 import OwlRlPr1.Full.Sound.Main
 import OwlRlPr1.Full.Sound.Gaps
 import OwlRlPr1.Full.Complete.Theorem
+import OwlRlPr1.Full.Complete.Guarded
 
 /-!
 # Theorem PR1, corrected: both directions
@@ -22,6 +23,8 @@ and both readings of blank nodes: completeness from
 `Complete.pr1Repaired2_complete`, soundness from `Sound.pr1_sound`.
 `pr1CorrectedData` does the same for the variant of repair (b) that keeps
 qualified data maximum cardinalities and adds cls-maxdqc1 and cls-maxdqc2.
+`pr1CorrectedGuarded` does it for the variant of repair (a) that keeps
+anonymous individuals and guards prp-key (Complete/Guarded.lean).
 `pr1Corrected_nonvacuous` shows the hypotheses hold, with both sides of the
 conclusion true, for a concrete datatype map that meets the coincidence
 requirement.
@@ -63,6 +66,25 @@ theorem pr1CorrectedData (D : DatatypeMap) (rd : Reading) : PR1CorrectedData D r
   fun O1 O2 h =>
     ⟨Complete.pr1RepairedData2_complete D rd O1 O2 ⟨h.toPR1RepairedDataHyp, h.fresh1⟩,
      Sound.pr1Data_sound D rd O1 O2 ⟨h.toPR1RepairedDataHyp, h.reserved1, h.cards⟩⟩
+
+/-- The hypotheses of the corrected theorem with the guarded variant of
+repair (a): anonymous individuals stay in O1, prp-key is guarded on its
+subjects and key values, and O1 declares its named individuals. -/
+structure PR1CorrectedGuardedHyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop
+    extends PR1RepairedGuardedHyp D O1 O2 where
+  fresh1 : O1.FreshDatatypes D
+  reserved1 : O1.ReservedOK
+  cards : D.SeparatesCards
+
+def PR1CorrectedGuarded (D : DatatypeMap) (rd : Reading) : Prop :=
+  ∀ O1 O2 : Ontology, PR1CorrectedGuardedHyp D O1 O2 →
+    PR1Conclusion D (RLTheoryGuarded D) rd O1 O2
+
+/-- The corrected theorem with the guarded variant of repair (a). -/
+theorem pr1CorrectedGuarded (D : DatatypeMap) (rd : Reading) : PR1CorrectedGuarded D rd :=
+  fun O1 O2 h =>
+    ⟨Complete.pr1RepairedGuarded_complete D rd O1 O2 h.toPR1RepairedGuardedHyp h.fresh1,
+     Sound.pr1Guarded_sound D rd O1 O2 ⟨h.toPR1RepairedGuardedHyp, h.reserved1, h.cards⟩⟩
 
 /-- The hypotheses are not vacuous: they hold for `Onv` and `O2nv` with the
 datatype map `Dnni`, which contains xsd:nonNegativeInteger and meets the
