@@ -19,6 +19,19 @@ syntax, the full Direct Semantics, the full mapping and the 78 rules:
   every rule set containing prp-key and eq-rep-s, under both readings;
 * `only_assertions_untyped`: an O2 made of PR1 assertions that uses a class or
   property outside Table 5 fails the typing constraints.
+
+How `Repair.repaired_sound` (fragment) relates to `PR1Repaired`. It proves
+the soundness half (FO entailment implies Direct entailment) for the
+fragment's syntax (named classes, keys, functional properties, the four
+assertion forms), O1 without punning or anonymous individuals, O2 of PR1
+assertions, and every rule set whose members are among 8 of the 78 rules
+(prp-key at every length, prp-fp, eq-ref, eq-sym, eq-trans, eq-rep-s,
+eq-rep-p, eq-rep-o). It does not imply the soundness half of `PR1Repaired`:
+more rules give more first-order entailments, so soundness for `RLTheory D`
+is the stronger claim, and the fragment's types are not embedded in the full
+ones. The implication runs the other way: the soundness half of
+`PR1Repaired`, restricted to the fragment's image and to sub-theories of
+`RLTheory D` (by `FOEntails.mono`), gives `repaired_sound` back.
 -/
 
 set_option linter.constructorNameAsVariable false
