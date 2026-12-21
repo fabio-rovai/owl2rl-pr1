@@ -4,8 +4,9 @@ import OwlRlPr1.Full.Statement
 /-!
 # The term interpretation of a model of the rules
 
-Given a first-order structure `M` that satisfies the rules of Tables 4-7 and
-the datatype rules of Table 8 for a set `L` of literals, and an assignment
+Given a first-order structure `M` that satisfies the rules of Tables 4-7
+other than prp-key and the datatype rules of Table 8 for a set `L` of
+literals, and an assignment
 `β` of blank nodes, `Ctx.J` is a Direct Semantics interpretation read off
 `M`:
 
@@ -45,13 +46,14 @@ structure DtOn (D : DatatypeMap) (L : Literal → Prop) (M : Structure) : Prop w
   notType : ∀ lt dt v, L lt → dt ∈ rlDatatypes → D.value lt = some v → D.NotInValueSpace dt v →
     (Rules.dtNotType lt dt).Holds M
 
-/-- A model of the rules of Tables 4-7 and of the datatype rules for the
-literals in `L`, an assignment of blank nodes, and the extension chosen for
-datatypes outside NDT. -/
+/-- A model of the rules of Tables 4-7 other than prp-key and of the
+datatype rules for the literals in `L`, an assignment of blank nodes, and the
+extension chosen for datatypes outside NDT. prp-key is used only for keys
+(`sat_hasKey` takes it as a hypothesis). -/
 structure Ctx (D : DatatypeMap) where
   M : Structure
   β : BNode → M.D
-  rules : T4 M ∧ T5 M ∧ T6 M ∧ T7 M
+  rules : T4 M ∧ T5K M ∧ T6 M ∧ T7 M
   L : Literal → Prop
   dt : DtOn D L M
   dtx : IRI → D.Val ⊕ Unit → Prop
@@ -83,7 +85,7 @@ theorem holds_append {G₁ G₂ : Graph} : K.Holds (G₁ ++ G₂) ↔ K.Holds G�
 theorem holds_nil : K.Holds [] := fun _ h => nomatch h
 
 theorem t4 : T4 K.M := K.rules.1
-theorem t5 : T5 K.M := K.rules.2.1
+theorem t5 : T5K K.M := K.rules.2.1
 theorem t6 : T6 K.M := K.rules.2.2.1
 theorem t7 : T7 K.M := K.rules.2.2.2
 

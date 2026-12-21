@@ -21,6 +21,10 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.ListSem.ne_nil
 
+/-- info: 'OwlRlPr1.Full.Complete.T5K.of_T5' does not depend on any axioms -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.T5K.of_T5
+
 /-- info: 'OwlRlPr1.Full.Complete.caxAdc_ap' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.caxAdc_ap
@@ -1001,6 +1005,10 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.CoreHyp.of_repairedData2
 
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.axOK_of_mem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.axOK_of_mem
+
 /-- info: 'OwlRlPr1.Full.Complete.Ctx.dr_ext_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.Ctx.dr_ext_iff
@@ -1032,6 +1040,10 @@ other two pin files.
 /-- info: 'OwlRlPr1.Full.Complete.Ctx.sat_datatypeDefinition' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.Ctx.sat_datatypeDefinition
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.sat_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.sat_of_mem
 
 /-- info: 'OwlRlPr1.Full.Complete.chainPairs_cases' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in

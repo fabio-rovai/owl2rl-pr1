@@ -217,8 +217,36 @@ end T4
 
 /-! ## Table 5 -/
 
+/-- The rules of Table 5 other than prp-key (`Pinned.Rules.T5` without
+`t5_r19`), so that the term interpretation can be built from a model of a
+rule set with prp-key replaced, such as `RLTheoryGuarded`. -/
+structure T5K (M : Structure) : Prop where
+  t5_r2 : ∀ ap ∈ builtinAnnotationProperties, (Rules.prpAp ap).Holds M
+  t5_r3 : Rules.prpDom.Holds M
+  t5_r4 : Rules.prpRng.Holds M
+  t5_r5 : Rules.prpFp.Holds M
+  t5_r6 : Rules.prpIfp.Holds M
+  t5_r7 : Rules.prpIrp.Holds M
+  t5_r8 : Rules.prpSymp.Holds M
+  t5_r9 : Rules.prpAsyp.Holds M
+  t5_r10 : Rules.prpTrp.Holds M
+  t5_r11 : Rules.prpSpo1.Holds M
+  t5_r12 : ∀ n, 1 ≤ n → (Rules.prpSpo2 n).Holds M
+  t5_r13 : Rules.prpEqp1.Holds M
+  t5_r14 : Rules.prpEqp2.Holds M
+  t5_r15 : Rules.prpPdw.Holds M
+  t5_r16 : ∀ n i j, 1 ≤ i → i < j → j ≤ n → (Rules.prpAdp n i j).Holds M
+  t5_r17 : Rules.prpInv1.Holds M
+  t5_r18 : Rules.prpInv2.Holds M
+  t5_r20 : Rules.prpNpa1.Holds M
+  t5_r21 : Rules.prpNpa2.Holds M
+
+theorem T5K.of_T5 (h : Pinned.Rules.T5 M) : T5K M :=
+  ⟨h.t5_r2, h.t5_r3, h.t5_r4, h.t5_r5, h.t5_r6, h.t5_r7, h.t5_r8, h.t5_r9, h.t5_r10, h.t5_r11,
+   h.t5_r12, h.t5_r13, h.t5_r14, h.t5_r15, h.t5_r16, h.t5_r17, h.t5_r18, h.t5_r20, h.t5_r21⟩
+
 section T5
-variable (h : Pinned.Rules.T5 M)
+variable (h : T5K M)
 include h
 
 theorem prpDom_ap {p c x y : M.D} (h1 : M.T p (cI M (.rdfs "domain")) c) (h2 : M.T x p y) :
@@ -382,8 +410,10 @@ theorem prpSpo2_ap {p x : M.D} {ps us : List M.D} (hlen : us.length = ps.length 
   change M.T (us.getD 0 x) p (us.getD ps.length x) at this
   rwa [e1, e2] at this
 
+end T5
+
 /-- prp-key, for key values `zs` shared by `x` and `y`. -/
-theorem prpKey_ap {c u x y : M.D} {ps zs : List M.D} (hlen : zs.length = ps.length)
+theorem prpKey_ap (h19 : ∀ n, 1 ≤ n → (Rules.prpKey n).Holds M) {c u x y : M.D} {ps zs : List M.D} (hlen : zs.length = ps.length)
     (h1 : M.T c (cI M (.owl "hasKey")) u) (hL : ListSem M u ps)
     (hx : M.T x (cI M (.rdf "type")) c) (hy : M.T y (cI M (.rdf "type")) c)
     (hkey : ∀ k (hk : k < ps.length), M.T x ps[k] (zs[k]'(by omega)) ∧ M.T y ps[k] (zs[k]'(by omega))) :
@@ -402,7 +432,7 @@ theorem prpKey_ap {c u x y : M.D} {ps zs : List M.D} (hlen : zs.length = ps.leng
   have hget : ∀ k (hk : k < ps.length), ps.getD k x = ps[k] ∧ zs.getD k x = zs[k]'(by omega) :=
     fun k hk => ⟨by simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hk],
       by simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (show k < zs.length by omega)]⟩
-  exact h.t5_r19 ps.length hge (withCells σ "L" τ) (by
+  exact h19 ps.length hge (withCells σ "L" τ) (by
     intro a ha
     simp only [prpKey, keyAtoms, List.mem_append, List.mem_cons, List.mem_map, List.mem_range,
       List.cons_append, List.nil_append, List.append_assoc] at ha
@@ -416,7 +446,6 @@ theorem prpKey_ap {c u x y : M.D} {ps zs : List M.D} (hlen : zs.length = ps.leng
     · show M.T y (ps.getD k x) (zs.getD k x)
       rw [(hget k hk).1, (hget k hk).2]; exact (hkey k hk).2) _ (List.mem_singleton_self _)
 
-end T5
 
 /-! ## Table 6 -/
 
