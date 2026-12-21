@@ -244,14 +244,18 @@ def PR1Repaired (D : DatatypeMap) (rd : Reading) : Prop :=
 namespace Rules
 
 /-- The missing rule for `DataMaxCardinality( 0 DPE DR )`, modelled on
-cls-maxqc1 with `owl:onDataRange` for `owl:onClass`. -/
+cls-maxqc1 with `owl:onDataRange` for `owl:onClass`. Name and body are the
+repair of PROF-1 in Hoehndorf's lean-semantic-web
+(`defects/logic/repairs/owl-profiles.md`, commit 061a7181d1, 10 Dec 2026). -/
 def clsMaxdqc1 : Rule :=
   ⟨[tr (v "x") (owl "maxQualifiedCardinality") (nn 0), tr (v "x") onProperty (v "p"),
     tr (v "x") (owl "onDataRange") (v "d"), tr (v "u") rdfType (v "x"),
     tr (v "u") (v "p") (v "y"), tr (v "y") rdfType (v "d")], .bot⟩
 
 /-- The missing rule for `DataMaxCardinality( 1 DPE DR )`, modelled on
-cls-maxqc3. -/
+cls-maxqc3. Name and body are the repair of PROF-1 in Hoehndorf's
+lean-semantic-web (`defects/logic/repairs/owl-profiles.md`, commit
+061a7181d1, 10 Dec 2026). -/
 def clsMaxdqc2 : Rule :=
   ⟨[tr (v "x") (owl "maxQualifiedCardinality") (nn 1), tr (v "x") onProperty (v "p"),
     tr (v "x") (owl "onDataRange") (v "d"), tr (v "u") rdfType (v "x"),
