@@ -1,5 +1,7 @@
 import OwlRlPr1.Full.Complete.Theorem
+import OwlRlPr1.Full.Complete.Finding
 import OwlRlPr1.Full.Complete.NonVacuity
+
 /-!
 # Axiom pins for the completeness development
 
@@ -534,6 +536,42 @@ other two pin files.
 /-- info: 'OwlRlPr1.Full.Complete.single_of_wf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.single_of_wf
+
+/-- info: 'OwlRlPr1.Full.Complete.D0_ndt' does not depend on any axioms -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.D0_ndt
+
+/-- info: 'OwlRlPr1.Full.Complete.O1e_inconsistent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.O1e_inconsistent
+
+/-- info: 'OwlRlPr1.Full.Complete.ds1_false' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.ds1_false
+
+/-- info: 'OwlRlPr1.Full.Complete.finding8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.finding8
+
+/-- info: 'OwlRlPr1.Full.Complete.hyp8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.hyp8
+
+/-- info: 'OwlRlPr1.Full.Complete.not_dentails_D0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.not_dentails_D0
+
+/-- info: 'OwlRlPr1.Full.Complete.not_fresh8' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.not_fresh8
+
+/-- info: 'OwlRlPr1.Full.Complete.pr1Repaired_false_D8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.pr1Repaired_false_D8
+
+/-- info: 'OwlRlPr1.Full.Complete.safe_O1e' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.safe_O1e
 
 /-- info: 'OwlRlPr1.Full.Complete.Ctx.clsN_iff' depends on axioms: [propext] -/
 #guard_msgs in
