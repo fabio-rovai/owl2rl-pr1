@@ -1,6 +1,6 @@
-# OWL 2 RL Theorem PR1: counterexamples and a repair, in Lean 4
+# OWL 2 RL Theorem PR1 in Lean 4: the full definitions, the statement as written and repaired, and counterexamples
 
-This project checks two things in Lean 4: the OWL 2 RL/RDF rules derive an assertion that is not entailed by the Direct Semantics, in three counterexamples, and the OWL 2 RL/RDF rules are sound when we leave out the anonymous individuals. Theorem PR1 of the W3C OWL 2 Profiles Recommendation states that the OWL 2 RL/RDF rules provide exactly the Direct Semantics entailments for assertions about named individuals.
+This project now has the full definitions needed to state Theorem PR1 of the OWL 2 Profiles Recommendation and to prove a repaired version. We have the whole OWL 2 syntax, with OWL 2 RL as checks, the Direct Semantics with the datatype map as a parameter, the RDF mapping with annotations, and all 78 rules. We have also stated PR1 as written and as a repaired version, and have refuted the original.
 
 Lean 4.33.1, core only, no Mathlib, no dependencies. Local project.
 
@@ -12,13 +12,108 @@ OWL 2 Web Ontology Language Profiles (Second Edition), W3C Recommendation 11 Dec
 
 The Recommendation gives a proof sketch only.
 
-## Why the rules and the Direct Semantics disagree
+## The full development
+
+The Direct Semantics tables and the rules are all fields in Lean. The docstring of each field is the exact cell text from w3c-pinned, and its check.py passes on both modules: 62 of 62 for Direct Semantics Tables 1 and 3 to 10, and 78 of 78 for Profiles Tables 4 to 9. The second gate makes sure that each rule field names the rule it states.
+
+We use one syntax for all of OWL 2. We carve out OWL 2 RL with three decidable sort checks for subclass, superclass and equivalence positions. The profile itself restricts where constructs can be used. The semantics and the mapping are defined once for the entire language, so separate RL types would mean three copies of each, which is not what we want.
+
+| Module | Lines | Contents |
+|---|---|---|
+| `OwlRlPr1/Full/Syntax.lean` | 321 | IRIs, literals, individuals, every class expression, data range, axiom and annotation of the structural specification |
+| `OwlRlPr1/Full/Datatype.lean` | 147 | the datatype map as a parameter, with its assumptions as fields; the 32 RL datatypes |
+| `OwlRlPr1/Full/Uses.lean` | 388 | entity uses, literals, datatypes and anonymous individuals of expressions and ontologies |
+| `OwlRlPr1/Full/RL.lean` | 683 | RL sorts (`isSub`, `isSuper`, `isEquiv`), well-formedness, §5.8.1 typing, punning, §11.2 global restrictions incl. anonymous individuals, `InRL`, `OverMap` |
+| `OwlRlPr1/Full/Direct.lean` | 325 | interpretations with NAMED, Tables 1 and 3-10, re-interpretation of anonymous individuals (§2.4), `DEntails` |
+| `OwlRlPr1/Full/Pinned/DirectSemantics.lean` | 865 | the 62 pinned rows, proved to hold of the definitions |
+| `OwlRlPr1/Full/RDF.lean` | 646 | T(O) for every construct (Table 1), TANN (Table 2), annotated axioms (§2.3), positional fresh blank nodes, SEQ |
+| `OwlRlPr1/Full/FO.lean` | 406 | first-order syntax and semantics, FO(G) existential and Skolem, `false` as ⊥, `FOEntails.mono` |
+| `OwlRlPr1/Full/Rules.lean` | 570 | the 78 rules, list rules as schemas by length, datatype rules over the map, `RLTheory`, `RLTheoryOn`, `RuleName.count` |
+| `OwlRlPr1/Full/Pinned/Rules.lean` | 1395 | the 78 pinned rules; a structure satisfies R iff it satisfies Tables 4-9 |
+| `OwlRlPr1/Full/Statement.lean` | 361 | `PR1Original`, `PR1Repaired` and the two alternative repairs |
+| `OwlRlPr1/Full/SafeModel.lean`, `SafeModelRules.lean` | 397, 581 | a model of all 78 rules and FO(G) for every graph passing a decidable check |
+| `OwlRlPr1/Full/Port.lean` | 520 | the fragment's counterexamples on the full definitions |
+| `OwlRlPr1/Full/Findings.lean` | 438 | Findings 1-4 |
+| `OwlRlPr1/Full/NonVacuity.lean` | 196 | a Direct model, a model of R ∪ FO(RDF(O)), and a repaired instance where both sides hold |
+| `OwlRlPr1/Full/Pins.lean` | 1066 | 263 axiom pins |
+
+## The statements
+
+PR1Original is the theorem as the Recommendation states it. PR1Repaired adds 4 repairs. The table below contains the repairs with their reasons. Both take a datatype map and a reading of blank nodes. Neither is proved yet.
+
+```lean
+def PR1Conclusion (D : DatatypeMap) (R : Theory) (rd : Reading) (O1 O2 : Ontology) : Prop :=
+  DEntails D O1 O2 ↔ FOEntails (R.add (rd.FO (RDF O1))) (FOex (RDF O2))
+
+def PR1Original (D : DatatypeMap) (rd : Reading) : Prop :=
+  ∀ O1 O2 : Ontology, PR1Hyp D O1 O2 → PR1Conclusion D (RLTheory D) rd O1 O2
+
+def PR1Repaired (D : DatatypeMap) (rd : Reading) : Prop :=
+  ∀ O1 O2 : Ontology, PR1RepairedHyp D O1 O2 → PR1Conclusion D (RLTheory D) rd O1 O2
+```
+
+| `PR1RepairedHyp` fields kept from PR1 | |
+|---|---|
+| `rl1`, `rl2`, `map1`, `map2` | O1 and O2 are OWL 2 RL ontologies over D (`InRL`, `OverMap D`) |
+| `pun1`, `pun2` | no punning |
+| `noAnn1` | no SubAnnotationPropertyOf, AnnotationPropertyDomain, AnnotationPropertyRange in O1 |
+| `imports1`, `imports2` | no imports (not modelled) |
+
+| Repair | Field | Reason | Lean |
+|---|---|---|---|
+| (a) no anonymous individual in O1 | `anon1` | Table 9 needs x, y and zi in NAMED, and "NAMED is a subset of ΔI such that (a)I ∈ NAMED for each named individual a ∈ VI" (§2.2); prp-key has no guard | `Port.pr1_original_false`, `Findings.pr1_original_false_any` |
+| (b) no `DataMaxCardinality( n DPE DR )` in O1 | `noQDMax1` | RL admits it (§4.2.3), Table 1 maps it to `owl:onDataRange`, which no rule reads | `Findings.prof1_letter` |
+| (c) O2 may declare the classes and properties its assertions use | `o2` | §5.8.1: "If an object property with an IRI I occurs in some axiom in Ax, then I is declared in Ax as an object property"; an O2 of assertions declares nothing | `Port.only_assertions_untyped` |
+| (d) O2 has no ontology IRI, no ontology annotations, no axiom annotations | `o2` | Table 1 header rows and §2.3.1 reification produce triples no rule derives | `Findings.finding2_iri`, `finding2_annotation`, `finding3` |
+
+| Alternative | Change |
+|---|---|
+| `PR1RepairedDataRules` | (b) dropped; rules `cls-maxdqc1` and `cls-maxdqc2` added (`RLTheoryData`) |
+| `PR1RepairedGuarded` | (a) dropped; prp-key guarded on `?x`, `?y` and every object-key value with `owl:NamedIndividual` (`prpKeyNamed`); O1 declares its named individuals |
+| `PR1RepairedGuardedXY` | as above with the guard on `?x`, `?y` only; refuted by Finding 1 |
+
+## Findings
+
+Formalising the full definitions forced 4 new findings beyond the two known counterexamples. Each of the new findings is a Lean theorem. The most important of these is that the guarding of prp-key on the two key subjects is not enough, the key values must also be named. A guard on the key subjects alone is how some 2026 engines restrict the rule.
+
+| # | Finding | Spec text it contradicts | Lean |
+|---|---|---|---|
+| 1 | A guard on `?x` and `?y` does not repair prp-key: with `HasKey( :C ( :p ) () )`, `:p(:a _:x)`, `:p(:b _:y)`, `FunctionalObjectProperty( :q )`, `:q(_:w _:x)`, `:q(_:w _:y)`, the rules derive `SameIndividual( :a :b )` and the Direct Semantics does not. The same witness refutes PR1Original for every datatype map, with named key subjects and no literal | Table 9: "( x , zi ) ∈ (OPEi)OP and ( y , zi ) ∈ (OPEi)OP and zi ∈ NAMED for each 1 ≤ i ≤ m"; §11.2 allows the anonymous tree `_:x - _:w - _:y` | `Findings.finding1`, `guardedXY_false`, `pr1_original_false_any` |
+| 2 | O2 with an ontology IRI, or with only an ontology annotation, meets PR1's hypotheses, is entailed by every ontology, and its header triple is never derived, so the "only if" direction fails | Table 1: "ontologyIRI rdf:type owl:Ontology", "TANN(annotation1, ontologyIRI)"; Direct Semantics §1: annotations "have no semantic meaning" | `Findings.finding2_iri`, `finding2_annotation`, `pr1_original_false_only_if` |
+| 3 | An annotated assertion in O2 is entailed but its reification triples are not, so "an assertion of the form ClassAssertion( C a )" must exclude axiom annotations | Mapping §2.3.1: "_:x rdf:type owl:Axiom . _:x owl:annotatedSource s ..." | `Findings.finding3` |
+| 4 | PROF-1 holds to the letter with O2 = `ClassAssertion( owl:Nothing :a )`, which needs no declaration | Structural Spec §5.8, Table 5: "Declaration( Class( owl:Nothing ) )" is built in | `Findings.prof1_letter` |
+
+| # | Recorded, not proved | Spec text | Where |
+|---|---|---|---|
+| 5 | The list of single-main-triple axiom types omits DatatypeDefinition, SubAnnotationPropertyOf, AnnotationPropertyDomain and AnnotationPropertyRange; the opening condition covers them | Mapping §2.3.1: "This is the case if ax' is of type SubClassOf, ..." | `AnnAxiom.toRDF` |
+| 6 | dt-eq and dt-type2 must range over literals outside RDF(O1), or O2's other lexical forms of the same value are lost; `RLTheoryOn` must take RDF(O1) and RDF(O2) | Table 8: "for all literals lt1 and lt2 with the same data value" | `RLTheoryOn` |
+| 7 | `SameIndividual( :a :a )` with a fresh `:a` breaks completeness under a list reading; the set reading excludes it | Structural Spec §2.1: "By default, all associations are sets" | `Axiom.wf` |
+
+## The counterexamples on the full definitions
+
+The counterexamples carry over to the full definitions. The letter witness refutes PR1Original for every datatype map in which the literal 1 has a value, and a new witness with named key subjects refutes it for every datatype map. A third witness refutes the other direction.
+
+| Theorem | Statement |
+|---|---|
+| `Port.pr1_fails_letter` | example 3 meets `PR1Hyp`; any rule set with prp-key, eq-rep-s and prp-fp entails FO(RDF(O2)) under both readings; the Direct Semantics does not |
+| `Port.pr1_original_false` | `¬ PR1Original D rd`, from `pr1_fails_letter` at R = `RLTheory D`, which contains the three rules |
+| `Port.pr1_false` | example 2 refutes PR1 for every rule set with prp-key and eq-rep-s, both readings |
+| `Findings.pr1_original_false_any` | `¬ PR1Original D rd` for every D |
+| `Findings.pr1_original_false_only_if` | the "only if" direction fails too |
+
+repaired_sound is the soundness direction for the fragment, with 8 of the 78 rules. It is not yet a special case of PR1Repaired. The full theorem requires that every rule be sound on the full syntax. This is the next step.
+
+## The fragment (`OwlRlPr1/Fragment/`)
+
+This project checks two things in Lean 4: the OWL 2 RL/RDF rules derive an assertion that is not entailed by the Direct Semantics, in three counterexamples, and the OWL 2 RL/RDF rules are sound when we leave out the anonymous individuals. Theorem PR1 of the W3C OWL 2 Profiles Recommendation states that the OWL 2 RL/RDF rules provide exactly the Direct Semantics entailments for assertions about named individuals.
+
+### Why the rules and the Direct Semantics disagree
 
 The rules and the Direct Semantics disagree as to what constitutes a key in the context of NAMED. The Direct Semantics states that a key only applies to elements of NAMED, and that an anonymous individual does not have to be an element of NAMED. The rule prp-key does not have such a guard.
 
 In RDF(O1), the anonymous individual `_:x` is a blank node and prp-key matches it and derives `_:x owl:sameAs :a`. The eq-rep-s rule then copies the other triples of `_:x` onto `:a`.
 
-## Specification text the formalisation rests on
+### Specification text the formalisation rests on
 
 - Direct Semantics §2.2 (https://www.w3.org/TR/owl2-direct-semantics/): "NAMED is a subset of ΔI such that (a)I ∈ NAMED for each named individual a ∈ VI." Named and anonymous individuals are interpreted by the same function ⋅I.
 - Direct Semantics §2.3.5, Table 9: "HasKey( CE ( OPE1 ... OPEm ) ( DPE1 ... DPEn ) ) | ∀ x , y , z1 , ... , zm , w1 , ... , wn : if x ∈ (CE)C and x ∈ NAMED and y ∈ (CE)C and y ∈ NAMED and ( x , zi ) ∈ (OPEi)OP and ( y , zi ) ∈ (OPEi)OP and zi ∈ NAMED for each 1 ≤ i ≤ m and ( x , wj ) ∈ (DPEj)DP and ( y , wj ) ∈ (DPEj)DP for each 1 ≤ j ≤ n then x = y"
@@ -37,7 +132,7 @@ In RDF(O1), the anonymous individual `_:x` is a blank node and prp-key matches i
 - Structural Specification §9.5: "The semantics of key axioms is specific in that these axioms apply only to individuals explicitly introduced in the ontology by name, and not to unnamed individuals".
 - Structural Specification §11.2, restrictions on anonymous individuals: none in SameIndividual, DifferentIndividuals or negative assertions, and the anonymous individual graph must be a forest with the stated side conditions.
 
-## The three counterexamples
+### The three counterexamples
 
 | | O1 (besides declarations) | O2 | Rules used | Lean |
 |---|---|---|---|---|
@@ -51,7 +146,7 @@ The O2 with a property assertion is open to an objection, because it does not me
 
 `only_assertions_untyped` proves the general point: an O2 made only of PR1 assertions that uses any class or property fails the typing constraints. `pr1_fails_declared` shows example 1 still refutes PR1 when O2 is given the declaration of `:op`.
 
-The headline statement, as written in `OwlRlPr1/Counterexample.lean`:
+The headline statement, as written in `OwlRlPr1/Fragment/Counterexample.lean`:
 
 ```lean
 theorem pr1_fails_letter (R : Theory) (hk : R (prpKey 1).toFormula) (he : R eqRepS.toFormula)
@@ -64,13 +159,13 @@ theorem pr1_fails_letter (R : Theory) (hk : R (prpKey 1).toFormula) (he : R eqRe
 
 `R` is any set of first-order sentences containing the three rules, so in particular the OWL 2 RL/RDF rules: adding rules can only add entailments (`FOEntails.mono`).
 
-## How FO of a graph is read
+### How FO of a graph is read
 
 PR1 never defines FO of a graph beyond writing triples with the predicate T. We formalise three readings of blank nodes in the premise: existential variables (`FOex`, the usual RDF reading and the weakest premise), Skolem constants (`FOsk`) and free variables (`FOfree`). The entailment is proved under all three.
 
 Conclusions are always read existentially.
 
-## Modelling choices
+### Modelling choices
 
 We have to make some choices about what we want to model. We have no IRI or imports in our ontologies, so the header is a blank node on both sides. The axiom closure is the ontology itself. We read the typing constraints as stated: every class and property used must be declared, and individuals need not be declared.
 
@@ -78,7 +173,7 @@ In each of the countermodels, NAMED is exactly the set of objects that interpret
 
 The rest of the encoding: ΔI and ΔD are separate Lean types, so they are disjoint; `Interp.reinterp` is the J of §2.4; the keys of Table 9 are stated with the universally quantified zi and wj moved into the antecedent as existentials; the rules are deep-embedded first-order sentences (`Rule.toFormula`, the universal closure of body → head) with Tarski satisfaction (`Formula.sat`); list cells of `T(SEQ ...)` are the fresh blank nodes `cell k j` (axiom index, position).
 
-## The repaired statement
+### The repaired statement
 
 `repaired_sound` proves the soundness direction for any O1 in the fragment with no anonymous individual and no punning, any O2 of PR1 assertions, and any rule set built from prp-key for every key length, prp-fp and six equality rules. The proof builds a first-order model from a Direct model whose domain holds only NAMED objects.
 
@@ -92,9 +187,7 @@ The six equality rules are eq-ref, eq-sym, eq-trans, eq-rep-s, eq-rep-p and eq-r
 
 ## What is not proved
 
-We have not modelled the full set of OWL 2 RL/RDF rules. The soundness result covers prp-key, prp-fp and six equality rules, so it is not the soundness result for the whole rule set, which is still open. We do not address the completeness direction of PR1.
-
-Class expressions other than class names, imports, ontology IRIs, annotations on axioms and datatype maps are outside the fragment. Another possible repair, guarding prp-key so it only fires on owl:NamedIndividual nodes, was not formalised.
+We have not yet proven either direction of PR1Repaired. We have not modelled imports, so both statements assume none. We have not formalised the XSD value spaces, so every result holds for any datatype map that has the stated fields, the OWL 2 one included.
 
 ## Prior art
 
@@ -106,24 +199,30 @@ This is an independent reproduction, not a discovery. Robert Hoehndorf published
 
 ## Files
 
+The full development is listed above. The fragment:
+
 | File | Contents |
 |---|---|
-| `OwlRlPr1/Syntax.lean` | IRIs, individuals, axioms, PR1's hypotheses, RL restrictions, typing constraints |
-| `OwlRlPr1/Direct.lean` | Direct Semantics interpretations, satisfaction, models, entailment |
-| `OwlRlPr1/RDF.lean` | The mapping RDF(O) |
-| `OwlRlPr1/FO.lean` | First-order syntax and semantics, FO(G) in three readings, the rules |
-| `OwlRlPr1/Counterexample.lean` | The three counterexamples and `pr1_false` |
-| `OwlRlPr1/Repair.lean` | The named variants and `repaired_sound` |
-| `OwlRlPr1/Pins.lean` | One axiom pin per theorem |
-| `AxiomAudit.lean` | Walks every constant of the library |
+| `OwlRlPr1/Fragment/Syntax.lean` | IRIs, individuals, axioms, PR1's hypotheses, RL restrictions, typing constraints |
+| `OwlRlPr1/Fragment/Direct.lean` | Direct Semantics interpretations, satisfaction, models, entailment |
+| `OwlRlPr1/Fragment/RDF.lean` | The mapping RDF(O) |
+| `OwlRlPr1/Fragment/FO.lean` | First-order syntax and semantics, FO(G) in three readings, the rules |
+| `OwlRlPr1/Fragment/Counterexample.lean` | The three counterexamples and `pr1_false` |
+| `OwlRlPr1/Fragment/Repair.lean` | The named variants and `repaired_sound` |
+| `OwlRlPr1/Fragment/Pins.lean` | One axiom pin per fragment theorem |
+| `AxiomAudit.lean` | Walks every constant, module and pin of the library |
+| `PinGate.lean` | Each pinned rule field carries its table label and states its rule |
+| `scripts/gates.sh` | `lake clean`, `lake build`, and the two w3c-pinned checks |
 
 ## Build and gates
 
 ```
 export PATH="$HOME/.elan/bin:$PATH"
-lake build
+lake clean && lake build
+python3 ~/projects/w3c-pinned/check.py --doc ds --lean --module OwlRlPr1.Full.Pinned.DirectSemantics --project .
+python3 ~/projects/w3c-pinned/check.py --doc profiles --lean --module OwlRlPr1.Full.Pinned.Rules --project .
 ```
 
-The build checks are simple: every theorem has a pin that records its exact axiom footprint. AxiomAudit walks through the library, checking every constant. We tested the gates: one sorry in a proof breaks two pins and an unpinned sorry, a new axiom, or native_decide fails the audit.
+We have a lake build with three gates: the axiom pins, the audit and the rule-name gate. We broke each of them on purpose; the build failed every time, and then we reverted.
 
 Every footprint is a subset of `[propext, Classical.choice, Quot.sound]`.
