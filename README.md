@@ -35,18 +35,18 @@ We use one syntax for all of OWL 2. We carve out OWL 2 RL with three decidable s
 | `OwlRlPr1/Full/Port.lean` | 520 | the fragment's counterexamples on the full definitions |
 | `OwlRlPr1/Full/Findings.lean` | 438 | Findings 1-4 |
 | `OwlRlPr1/Full/NonVacuity.lean` | 196 | a Direct model, a model of R ∪ FO(RDF(O)), and a repaired instance where both sides hold |
-| `OwlRlPr1/Full/Pins.lean` | 1066 | 263 axiom pins |
 | `OwlRlPr1/Full/Sound/Model.lean`, `Basic.lean` | 501, 318 | the first-order structure built from a Direct model, and its basic lemmas |
 | `OwlRlPr1/Full/Sound/Rules.lean` | 1576 | the 78 rules, `prpKeyNamed`, `cls-maxdqc1` and `cls-maxdqc2` hold in the structure |
 | `OwlRlPr1/Full/Sound/Good.lean`, `Graph.lean`, `Axioms.lean` | 783, 530, 992 | RDF(O1) holds in the structure, under both readings |
 | `OwlRlPr1/Full/Sound/ReadBack.lean` | 268 | J satisfies every O2 whose graph holds in the structure |
-| `OwlRlPr1/Full/Sound/Main.lean` | 125 | `PR1Repaired2` and its variants, and their soundness direction |
-| `OwlRlPr1/Full/Sound/Counterexample.lean` | 382 | Findings 8 and 9, and a `PR1Repaired2` instance where both sides hold |
-| `OwlRlPr1/Full/Sound/Pins.lean` | 1730 | 423 axiom pins |
+| `OwlRlPr1/Full/Sound/Main.lean` | 130 | `PR1Sound`, `PR1SoundData`, `PR1SoundGuarded` and their soundness direction |
+| `OwlRlPr1/Full/Sound/Gaps.lean` | 548 | Gaps A and B; the two new conditions against Structural Spec §5 and Direct Semantics §2.1; non-vacuity |
+| `OwlRlPr1/Full/Sound/Pins.lean` | 1758 | 430 axiom pins |
+| `OwlRlPr1/Full/Pins.lean` | 1066 | 263 axiom pins |
 
 ## The statements
 
-PR1Original is the theorem as the Recommendation states it. PR1Repaired adds 4 repairs. The table below contains the repairs with their reasons. Both take a datatype map and a reading of blank nodes. The soundness direction of PR1Repaired is refuted by Findings 8 and 9. PR1Repaired2 is a version of PR1Repaired with 2 additional hypotheses, and its soundness direction is proved.
+PR1Original is the theorem as the Recommendation states it. PR1Repaired adds 4 repairs. The table below contains the repairs with their reasons. Both take a datatype map and a reading of blank nodes. Neither is proved yet.
 
 ```lean
 def PR1Conclusion (D : DatatypeMap) (R : Theory) (rd : Reading) (O1 O2 : Ontology) : Prop :=
@@ -81,7 +81,7 @@ def PR1Repaired (D : DatatypeMap) (rd : Reading) : Prop :=
 
 ## Findings
 
-Formalising the full definitions forced 4 new findings beyond the two known counterexamples, and proving the soundness direction forced 2 more. Each of the new findings is a Lean theorem. The most important of these is that the guarding of prp-key on the two key subjects is not enough, the key values must also be named. A guard on the key subjects alone is how some 2026 engines restrict the rule.
+Formalising the full definitions forced 4 new findings beyond the two known counterexamples. Each of the new findings is a Lean theorem. The most important of these is that the guarding of prp-key on the two key subjects is not enough, the key values must also be named. A guard on the key subjects alone is how some 2026 engines restrict the rule.
 
 | # | Finding | Spec text it contradicts | Lean |
 |---|---|---|---|
@@ -89,10 +89,6 @@ Formalising the full definitions forced 4 new findings beyond the two known coun
 | 2 | O2 with an ontology IRI, or with only an ontology annotation, meets PR1's hypotheses, is entailed by every ontology, and its header triple is never derived, so the "only if" direction fails | Table 1: "ontologyIRI rdf:type owl:Ontology", "TANN(annotation1, ontologyIRI)"; Direct Semantics §1: annotations "have no semantic meaning" | `Findings.finding2_iri`, `finding2_annotation`, `pr1_original_false_only_if` |
 | 3 | An annotated assertion in O2 is entailed but its reification triples are not, so "an assertion of the form ClassAssertion( C a )" must exclude axiom annotations | Mapping §2.3.1: "_:x rdf:type owl:Axiom . _:x owl:annotatedSource s ..." | `Findings.finding3` |
 | 4 | PROF-1 holds to the letter with O2 = `ClassAssertion( owl:Nothing :a )`, which needs no declaration | Structural Spec §5.8, Table 5: "Declaration( Class( owl:Nothing ) )" is built in | `Findings.prof1_letter` |
-| 8 | `InRL` admits reserved IRIs as entities. O1 = `Declaration( ObjectProperty( owl:sameAs ) )`, `:C(:a)`, `owl:sameAs(:a :b)` meets `PR1RepairedHyp` and both alternatives for every datatype map; eq-rep-s derives `:C(:b)`, and the Direct Semantics does not, since it reads `owl:sameAs` as an ordinary object property | Structural Spec §5.3: "IRIs from the reserved vocabulary other than owl:topObjectProperty and owl:bottomObjectProperty MUST NOT be used to identify object properties in an OWL 2 DL ontology"; §5.1, §5.2, §5.4, §5.5 and §5.6.1 say the same for the other entity kinds | `Sound.Finding.finding8`, `O1r_not_reservedOK` |
-| 9 | `DatatypeMap` lets a map give `"0"` and `"1"` of `xsd:nonNegativeInteger` the same value. Then dt-eq makes the cardinality nodes equal, cls-maxc1 reads `ObjectMaxCardinality( 1 :p )` as `ObjectMaxCardinality( 0 :p )`, and `:C(:a)`, `:p(:a :b)` is inconsistent under the rules but not under the Direct Semantics | Direct Semantics §2.1: "If, however, D contains a datatype DT from the OWL 2 datatype map, then NLS(DT), NFS(DT), (DT)DT, ( LV , DT )LS for each LV ∈ NLS(DT), and ( F , v )FS for each ( F , v ) ∈ NFS(DT) are required to coincide with the definitions for DT in the OWL 2 datatype map." | `Sound.Finding.finding9`, `D01_not_separates` |
-
-In proving the soundness direction, we found two more findings. Findings 8 and 9 are Lean theorems that refute PR1Repaired and both alternative repairs. These are not defects in the Recommendation, but are gaps in our formalisation. InRL leaves out the reserved vocabulary rules of Structural Spec §5.1 to §5.6 and DatatypeMap does not force the OWL 2 values.
 
 | # | Recorded, not proved | Spec text | Where |
 |---|---|---|---|
@@ -112,29 +108,29 @@ The counterexamples carry over to the full definitions. The letter witness refut
 | `Findings.pr1_original_false_any` | `¬ PR1Original D rd` for every D |
 | `Findings.pr1_original_false_only_if` | the "only if" direction fails too |
 
-repaired_sound covers the fragment and 8 of the 78 rules. The full soundness direction for PR1Repaired2 has been proved in OwlRlPr1/Full/Sound for all 78 rules and both readings. This is described in the next section.
+repaired_sound is the soundness direction for the fragment, with 8 of the 78 rules. It is not yet a special case of PR1Repaired. The full theorem requires that every rule be sound on the full syntax. This is the next step.
 
 ## The soundness direction (`OwlRlPr1/Full/Sound/`)
 
-We have proven the soundness direction of PR1Repaired2. This holds for every datatype map, under both readings of FO(RDF(O1)), with all 78 rules. PR1Repaired2 has two hypotheses that PR1Repaired does not: O1 uses reserved IRIs only as built-in entities, and the datatype map gives the literals 0 and 1 different values.
+We have proven the soundness direction of PR1Sound. This holds for every datatype map, under both readings of FO(RDF(O1)), with all 78 rules. PR1Sound has two hypotheses that PR1Repaired does not: O1 uses reserved IRIs only as built-in entities, and the datatype map gives the literals 0 and 1 different values.
 
 ```lean
-structure PR1Repaired2Hyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop extends PR1RepairedHyp D O1 O2 where
+structure PR1SoundHyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop extends PR1RepairedHyp D O1 O2 where
   reserved1 : O1.ReservedOK
   cards : D.SeparatesCards
 
-theorem pr1Repaired2_sound (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology)
-    (h : PR1Repaired2Hyp D O1 O2) :
+theorem pr1_sound (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology)
+    (h : PR1SoundHyp D O1 O2) :
     FOEntails ((RLTheory D).add (rd.FO (RDF O1))) (FOex (RDF O2)) → DEntails D O1 O2
 ```
 
 | Theorem | Rules | Hypotheses |
 |---|---|---|
-| `pr1Repaired2_sound` | `RLTheory D`, all 78 | `PR1Repaired2Hyp` |
-| `pr1RepairedDataRules2_sound` | `RLTheoryData D`, with `cls-maxdqc1` and `cls-maxdqc2` | `PR1RepairedDataRules2Hyp` |
-| `pr1RepairedGuarded2_sound` | `RLTheoryGuarded D`, with `prpKeyNamed` | `PR1RepairedGuarded2Hyp` |
-| `pr1Repaired2_iff_complete` | | `PR1Repaired2 D rd` is equivalent to its completeness direction |
-| `Sound.Finding.pr1Repaired2_hyp_onv` | | `PR1Repaired2Hyp` holds of the non-vacuity instance and both sides hold |
+| `Sound.pr1_sound` | `RLTheory D`, all 78 | `PR1SoundHyp` |
+| `Sound.pr1Data_sound` | `RLTheoryData D`, with `cls-maxdqc1` and `cls-maxdqc2` | `PR1SoundDataHyp`, `PR1RepairedDataHyp` with the two conditions |
+| `Sound.pr1Guarded_sound` | `RLTheoryGuarded D`, with `prpKeyNamed` | `PR1SoundGuardedHyp`, `PR1RepairedGuardedHyp` with the two conditions |
+| `Sound.pr1Sound_iff_complete` | | `PR1Sound D rd` is equivalent to its completeness direction |
+| `Sound.Gap.pr1Sound_hyp_onv`, `pr1Sound_hyp_Dnni` | | `PR1SoundHyp` holds of the non-vacuity instance and both sides hold |
 
 Each footprint is `[propext, Classical.choice, Quot.sound]`.
 
@@ -143,6 +139,25 @@ The proof takes a Direct model J of O1 and builds a first order structure from i
 All 78 rules hold in the structure, and RDF(O1) holds in it under both readings. Therefore, FO(RDF(O2)) holds in it, by the entailment. We read the triples of O2 back, and that means that J satisfies O2.
 
 The structure of the repaired theorem keeps only the objects in NAMED, because prp-key needs it. In the guarded variant the structure keeps every object. The data-rules variant uses the same structure as the repaired theorem.
+
+## Formalisation gaps
+
+The soundness proof found two gaps in our first formalisation: Gap A and Gap B. InRL was weaker than Structural Spec §5, and DatatypeMap was weaker than Direct Semantics §2.1. Neither is a defect in the Recommendation. Each of these gaps provides a counterexample to the soundness direction of PR1Repaired and both alternatives, so PR1Sound adds the missing condition as a hypothesis.
+
+| Gap | Counterexample | Spec text | Lean |
+|---|---|---|---|
+| A, reserved IRIs used as entities | O1 = `Declaration( ObjectProperty( owl:sameAs ) )`, `:C(:a)`, `owl:sameAs(:a :b)` meets `PR1RepairedHyp` and both alternatives for every datatype map; eq-rep-s derives `:C(:b)`, and the Direct Semantics does not, since it reads `owl:sameAs` as an ordinary object property | Structural Spec §5.3: "IRIs from the reserved vocabulary other than owl:topObjectProperty and owl:bottomObjectProperty MUST NOT be used to identify object properties in an OWL 2 DL ontology."; §5.1, §5.2, §5.4, §5.5 and §5.6.1 say the same for the other entity types | `Sound.Gap.gapA`, `O1r_not_reservedOK`; condition `reserved1 : O1.ReservedOK` |
+| B, a datatype map that identifies the cardinality literals | a map that gives `"0"` and `"1"` of `xsd:nonNegativeInteger` the same value; dt-eq makes the cardinality nodes equal, cls-maxc1 reads `ObjectMaxCardinality( 1 :p )` as `ObjectMaxCardinality( 0 :p )`, and `:C(:a)`, `:p(:a :b)` is inconsistent under the rules but not under the Direct Semantics | Direct Semantics §2.1: "If, however, D contains a datatype DT from the OWL 2 datatype map, then NLS(DT), NFS(DT), (DT)DT, ( LV , DT )LS for each LV ∈ NLS(DT), and ( F , v )FS for each ( F , v ) ∈ NFS(DT) are required to coincide with the definitions for DT in the OWL 2 datatype map." | `Sound.Gap.gapB`, `D01_not_separates`; condition `cards : D.SeparatesCards` |
+
+ReservedOK is exactly Structural Spec §5.1 to §5.6. The theorem reservedOK_iff_sec5 proves it equal to the six sentences of those sections, which Sec5 quotes one by one.
+
+CoincidesNNI states the §2.1 requirement for xsd:nonNegativeInteger. separates_of_coincides proves that this implies SeparatesCards. Val is abstract, so the values can only coincide up to an injective renaming, and we leave facets out. Dnni is a datatype map with xsd:nonNegativeInteger that meets the requirement, and with it, the hypotheses of PR1Sound hold for the non-vacuity instance.
+
+| Theorem | Statement |
+|---|---|
+| `Sound.Gap.reservedOK_iff_sec5` | `O.ReservedOK ↔ Sec5 O`, with `Sec5` the sentences of Structural Spec §5.1-§5.6 over every entity use |
+| `Sound.Gap.separates_of_coincides` | `CoincidesNNI D → D.SeparatesCards`; `CoincidesNNI` takes NLS and ⋅LS from XML Schema 1.1 Part 2 §3.4.20.1 (`xsdNNILex`) and (DT)DT = {0,1,2,...} |
+| `Sound.Gap.Dnni_coincides`, `Dnni_contains` | `Dnni` contains `xsd:nonNegativeInteger` and meets `CoincidesNNI` |
 
 ## The fragment (`OwlRlPr1/Fragment/`)
 
@@ -228,7 +243,7 @@ The six equality rules are eq-ref, eq-sym, eq-trans, eq-rep-s, eq-rep-p and eq-r
 
 ## What is not proved
 
-PR1Repaired is not true, according to Findings 8 and 9. We have shown that the soundness direction of PR1Repaired2 is correct, but have not shown that the completeness direction is correct on this branch. We have not tried to model imports, so all of our results assume that there are no imports. We have not tried to formalise the XSD value spaces, so every result we have obtained holds for any datatype map with the stated fields.
+We have not yet proven either direction of PR1Repaired. We have not modelled imports, so both statements assume none. We have not formalised the XSD value spaces, so every result holds for any datatype map that has the stated fields, the OWL 2 one included.
 
 ## Prior art
 
