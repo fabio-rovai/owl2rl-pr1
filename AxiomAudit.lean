@@ -14,8 +14,8 @@ definitions, opaque constants, and any `axiom`) and fails the build if
 * a `.lean` file under `OwlRlPr1/` is not a module of the build (so no module
   escapes the audit), or
 * a theorem stated in the library (not a structure projection or generated
-  lemma) has no `#print axioms` pin in `OwlRlPr1/Fragment/Pins.lean` or
-  `OwlRlPr1/Full/Pins.lean`.
+  lemma) has no `#print axioms` pin in `OwlRlPr1/Fragment/Pins.lean`,
+  `OwlRlPr1/Full/Pins.lean` or `OwlRlPr1/Full/Complete/Pins.lean`.
 
 Selection is by the module a constant is declared in, so auxiliary and
 private constants are covered too. This library is in `defaultTargets`, so a
@@ -64,7 +64,8 @@ def inLibrary (env : Environment) (n : Name) : Bool :=
       bad := bad + 1
   -- every stated theorem has a pin
   let mut pinned : Std.HashSet String := {}
-  for pf in ["OwlRlPr1/Fragment/Pins.lean", "OwlRlPr1/Full/Pins.lean"] do
+  for pf in ["OwlRlPr1/Fragment/Pins.lean", "OwlRlPr1/Full/Pins.lean",
+      "OwlRlPr1/Full/Complete/Pins.lean"] do
     for l in (← IO.FS.readFile pf).splitOn "\n" do
       if l.startsWith "#print axioms " then
         pinned := pinned.insert ((l.drop 14).trimAscii.toString)

@@ -22,3 +22,10 @@ import OwlRlPr1.Full.Port
 import OwlRlPr1.Full.Findings
 import OwlRlPr1.Full.NonVacuity
 import OwlRlPr1.Full.Pins
+import OwlRlPr1.Full.Complete.Apply
+import OwlRlPr1.Full.Complete.Interp
+import OwlRlPr1.Full.Complete.ClassExpr
+import OwlRlPr1.Full.Complete.Nary
+import OwlRlPr1.Full.Complete.Axioms
+import OwlRlPr1.Full.Complete.Vocab
+import OwlRlPr1.Full.Complete.Pins
