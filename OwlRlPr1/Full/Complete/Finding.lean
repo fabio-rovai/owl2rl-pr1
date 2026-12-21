@@ -26,6 +26,10 @@ of `Full/SafeModel.lean` satisfies R ∪ FO(RDF(O1)) without the triple of O2.
   Semantics entailment holds and the first-order one fails, so
   `PR1Repaired D8 rd` is false (`pr1Repaired_false_D8`). Repair (e),
   `Ontology.FreshDatatypes`, excludes it; `PR1Repaired2` carries it.
+* `finding8_data`: the same for the second variant of repair (b), whose
+  rules cls-maxdqc1 and cls-maxdqc2 need an `owl:maxQualifiedCardinality`
+  triple, so `PR1RepairedDataRules D8 rd` is false too
+  (`pr1RepairedDataRules_false_D8`); `PR1RepairedData2` adds repair (e).
 * `ds1_false`: the same pair refutes Theorem DS1 of the Direct Semantics
   ("Let O1 and O2 be OWL 2 DL ontologies over a vocabulary V and D = ( NDT ,
   NLS , NFS , ⋅ DT , ⋅ LS , ⋅ FS ) a datatype map such that each datatype
@@ -175,6 +179,60 @@ theorem not_dentails_D0 : ¬ DEntails D0 O1e O2e := by
 and D' = D8: NDT of D0 is empty, so every condition DS1 puts on D' holds. -/
 theorem ds1_false : ¬ DEntails D0 O1e O2e ∧ DEntails D8 O1e O2e :=
   ⟨not_dentails_D0, DEntails.of_inconsistent O1e_inconsistent _⟩
+
+/-! ## The same witness and the second variant of repair (b) -/
+
+theorem pk_maxqc : predKind (.owl "maxQualifiedCardinality") = .syn := by decide
+
+/-- cls-maxdqc1 and cls-maxdqc2 hold in the safe model of a graph without
+`owl:maxQualifiedCardinality` triples: their first atom never holds. -/
+theorem dqc_holds {D : DatatypeMap} {G : Graph}
+    (hG : ∀ t ∈ G, t.p ≠ .iri (.owl "maxQualifiedCardinality")) :
+    Rules.clsMaxdqc1.Holds (model D G) ∧ Rules.clsMaxdqc2.Holds (model D G) := by
+  constructor
+  · intro σ hb
+    have h1 := hb _ (List.mem_cons_self ..)
+    change T D G (σ (.v "x")) (.node (.iri (.owl "maxQualifiedCardinality"))) _ at h1
+    obtain ⟨t, ht, hp, -⟩ := T_syn pk_maxqc h1
+    exact absurd hp (hG t ht)
+  · intro σ hb
+    have h1 := hb _ (List.mem_cons_self ..)
+    change T D G (σ (.v "x")) (.node (.iri (.owl "maxQualifiedCardinality"))) _ at h1
+    obtain ⟨t, ht, hp, -⟩ := T_syn pk_maxqc h1
+    exact absurd hp (hG t ht)
+
+theorem hypData8 : PR1RepairedDataHyp D8 O1e O2e :=
+  ⟨hyp8.rl1, hyp8.rl2, hyp8.map1, hyp8.map2, hyp8.pun1, hyp8.pun2, hyp8.noAnn1, hyp8.imports1,
+    hyp8.imports2, hyp8.anon1, hyp8.o2⟩
+
+/-- Finding 8 for the second variant of repair (b): cls-maxdqc1 and
+cls-maxdqc2 do not help. -/
+theorem finding8_data (rd : Reading) :
+    PR1RepairedDataHyp D8 O1e O2e ∧ DEntails D8 O1e O2e ∧
+    ¬ FOEntails ((RLTheoryData D8).add (rd.FO (RDF O1e))) (FOex (RDF O2e)) := by
+  refine ⟨hypData8, DEntails.of_inconsistent O1e_inconsistent _, ?_⟩
+  intro h
+  let ρ : Var → SD D8.Val := fun _ => .node (.bnode .header)
+  have hdq := dqc_holds (D := D8) (G := RDF O1e) (by decide)
+  have hs := h (model D8 (RDF O1e)) ρ (by
+    intro ψ hψ
+    rcases hψ with rfl | hψ | rfl | rfl
+    · exact FO_holds safe_O1e rd ρ
+    · exact models_RLTheory safe_O1e ρ ψ hψ
+    · exact (Rule.sat_toFormula Rules.clsMaxdqc1 (model D8 (RDF O1e)) ρ).2 hdq.1
+    · exact (Rule.sat_toFormula Rules.clsMaxdqc2 (model D8 (RDF O1e)) ρ).2 hdq.2)
+  obtain ⟨β, hβ⟩ := sat_FOex.1 hs
+  have h' := hβ ⟨.iri a8, R.rdfType, .iri V.owlNothing⟩ (by decide)
+  change T D8 (RDF O1e) (.node (.iri a8)) (.node (.iri (.rdf "type")))
+    (.node (.iri V.owlNothing)) at h'
+  rw [T_type] at h'
+  exact typeOK_none (by decide) _ h'
+
+/-- PR1RepairedDataRules fails for D8. -/
+theorem pr1RepairedDataRules_false_D8 (rd : Reading) : ¬ PR1RepairedDataRules D8 rd := by
+  intro h
+  obtain ⟨hyp, hde, hfo⟩ := finding8_data rd
+  exact hfo ((h O1e O2e hyp).1 hde)
 
 end Complete
 end Full

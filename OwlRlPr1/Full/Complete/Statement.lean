@@ -24,7 +24,8 @@ a literal make O1 inconsistent unseen by the rules. For the OWL 2 datatype
 map itself, NDT is the map, so repair (e) is §11.2 under its intended
 reading. An O1 without `DatatypeDefinition` axioms meets it for every D.
 
-`PR1Repaired` is kept; `PR1Repaired2` adds repair (e).
+`PR1Repaired` is kept; `PR1Repaired2` adds repair (e), and
+`PR1RepairedData2` adds it to `PR1RepairedDataRules`.
 -/
 
 set_option linter.constructorNameAsVariable false
@@ -52,6 +53,16 @@ structure PR1Repaired2Hyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop where
 /-- Theorem PR1 with repairs (a) to (e). -/
 def PR1Repaired2 (D : DatatypeMap) (rd : Reading) : Prop :=
   ∀ O1 O2 : Ontology, PR1Repaired2Hyp D O1 O2 → PR1Conclusion D (RLTheory D) rd O1 O2
+
+/-- The hypotheses of `PR1RepairedDataRules` with repair (e). -/
+structure PR1RepairedData2Hyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop where
+  base : PR1RepairedDataHyp D O1 O2
+  fresh1 : O1.FreshDatatypes D
+
+/-- `PR1RepairedDataRules` with repair (e): qualified data maximum
+cardinalities stay in O1, R has cls-maxdqc1 and cls-maxdqc2. -/
+def PR1RepairedData2 (D : DatatypeMap) (rd : Reading) : Prop :=
+  ∀ O1 O2 : Ontology, PR1RepairedData2Hyp D O1 O2 → PR1Conclusion D (RLTheoryData D) rd O1 O2
 
 end Full
 end OwlRlPr1

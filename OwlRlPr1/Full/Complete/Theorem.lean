@@ -257,24 +257,33 @@ end Ctx
 
 /-! ## The hypotheses -/
 
-/-- What the completeness direction uses. -/
-structure CompleteHyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop where
+/-- What the completeness direction uses, apart from repair (b). -/
+structure CoreHyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop where
   wf1 : O1.WellFormed
   grammar1 : O1.RLGrammar
   typing1 : O1.Typing
   dtr1 : O1.DatatypeRestrictions
   map1 : O1.OverMap D
-  noQDMax1 : O1.NoQualifiedDataMax
   fresh1 : O1.FreshDatatypes D
   rl2 : O2.InRL
   map2 : O2.OverMap D
   imports2 : O2.NoImports
   o2 : O2.RepairedO2
 
+/-- What the completeness direction uses, with the first variant of repair
+(b). -/
+structure CompleteHyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop extends CoreHyp D O1 O2 where
+  noQDMax1 : O1.NoQualifiedDataMax
+
 theorem CompleteHyp.of_repaired2 {D : DatatypeMap} {O1 O2 : Ontology}
     (h : PR1Repaired2Hyp D O1 O2) : CompleteHyp D O1 O2 :=
-  ⟨h.base.rl1.1, h.base.rl1.2.1, h.base.rl1.2.2.1, h.base.rl1.2.2.2.2.1, h.base.map1,
-    h.base.noQDMax1, h.fresh1, h.base.rl2, h.base.map2, h.base.imports2, h.base.o2⟩
+  ⟨⟨h.base.rl1.1, h.base.rl1.2.1, h.base.rl1.2.2.1, h.base.rl1.2.2.2.2.1, h.base.map1, h.fresh1,
+    h.base.rl2, h.base.map2, h.base.imports2, h.base.o2⟩, h.base.noQDMax1⟩
+
+theorem CoreHyp.of_repairedData2 {D : DatatypeMap} {O1 O2 : Ontology}
+    (h : PR1RepairedData2Hyp D O1 O2) : CoreHyp D O1 O2 :=
+  ⟨h.base.rl1.1, h.base.rl1.2.1, h.base.rl1.2.2.1, h.base.rl1.2.2.2.2.1, h.base.map1, h.fresh1,
+    h.base.rl2, h.base.map2, h.base.imports2, h.base.o2⟩
 
 /-! ## Reading O2 back -/
 
@@ -403,13 +412,15 @@ end Ctx
 
 /-! ## The theorem -/
 
-/-- **Completeness.** Under `CompleteHyp`, if O1 entails O2 under the Direct
-Semantics with respect to D, then FO(RDF(O1)) ∪ R entails FO(RDF(O2)), for
-the rules of all six tables, every datatype map and both readings. -/
-theorem complete (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (h : CompleteHyp D O1 O2)
-    (hE : DEntails D O1 O2) : FOEntails ((RLTheory D).add (rd.FO (RDF O1))) (FOex (RDF O2)) := by
+/-- Completeness for any rule set `Rs` that contains the 78 rules, when O1
+has no qualified data maximum cardinality or `Rs` has cls-maxdqc1 and
+cls-maxdqc2. -/
+theorem complete_gen (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (Rs : Theory)
+    (hRL : ∀ φ, RLTheory D φ → Rs φ) (h : CoreHyp D O1 O2)
+    (hq : O1.NoQualifiedDataMax ∨ (Rs Rules.clsMaxdqc1.toFormula ∧ Rs Rules.clsMaxdqc2.toFormula))
+    (hE : DEntails D O1 O2) : FOEntails (Rs.add (rd.FO (RDF O1))) (FOex (RDF O2)) := by
   intro M ρ hΓ
-  have hR : Tables D M := (models_RLTheory_iff D M ρ).1 (fun φ hφ => hΓ φ (Or.inr hφ))
+  have hR : Tables D M := (models_RLTheory_iff D M ρ).1 (fun φ hφ => hΓ φ (Or.inr (hRL φ hφ)))
   have hF : (FOex (RDF O1)).sat M ρ := by
     have := hΓ _ (Or.inl rfl)
     cases rd
@@ -427,7 +438,11 @@ theorem complete (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (h : Comple
     have hok : K.AxOK a.ax k :=
       { rl := h.grammar1.1 a ha
         wf := h.wf1 a ha
-        qd := h.noQDMax1 a.ax hax
+        qd := by
+          rcases hq with hq | ⟨h₁, h₂⟩
+          · exact Or.inl (hq a.ax hax)
+          · exact Or.inr ⟨(Rule.sat_toFormula _ M ρ).1 (hΓ _ (Or.inr h₁)),
+              (Rule.sat_toFormula _ M ρ).1 (hΓ _ (Or.inr h₂))⟩
         uses := huses
         lits := fun lt hlt => h.map1.1 lt
           (List.mem_append_left _ (List.mem_flatMap.2 ⟨a, ha, List.mem_append_left _ hlt⟩))
@@ -517,6 +532,20 @@ theorem complete (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (h : Comple
         | namedIndividual _ => simp at hdecl
       | _ => rw [hax] at hdecl; simp at hdecl
 
+/-- **Completeness.** Under `CompleteHyp`, if O1 entails O2 under the Direct
+Semantics with respect to D, then FO(RDF(O1)) ∪ R entails FO(RDF(O2)), for
+the rules of all six tables, every datatype map and both readings. -/
+theorem complete (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (h : CompleteHyp D O1 O2)
+    (hE : DEntails D O1 O2) : FOEntails ((RLTheory D).add (rd.FO (RDF O1))) (FOex (RDF O2)) :=
+  complete_gen D rd O1 O2 (RLTheory D) (fun _ h => h) h.toCoreHyp (Or.inl h.noQDMax1) hE
+
+/-- **Completeness with the two data rules**: qualified data maximum
+cardinalities may stay in O1 when R has cls-maxdqc1 and cls-maxdqc2. -/
+theorem complete_data (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (h : CoreHyp D O1 O2)
+    (hE : DEntails D O1 O2) : FOEntails ((RLTheoryData D).add (rd.FO (RDF O1))) (FOex (RDF O2)) :=
+  complete_gen D rd O1 O2 (RLTheoryData D) (fun _ h => Or.inl h) h
+    (Or.inr ⟨Or.inr (Or.inl rfl), Or.inr (Or.inr rfl)⟩) hE
+
 /-- **Completeness of `PR1Repaired2`**: the "only if" direction of Theorem PR1
 with repairs (a) to (e), for every datatype map and both readings. -/
 theorem pr1Repaired2_complete (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology)
@@ -530,6 +559,13 @@ theorem pr1Repaired_complete_of_noDatatypeDefinition (D : DatatypeMap) (rd : Rea
     (O1 O2 : Ontology) (h : PR1RepairedHyp D O1 O2) (hdd : O1.definedDatatypes = []) :
     DEntails D O1 O2 → FOEntails ((RLTheory D).add (rd.FO (RDF O1))) (FOex (RDF O2)) :=
   pr1Repaired2_complete D rd O1 O2 ⟨h, fun DT hDT => by rw [hdd] at hDT; nomatch hDT⟩
+
+/-- **Completeness of `PR1RepairedData2`**: the "only if" direction with the
+second variant of repair (b) and repair (e). -/
+theorem pr1RepairedData2_complete (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology)
+    (h : PR1RepairedData2Hyp D O1 O2) :
+    DEntails D O1 O2 → FOEntails ((RLTheoryData D).add (rd.FO (RDF O1))) (FOex (RDF O2)) :=
+  complete_data D rd O1 O2 (CoreHyp.of_repairedData2 h)
 
 end Complete
 end Full

@@ -505,6 +505,14 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.Ctx.nnInt_cases
 
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.qd_left' does not depend on any axioms -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.qd_left
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.qd_right' does not depend on any axioms -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.qd_right
+
 /-- info: 'OwlRlPr1.Full.Complete.Ctx.toRDFL_ne_nil' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.Ctx.toRDFL_ne_nil
@@ -533,6 +541,14 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.atMost_zero
 
+/-- info: 'OwlRlPr1.Full.Complete.clsMaxdqc1_ap' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.clsMaxdqc1_ap
+
+/-- info: 'OwlRlPr1.Full.Complete.clsMaxdqc2_ap' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.clsMaxdqc2_ap
+
 /-- info: 'OwlRlPr1.Full.Complete.single_of_wf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.single_of_wf
@@ -545,6 +561,10 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.O1e_inconsistent
 
+/-- info: 'OwlRlPr1.Full.Complete.dqc_holds' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.dqc_holds
+
 /-- info: 'OwlRlPr1.Full.Complete.ds1_false' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.ds1_false
@@ -553,9 +573,17 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.finding8
 
+/-- info: 'OwlRlPr1.Full.Complete.finding8_data' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.finding8_data
+
 /-- info: 'OwlRlPr1.Full.Complete.hyp8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.hyp8
+
+/-- info: 'OwlRlPr1.Full.Complete.hypData8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.hypData8
 
 /-- info: 'OwlRlPr1.Full.Complete.not_dentails_D0' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
@@ -564,6 +592,14 @@ other two pin files.
 /-- info: 'OwlRlPr1.Full.Complete.not_fresh8' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.not_fresh8
+
+/-- info: 'OwlRlPr1.Full.Complete.pk_maxqc' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.pk_maxqc
+
+/-- info: 'OwlRlPr1.Full.Complete.pr1RepairedDataRules_false_D8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.pr1RepairedDataRules_false_D8
 
 /-- info: 'OwlRlPr1.Full.Complete.pr1Repaired_false_D8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -797,6 +833,10 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.onv_complete
 
+/-- info: 'OwlRlPr1.Full.Complete.onv_complete_data' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.onv_complete_data
+
 /-- info: 'OwlRlPr1.Full.Complete.onv_fresh' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.onv_fresh
@@ -805,9 +845,17 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.onv_repaired2_hyp
 
+/-- info: 'OwlRlPr1.Full.Complete.onv_repairedData2_hyp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.onv_repairedData2_hyp
+
 /-- info: 'OwlRlPr1.Full.Complete.CompleteHyp.of_repaired2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.CompleteHyp.of_repaired2
+
+/-- info: 'OwlRlPr1.Full.Complete.CoreHyp.of_repairedData2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.CoreHyp.of_repairedData2
 
 /-- info: 'OwlRlPr1.Full.Complete.Ctx.dr_ext_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
@@ -845,6 +893,14 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.complete
 
+/-- info: 'OwlRlPr1.Full.Complete.complete_data' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.complete_data
+
+/-- info: 'OwlRlPr1.Full.Complete.complete_gen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.complete_gen
+
 /-- info: 'OwlRlPr1.Full.Complete.drExtDAll_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.drExtDAll_iff
@@ -856,6 +912,10 @@ other two pin files.
 /-- info: 'OwlRlPr1.Full.Complete.pr1Repaired2_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.pr1Repaired2_complete
+
+/-- info: 'OwlRlPr1.Full.Complete.pr1RepairedData2_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.pr1RepairedData2_complete
 
 /-- info: 'OwlRlPr1.Full.Complete.pr1Repaired_complete_of_noDatatypeDefinition' depends on axioms: [propext,
  Classical.choice,

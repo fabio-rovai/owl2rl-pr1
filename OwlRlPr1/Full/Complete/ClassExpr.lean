@@ -108,6 +108,35 @@ theorem single_of_wf {Ps : List IRI} {DR : DataRange} (hrl : DR.isRL = true)
   match Ps, hwf with
   | [P], _ => exact ⟨P, rfl⟩
 
+section DataRules
+variable {M : Structure}
+
+/-- cls-maxdqc1 of `Full/Statement.lean`, the rule the second variant of
+repair (b) adds for `DataMaxCardinality( 0 DPE DR )`. -/
+theorem clsMaxdqc1_ap (h : Rules.clsMaxdqc1.Holds M) {x p d u y : M.D}
+    (h1 : M.T x (cI M (.owl "maxQualifiedCardinality")) (M.const (nnInt 0)))
+    (h2 : M.T x (cI M (.owl "onProperty")) p) (h3 : M.T x (cI M (.owl "onDataRange")) d)
+    (h4 : M.T u (cI M (.rdf "type")) x) (h5 : M.T u p y) (h6 : M.T y (cI M (.rdf "type")) d) :
+    False :=
+  h (fun | .v "x" => x | .v "p" => p | .v "d" => d | .v "u" => u | .v "y" => y | _ => x)
+    (List.forall_mem_cons.2 ⟨h1, List.forall_mem_cons.2 ⟨h2, List.forall_mem_cons.2 ⟨h3,
+      List.forall_mem_cons.2 ⟨h4, List.forall_mem_cons.2 ⟨h5,
+        List.forall_mem_cons.2 ⟨h6, fun _ h => nomatch h⟩⟩⟩⟩⟩⟩)
+
+/-- cls-maxdqc2, for `DataMaxCardinality( 1 DPE DR )`. -/
+theorem clsMaxdqc2_ap (h : Rules.clsMaxdqc2.Holds M) {x p d u y₁ y₂ : M.D}
+    (h1 : M.T x (cI M (.owl "maxQualifiedCardinality")) (M.const (nnInt 1)))
+    (h2 : M.T x (cI M (.owl "onProperty")) p) (h3 : M.T x (cI M (.owl "onDataRange")) d)
+    (h4 : M.T u (cI M (.rdf "type")) x) (h5 : M.T u p y₁) (h6 : M.T y₁ (cI M (.rdf "type")) d)
+    (h7 : M.T u p y₂) (h8 : M.T y₂ (cI M (.rdf "type")) d) : M.T y₁ (cI M (.owl "sameAs")) y₂ :=
+  h (fun | .v "x" => x | .v "p" => p | .v "d" => d | .v "u" => u | .i "y" 1 => y₁ | .i "y" 2 => y₂ | _ => x)
+    (List.forall_mem_cons.2 ⟨h1, List.forall_mem_cons.2 ⟨h2, List.forall_mem_cons.2 ⟨h3,
+      List.forall_mem_cons.2 ⟨h4, List.forall_mem_cons.2 ⟨h5, List.forall_mem_cons.2 ⟨h6,
+        List.forall_mem_cons.2 ⟨h7, List.forall_mem_cons.2 ⟨h8, fun _ h => nomatch h⟩⟩⟩⟩⟩⟩⟩⟩) _
+    (List.mem_singleton_self _)
+
+end DataRules
+
 namespace Ctx
 variable {D : DatatypeMap} (K : Ctx D)
 
@@ -117,6 +146,19 @@ def GoodCE (CE : ClassExpr) : Prop :=
 
 def GoodCEL (CEs : List ClassExpr) : Prop :=
   (∀ u ∈ ClassExpr.usesL CEs, K.GoodUse u) ∧ ∀ lt ∈ ClassExpr.litsL CEs, (D.value lt).isSome = true
+
+/-- `M` satisfies cls-maxdqc1 and cls-maxdqc2. -/
+def DataRules : Prop := Rules.clsMaxdqc1.Holds K.M ∧ Rules.clsMaxdqc2.Holds K.M
+
+/-- A class expression has no qualified data maximum cardinality (repair (b),
+first variant), or `M` satisfies the two rules for it (second variant). -/
+def QD (b : Bool) : Prop := b = false ∨ K.DataRules
+
+theorem qd_left {a b : Bool} (h : K.QD (a || b)) : K.QD a :=
+  h.imp (fun h => (Bool.or_eq_false_iff.1 h).1) id
+
+theorem qd_right {a b : Bool} (h : K.QD (a || b)) : K.QD b :=
+  h.imp (fun h => (Bool.or_eq_false_iff.1 h).2) id
 
 /-- The restriction triples. -/
 theorem holds_restriction {x : Node} {prop : Node × Graph} {rest : Graph}
@@ -427,7 +469,7 @@ theorem nnInt_cases {m : Nat} (h : m ≤ 1) : m = 0 ∨ m = 1 := by omega
 
 mutual
 theorem ce_super : ∀ (CE : ClassExpr) (p : List Nat), CE.isSuper = true → CE.wf = true →
-    CE.hasQDataMax = false → K.GoodCE CE → K.Holds (CE.toRDF p).2 →
+    K.QD CE.hasQDataMax → K.GoodCE CE → K.Holds (CE.toRDF p).2 →
     ∀ n : Node, K.T n R.rdfType (CE.toRDF p).1 → CE.ext K.J (K.q n)
   | .cls C, _, hs, _, _, hg, _, n, hT => by
     have hgC : K.GoodClass C := hg.1 (C, .cls) (by simp [ClassExpr.uses])
@@ -481,7 +523,7 @@ theorem ce_super : ∀ (CE : ClassExpr) (p : List Nat), CE.isSuper = true → CE
     intro y hy
     obtain ⟨m, rfl⟩ := K.q_surj y
     exact ce_super CE (1 :: p) hs (by simpa [ClassExpr.wf] using hwf)
-      (by simpa [ClassExpr.hasQDataMax] using hq) hgCE hc m
+      (by simpa only [ClassExpr.hasQDataMax] using hq) hgCE hc m
       (clsAvf_ap K.t6 havf hon hT ((K.ope_iff hgP hP n m).1 hy))
   | .objectHasValue P a, p, _, _, _, hg, hG, n, hT => by
     simp only [ClassExpr.toRDF] at hG
@@ -604,11 +646,37 @@ theorem ce_super : ∀ (CE : ClassExpr) (p : List Nat), CE.isSuper = true → CE
       rw [K.lit_value_eq hv₁ hv₂ (clsMaxc2_ap K.t6 hmx hon hT hlt₁ hlt₂)]
   | .dataExactCardinality _ _, _, hs, _, _, _, _, _, _ => by simp [ClassExpr.isSuper] at hs
   | .dataMinCardinalityQ _ _ _, _, hs, _, _, _, _, _, _ => by simp [ClassExpr.isSuper] at hs
-  | .dataMaxCardinalityQ _ _ _, _, _, _, hq, _, _, _, _ => by simp [ClassExpr.hasQDataMax] at hq
+  | .dataMaxCardinalityQ m P DR, p, hs, hwf, hq, hg, hG, n, hT => by
+    simp only [ClassExpr.hasQDataMax] at hq
+    rcases hq with hq | ⟨hr₁, hr₂⟩
+    · exact absurd hq (by decide)
+    simp only [ClassExpr.isSuper, Bool.and_eq_true, decide_eq_true_eq] at hs
+    simp only [ClassExpr.wf, Bool.and_eq_true] at hwf
+    have hgP : K.GoodDP P := hg.1 (P, .dataProperty) (by simp [ClassExpr.uses])
+    simp only [ClassExpr.toRDF] at hG
+    change K.T n R.rdfType (.bnode (.gen p)) at hT
+    obtain ⟨hon, -, hrest⟩ := K.holds_restriction hG
+    rw [K.holds_cons, K.holds_cons] at hrest
+    obtain ⟨hmx, hodr, hd⟩ := hrest
+    have hsb : ∀ lt v, D.value lt = some v → DR.ext K.J [.inl v] →
+        K.T (.lit lt) R.rdfType (DR.toRDF (1 :: p)).1 :=
+      K.dr_sub DR (1 :: p) hs.2 hwf.2 (fun u hu => hg.1 u (by simp [ClassExpr.uses, hu])) hd
+    show AtMost m fun y => K.J.dp P (K.q n) y ∧ DR.ext K.J [y]
+    rcases nnInt_cases hs.1 with rfl | rfl
+    · apply atMost_zero
+      rintro y ⟨hy, hdr⟩
+      obtain ⟨lt, v, rfl, hv, hlt⟩ := K.dp_cases hgP hy
+      exact clsMaxdqc1_ap hr₁ hmx hon hodr hT hlt (hsb lt v hv hdr)
+    · apply atMost_one
+      rintro y₁ y₂ ⟨h₁, hd₁⟩ ⟨h₂, hd₂⟩
+      obtain ⟨lt₁, v₁, rfl, hv₁, hlt₁⟩ := K.dp_cases hgP h₁
+      obtain ⟨lt₂, v₂, rfl, hv₂, hlt₂⟩ := K.dp_cases hgP h₂
+      rw [K.lit_value_eq hv₁ hv₂ (clsMaxdqc2_ap hr₂ hmx hon hodr hT hlt₁ (hsb lt₁ v₁ hv₁ hd₁) hlt₂
+        (hsb lt₂ v₂ hv₂ hd₂))]
   | .dataExactCardinalityQ _ _ _, _, hs, _, _, _, _, _, _ => by simp [ClassExpr.isSuper] at hs
 theorem ce_superL : ∀ (CEs : List ClassExpr) (q : List Nat) (j : Nat),
     ClassExpr.isSuperAll CEs = true → ClassExpr.wfAll CEs = true →
-    ClassExpr.hasQDataMaxL CEs = false → K.GoodCEL CEs →
+    K.QD (ClassExpr.hasQDataMaxL CEs) → K.GoodCEL CEs →
     (∀ e ∈ ClassExpr.toRDFL q j CEs, K.Holds e.2) →
     Zip2 (fun CE e => ∀ n : Node, K.T n R.rdfType (e : Node × Graph).1 → CE.ext K.J (K.q n))
       CEs (ClassExpr.toRDFL q j CEs)
@@ -616,14 +684,14 @@ theorem ce_superL : ∀ (CEs : List ClassExpr) (q : List Nat) (j : Nat),
   | CE :: CEs, q, j, hs, hwf, hq, hg, hG => by
     simp only [ClassExpr.isSuperAll, Bool.and_eq_true] at hs
     simp only [ClassExpr.wfAll, Bool.and_eq_true] at hwf
-    simp only [ClassExpr.hasQDataMaxL, Bool.or_eq_false_iff] at hq
+    simp only [ClassExpr.hasQDataMaxL] at hq
     simp only [ClassExpr.toRDFL, List.mem_cons, forall_eq_or_imp] at hG
     have hu := hg.1
     have hl := hg.2
     simp only [ClassExpr.usesL, ClassExpr.litsL, List.mem_append] at hu hl
-    exact ⟨ce_super CE (j :: q) hs.1 hwf.1 hq.1
+    exact ⟨ce_super CE (j :: q) hs.1 hwf.1 (K.qd_left hq)
         ⟨fun u h => hu u (Or.inl h), fun lt h => hl lt (Or.inl h)⟩ hG.1,
-      ce_superL CEs q (j + 1) hs.2 hwf.2 hq.2
+      ce_superL CEs q (j + 1) hs.2 hwf.2 (K.qd_right hq)
         ⟨fun u h => hu u (Or.inr h), fun lt h => hl lt (Or.inr h)⟩ hG.2⟩
 end
 

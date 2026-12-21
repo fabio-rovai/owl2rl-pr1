@@ -54,7 +54,7 @@ variable {D : DatatypeMap} (K : Ctx D)
 structure AxOK (ax : Axiom) (k : Nat) : Prop where
   rl : ax.isRL = true
   wf : ax.wf = true
-  qd : ax.hasQDataMax = false
+  qd : K.QD ax.hasQDataMax
   uses : ∀ u ∈ ax.uses, K.GoodUse u
   lits : ∀ lt ∈ ax.lits, (D.value lt).isSome = true
   holds : K.Holds ((ax.toRDF k).mains ++ (ax.toRDF k).side)
@@ -73,7 +73,7 @@ theorem sat_subClassOf {CE₁ CE₂ : ClassExpr} {k : Nat} (h : K.AxOK (.subClas
   have hrl := h.rl; have hwf := h.wf; have hq := h.qd; have hG := h.holds
   simp only [Axiom.isRL, Bool.and_eq_true] at hrl
   simp only [Axiom.wf, Bool.and_eq_true] at hwf
-  simp only [Axiom.hasQDataMax, Bool.or_eq_false_iff] at hq
+  simp only [Axiom.hasQDataMax] at hq
   simp only [Axiom.toRDF] at hG
   rw [K.holds_append, K.holds_cons, K.holds_append] at hG
   obtain ⟨⟨hsc, -⟩, h₁, h₂⟩ := hG
@@ -84,7 +84,7 @@ theorem sat_subClassOf {CE₁ CE₂ : ClassExpr} {k : Nat} (h : K.AxOK (.subClas
   show ∀ x, CE₁.ext K.J x → CE₂.ext K.J x
   intro x hx
   obtain ⟨n, rfl⟩ := K.q_surj x
-  exact K.ce_super CE₂ [1, k] hrl.2 hwf.2 hq.2 g₂ h₂ n
+  exact K.ce_super CE₂ [1, k] hrl.2 hwf.2 (K.qd_right hq) g₂ h₂ n
     (caxSco_ap K.t7 hsc (K.ce_sub CE₁ [0, k] hrl.1 hwf.1 g₁ h₁ n hx))
 
 theorem sat_equivalentClasses {CEs : List ClassExpr} {k : Nat}
@@ -102,7 +102,7 @@ theorem sat_equivalentClasses {CEs : List ClassExpr} {k : Nat}
   have gL : K.GoodCEL CEs := ⟨fun u hu => h.uses u (by simpa [Axiom.uses] using hu),
     fun lt hl => h.lits lt (by simpa [Axiom.lits] using hl)⟩
   have hz₁ := K.ce_subL CEs [0, k] 0 hsub hwf.2 gL hall
-  have hz₂ := K.ce_superL CEs [0, k] 0 hsup hwf.2 hq gL hall
+  have hz₂ := K.ce_superL CEs [0, k] 0 hsup hwf.2 (Or.inl hq) gL hall
   have hlen := Zip2.length_eq hz₁
   generalize ClassExpr.toRDFL [0, k] 0 CEs = els at hz₁ hz₂ hch hlen
   have hS := chain_all_pairs (fun a b : Node => ∀ n, K.T n R.rdfType a ↔ K.T n R.rdfType b)
