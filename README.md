@@ -36,6 +36,16 @@ We use one syntax for all of OWL 2. We carve out OWL 2 RL with three decidable s
 | `OwlRlPr1/Full/Findings.lean` | 438 | Findings 1-4 |
 | `OwlRlPr1/Full/NonVacuity.lean` | 196 | a Direct model, a model of R ∪ FO(RDF(O)), and a repaired instance where both sides hold |
 | `OwlRlPr1/Full/Pins.lean` | 1066 | 263 axiom pins |
+| `OwlRlPr1/Full/Complete/Apply.lean` | 714 | the rules used by the completeness proof, as implications in a structure; `LIST` matching |
+| `OwlRlPr1/Full/Complete/Interp.lean` | 435 | the term interpretation J read off a model of the rules |
+| `OwlRlPr1/Full/Complete/ClassExpr.lean` | 705 | the subclass and superclass lemmas over the RL grammar, data ranges included |
+| `OwlRlPr1/Full/Complete/Nary.lean`, `Axioms.lean` | 148, 769 | every RL axiom holds in J |
+| `OwlRlPr1/Full/Complete/Vocab.lean`, `Lits.lean` | 239, 227 | the triples, datatypes and literals of an axiom in RDF(O) |
+| `OwlRlPr1/Full/Complete/Statement.lean` | 68 | repair (e), `PR1Repaired2`, `PR1RepairedData2` |
+| `OwlRlPr1/Full/Complete/Theorem.lean` | 656 | the completeness theorems and the inconsistency theorem |
+| `OwlRlPr1/Full/Complete/Finding.lean` | 239 | Finding 8 and Theorem DS1 |
+| `OwlRlPr1/Full/Complete/NonVacuity.lean` | 47 | `PR1Repaired2Hyp` and `PR1RepairedData2Hyp` with a non-trivial entailment |
+| `OwlRlPr1/Full/Complete/Pins.lean` | 1080 | 269 axiom pins |
 
 ## The statements
 
@@ -65,12 +75,53 @@ def PR1Repaired (D : DatatypeMap) (rd : Reading) : Prop :=
 | (b) no `DataMaxCardinality( n DPE DR )` in O1 | `noQDMax1` | RL admits it (§4.2.3), Table 1 maps it to `owl:onDataRange`, which no rule reads | `Findings.prof1_letter` |
 | (c) O2 may declare the classes and properties its assertions use | `o2` | §5.8.1: "If an object property with an IRI I occurs in some axiom in Ax, then I is declared in Ax as an object property"; an O2 of assertions declares nothing | `Port.only_assertions_untyped` |
 | (d) O2 has no ontology IRI, no ontology annotations, no axiom annotations | `o2` | Table 1 header rows and §2.3.1 reification produce triples no rule derives | `Findings.finding2_iri`, `finding2_annotation`, `finding3` |
+| (e) every datatype O1 defines is outside NDT, is not rdfs:Literal and is not in the OWL 2 datatype map | `fresh1` of `PR1Repaired2Hyp` | Direct Semantics §2.2: "⋅ DT is the same as in D for each datatype DT ∈ NDT"; Table 8: "(DT)DT = (DR)DT"; dt-type2 and dt-not-type range over RL datatypes only | `Complete.finding8` |
 
 | Alternative | Change |
 |---|---|
 | `PR1RepairedDataRules` | (b) dropped; rules `cls-maxdqc1` and `cls-maxdqc2` added (`RLTheoryData`) |
 | `PR1RepairedGuarded` | (a) dropped; prp-key guarded on `?x`, `?y` and every object-key value with `owl:NamedIndividual` (`prpKeyNamed`); O1 declares its named individuals |
 | `PR1RepairedGuardedXY` | as above with the guard on `?x`, `?y` only; refuted by Finding 1 |
+| `PR1Repaired2` | `PR1Repaired` with repair (e) |
+| `PR1RepairedData2` | `PR1RepairedDataRules` with repair (e) |
+
+## The completeness direction
+
+We have proved the completeness direction in Lean. If O1 entails O2 under the Direct Semantics, then FO(RDF(O1)) together with the rules entails FO(RDF(O2)). This holds for every datatype map, for both readings of blank nodes, and over all 78 rules. It needs one more repair, (e), on datatype definitions. The statement with this repair is PR1Repaired2.
+
+We have a proof that does not compute the closure of the rules. It takes any first-order model M of the rules and of FO(RDF(O1)) and reads a Direct interpretation J off it. The objects of J are RDF terms, identified when M has owl:sameAs between them. A class holds of x when M has the rdf:type triple, and properties work in the same way.
+
+We have two lemmas over the RL grammar. The first one guarantees that for a subclass expression, membership in J gives the rdf:type triple in M. The second one guarantees that for a superclass expression, the triple gives membership in J. These lemmas together guarantee that for any RL axiom in O1, the axiom holds in J.
+
+This means that J is a model of O1 and, therefore, a model of O2. This means that every triple in RDF(O2) holds in M.
+
+The proof does not use repair (a), the punning condition, the ban on annotation property axioms in O1, or the import conditions. So completeness holds with anonymous individuals in O1. The datatype rules are required only for the literals of RDF(O1) and RDF(O2), which proves the sufficiency half of Finding 6.
+
+We add two rules to the current set of rules, cls-maxdqc1 and cls-maxdqc2. With these rules, DataMaxCardinality with a data range can stay in O1 and completeness is preserved. This means that the second variant of repair (b) is also complete, once repair (e) is added. The statement is PR1RepairedData2.
+
+The proof also provides for consistency checking. If an OWL 2 RL ontology O1 with repairs (b) and (e) is inconsistent under the Direct Semantics, then FO(RDF(O1)) together with the rules entails false. The datatype rules are necessary only for the literals of RDF(O1).
+
+PROF-1 is a case where this fails without repair (b).
+
+| Theorem | Statement |
+|---|---|
+| `Complete.pr1Repaired2_complete` | `PR1Repaired2Hyp D O1 O2 → DEntails D O1 O2 → FOEntails ((RLTheory D).add (rd.FO (RDF O1))) (FOex (RDF O2))` |
+| `Complete.pr1Repaired2_complete_on` | the same with `RLTheoryOn D (RDF O1 ++ RDF O2)` for `RLTheory D` |
+| `Complete.pr1RepairedData2_complete` | the same for `PR1RepairedData2Hyp` and `RLTheoryData D` |
+| `Complete.complete`, `complete_on`, `complete_data` | the same under `CompleteHyp` and `CoreHyp`, which drop repair (a), punning, annotation property axioms and imports of O1 |
+| `Complete.inconsistent_complete` | `RLOntologyHyp D O1 → ¬ Consistent D O1 → FOEntails ((RLTheoryOn D (RDF O1)).add (rd.FO (RDF O1))) .falsum` |
+| `Complete.pr1Repaired2_of_sound`, `pr1RepairedData2_of_sound` | the soundness half of `PR1Repaired2` (`PR1RepairedData2`) gives `PR1Repaired2` (`PR1RepairedData2`) |
+| `Complete.onv_complete`, `onv_complete_data` | the hypotheses hold for the pair of `NonVacuity` and the theorems give its entailment |
+
+### Finding 8 and repair (e)
+
+Finding 8 is new. A datatype map can contain a datatype that O1 defines. If we have a :foo in NDT with an empty value space, then DatatypeDefinition( :foo rdfs:Literal ) makes O1 inconsistent. There are no rules that will fire, because dt-type2 and dt-not-type only cover the RL datatypes. This refutes PR1Repaired and PR1RepairedDataRules for this map.
+
+The same example refutes Theorem DS1 of the Direct Semantics. DS1 states that we can extend a datatype map without changing the entailment between ontologies whose datatypes are rdfs:Literal, defined in them, or in the map. If we have an empty map and we add :foo to it, a non-entailment turns into an entailment.
+
+Repair (e) asks that every datatype O1 defines be outside of NDT, not rdfs:Literal, and not in the OWL 2 datatype map. The last two are what the global restriction on datatypes intends. For the OWL 2 datatype map, the repair is just that restriction, and an O1 without datatype definitions always meets it.
+
+Read to the letter, the global restriction also lets rdfs:Literal or a datatype of the map be defined twice. Two definitions that agree on every literal but differ on a value with no literal make O1 inconsistent. The rules are unable to see this, which is why repair (e) has its last two conditions. It is argued, not proved in Lean.
 
 ## Findings
 
@@ -82,12 +133,14 @@ Formalising the full definitions forced 4 new findings beyond the two known coun
 | 2 | O2 with an ontology IRI, or with only an ontology annotation, meets PR1's hypotheses, is entailed by every ontology, and its header triple is never derived, so the "only if" direction fails | Table 1: "ontologyIRI rdf:type owl:Ontology", "TANN(annotation1, ontologyIRI)"; Direct Semantics §1: annotations "have no semantic meaning" | `Findings.finding2_iri`, `finding2_annotation`, `pr1_original_false_only_if` |
 | 3 | An annotated assertion in O2 is entailed but its reification triples are not, so "an assertion of the form ClassAssertion( C a )" must exclude axiom annotations | Mapping §2.3.1: "_:x rdf:type owl:Axiom . _:x owl:annotatedSource s ..." | `Findings.finding3` |
 | 4 | PROF-1 holds to the letter with O2 = `ClassAssertion( owl:Nothing :a )`, which needs no declaration | Structural Spec §5.8, Table 5: "Declaration( Class( owl:Nothing ) )" is built in | `Findings.prof1_letter` |
+| 8 | A datatype map may contain a datatype O1 defines: with `:foo` in NDT and an empty value space, `DatatypeDefinition( :foo rdfs:Literal )` is inconsistent and no rule fires; the same pair refutes Theorem DS1 | Direct Semantics §2.2: "⋅ DT is the same as in D for each datatype DT ∈ NDT"; Table 8: "(DT)DT = (DR)DT"; Theorem DS1: "each datatype mentioned in O1 and O2 is rdfs:Literal, a datatype defined in the respective ontology, or it occurs in NDT" | `Complete.finding8`, `finding8_data`, `pr1Repaired_false_D8`, `pr1RepairedDataRules_false_D8`, `ds1_false` |
 
 | # | Recorded, not proved | Spec text | Where |
 |---|---|---|---|
 | 5 | The list of single-main-triple axiom types omits DatatypeDefinition, SubAnnotationPropertyOf, AnnotationPropertyDomain and AnnotationPropertyRange; the opening condition covers them | Mapping §2.3.1: "This is the case if ax' is of type SubClassOf, ..." | `AnnAxiom.toRDF` |
-| 6 | dt-eq and dt-type2 must range over literals outside RDF(O1), or O2's other lexical forms of the same value are lost; `RLTheoryOn` must take RDF(O1) and RDF(O2) | Table 8: "for all literals lt1 and lt2 with the same data value" | `RLTheoryOn` |
+| 6 | dt-eq and dt-type2 must range over literals outside RDF(O1), or O2's other lexical forms of the same value are lost; `RLTheoryOn` must take RDF(O1) and RDF(O2) | Table 8: "for all literals lt1 and lt2 with the same data value" | `RLTheoryOn`; sufficiency proved: `Complete.complete_on` |
 | 7 | `SameIndividual( :a :a )` with a fresh `:a` breaks completeness under a list reading; the set reading excludes it | Structural Spec §2.1: "By default, all associations are sets" | `Axiom.wf` |
+| 9 | Under the letter of §11.2, rdfs:Literal or a datatype of the OWL 2 datatype map can be defined twice; two definitions that agree on every literal but not on a data value without one make O1 inconsistent unseen by the rules | Structural Spec §11.2: "Each datatype occurring in Ax satisfies exactly one of the following conditions: it is rdfs:Literal, or it is contained in the OWL 2 datatype map, or it is defined by a single datatype definition axiom in Ax" | repair (e), `Ontology.FreshDatatypes` |
 
 ## The counterexamples on the full definitions
 
@@ -187,7 +240,7 @@ The six equality rules are eq-ref, eq-sym, eq-trans, eq-rep-s, eq-rep-p and eq-r
 
 ## What is not proved
 
-We have not yet proven either direction of PR1Repaired. We have not modelled imports, so both statements assume none. We have not formalised the XSD value spaces, so every result holds for any datatype map that has the stated fields, the OWL 2 one included.
+We have proved the completeness direction of PR1Repaired2 and PR1RepairedData2. We have not done the soundness direction. PR1Repaired is not complete for some of the datatype maps (Finding 8). We have not modelled imports, so both statements assume none. We have not formalised the XSD value spaces, so every result holds for any datatype map that has the stated fields, the OWL 2 one included.
 
 ## Prior art
 
