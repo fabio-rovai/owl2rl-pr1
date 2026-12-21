@@ -1,4 +1,5 @@
-import OwlRlPr1.Full.Complete.Vocab
+import OwlRlPr1.Full.Complete.Theorem
+import OwlRlPr1.Full.Complete.NonVacuity
 /-!
 # Axiom pins for the completeness development
 
@@ -753,6 +754,76 @@ other two pin files.
 /-- info: 'OwlRlPr1.Full.Complete.mapIdx_length' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.mapIdx_length
+
+/-- info: 'OwlRlPr1.Full.Complete.onv_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.onv_complete
+
+/-- info: 'OwlRlPr1.Full.Complete.onv_fresh' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.onv_fresh
+
+/-- info: 'OwlRlPr1.Full.Complete.onv_repaired2_hyp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.onv_repaired2_hyp
+
+/-- info: 'OwlRlPr1.Full.Complete.CompleteHyp.of_repaired2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.CompleteHyp.of_repaired2
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.dr_ext_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.dr_ext_iff
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.dr_ext_iffL' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.dr_ext_iffL
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.good_of_typing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.good_of_typing
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.o2_assertion' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.o2_assertion
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.reinterp_J' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.reinterp_J
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.rl_lit_dt' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.rl_lit_dt
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.sat_datatypeDefinition' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.sat_datatypeDefinition
+
+/-- info: 'OwlRlPr1.Full.Complete.chainPairs_cases' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.chainPairs_cases
+
+/-- info: 'OwlRlPr1.Full.Complete.complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.complete
+
+/-- info: 'OwlRlPr1.Full.Complete.drExtDAll_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.drExtDAll_iff
+
+/-- info: 'OwlRlPr1.Full.Complete.filterMap_count_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.filterMap_count_unique
+
+/-- info: 'OwlRlPr1.Full.Complete.pr1Repaired2_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.pr1Repaired2_complete
+
+/-- info: 'OwlRlPr1.Full.Complete.pr1Repaired_complete_of_noDatatypeDefinition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.pr1Repaired_complete_of_noDatatypeDefinition
 
 /-- info: 'OwlRlPr1.Full.Complete.AnnAxiom.toRDF_of_nil' depends on axioms: [propext] -/
 #guard_msgs in

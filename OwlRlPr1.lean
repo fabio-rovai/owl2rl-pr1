@@ -28,4 +28,7 @@ import OwlRlPr1.Full.Complete.ClassExpr
 import OwlRlPr1.Full.Complete.Nary
 import OwlRlPr1.Full.Complete.Axioms
 import OwlRlPr1.Full.Complete.Vocab
+import OwlRlPr1.Full.Complete.Statement
+import OwlRlPr1.Full.Complete.Theorem
+import OwlRlPr1.Full.Complete.NonVacuity
 import OwlRlPr1.Full.Complete.Pins
