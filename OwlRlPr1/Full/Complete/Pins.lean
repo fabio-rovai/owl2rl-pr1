@@ -933,6 +933,10 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.Ctx.good_of_typing
 
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.j_model' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.j_model
+
 /-- info: 'OwlRlPr1.Full.Complete.Ctx.o2_assertion' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.Ctx.o2_assertion
@@ -980,6 +984,14 @@ other two pin files.
 /-- info: 'OwlRlPr1.Full.Complete.filterMap_count_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.filterMap_count_unique
+
+/-- info: 'OwlRlPr1.Full.Complete.inconsistent_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.inconsistent_complete
+
+/-- info: 'OwlRlPr1.Full.Complete.inconsistent_complete_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.inconsistent_complete_all
 
 /-- info: 'OwlRlPr1.Full.Complete.lits_append_left' depends on axioms: [propext] -/
 #guard_msgs in
