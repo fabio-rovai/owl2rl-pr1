@@ -11,3 +11,5 @@ import OwlRlPr1.Full.Uses
 import OwlRlPr1.Full.RL
 import OwlRlPr1.Full.Direct
 import OwlRlPr1.Full.Pinned.DirectSemantics
+import OwlRlPr1.Full.RDF
+import OwlRlPr1.Full.FO
