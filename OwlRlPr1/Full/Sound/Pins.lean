@@ -1,4 +1,4 @@
-import OwlRlPr1.Full.Sound.Main
+import OwlRlPr1.Full.Sound.Counterexample
 
 /-!
 # Axiom pins for the soundness development
@@ -228,6 +228,7 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`. A
 /-- info: 'OwlRlPr1.Full.Sound.type_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Sound.type_top
+
 
 /-! ## OwlRlPr1.Full.Sound.Basic -/
 
@@ -627,6 +628,138 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`. A
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Sound.valIRI_xsd
 
+
+/-! ## OwlRlPr1.Full.Sound.Counterexample -/
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.D01_not_separates' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.D01_not_separates
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.Dnil_separates' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.Dnil_separates
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.Ic_model' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.Ic_model
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.Ir_model' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.Ir_model
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.O1c_datatypes' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.O1c_datatypes
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.O1c_lits' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.O1c_lits
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.O1c_reservedOK' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.O1c_reservedOK
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.O1r_datatypes' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.O1r_datatypes
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.O1r_lits' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.O1r_lits
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.O1r_not_reservedOK' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.O1r_not_reservedOK
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.O2c_datatypes' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.O2c_datatypes
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.O2c_lits' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.O2c_lits
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.O2r_datatypes' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.O2r_datatypes
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.O2r_lits' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.O2r_lits
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.atMost1_false' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.atMost1_false
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.clsMaxc1_apply' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.clsMaxc1_apply
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.dataHyp_c' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.dataHyp_c
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.dataHyp_r' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.dataHyp_r
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.dtEq_apply' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.dtEq_apply
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.finding8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.finding8
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.finding9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.finding9
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.fo_entailed_c' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.fo_entailed_c
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.fo_entailed_r' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.fo_entailed_r
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.fo_inconsistent_c' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.fo_inconsistent_c
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.guardedHyp_c' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.guardedHyp_c
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.guardedHyp_r' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.guardedHyp_r
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.hyp_c' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.hyp_c
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.hyp_r' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.hyp_r
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.nn_values' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.nn_values
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.not_direct_entailed_c' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.not_direct_entailed_c
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.not_direct_entailed_r' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.not_direct_entailed_r
+
+/-- info: 'OwlRlPr1.Full.Sound.Finding.pr1Repaired2_hyp_onv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Finding.pr1Repaired2_hyp_onv
+
+
 /-! ## OwlRlPr1.Full.Sound.Good -/
 
 /-- info: 'OwlRlPr1.Full.Sound.GoodAll_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -913,6 +1046,7 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`. A
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Sound.wfAll_iff
 
+
 /-! ## OwlRlPr1.Full.Sound.Graph -/
 
 /-- info: 'OwlRlPr1.Full.Sound.Elts.append' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1035,6 +1169,7 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`. A
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Sound.valIRI_of_objPropI
 
+
 /-! ## OwlRlPr1.Full.Sound.Main -/
 
 /-- info: 'OwlRlPr1.Full.Sound.pr1Repaired2_iff_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1057,11 +1192,13 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`. A
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Sound.sound_of
 
+
 /-! ## OwlRlPr1.Full.Sound.Model -/
 
 /-- info: 'OwlRlPr1.Full.nnInt_eq' does not depend on any axioms -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.nnInt_eq
+
 
 /-! ## OwlRlPr1.Full.Sound.ReadBack -/
 
@@ -1120,6 +1257,7 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`. A
 /-- info: 'OwlRlPr1.Full.Sound.valIRI_obj' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Sound.valIRI_obj
+
 
 /-! ## OwlRlPr1.Full.Sound.Rules -/
 
