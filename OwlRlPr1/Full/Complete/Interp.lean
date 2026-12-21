@@ -4,16 +4,17 @@ import OwlRlPr1.Full.Statement
 /-!
 # The term interpretation of a model of the rules
 
-Given a first-order structure `M` that satisfies every rule of Tables 4-9 and
-an assignment `β` of blank nodes, `Ctx.J` is a Direct Semantics
-interpretation read off `M`:
+Given a first-order structure `M` that satisfies the rules of Tables 4-7 and
+the datatype rules of Table 8 for a set `L` of literals, and an assignment
+`β` of blank nodes, `Ctx.J` is a Direct Semantics interpretation read off
+`M`:
 
 * the object domain is the RDF terms modulo `owl:sameAs` in `M` (an
   equivalence by eq-sym and eq-trans, a congruence by eq-rep-s and eq-rep-o);
 * a class `C` has the terms `x` with `T(x, rdf:type, C)`, an object property
   `P` the pairs with `T(x, P, y)`, provided `M` has the declaration triple of
   `C` or `P` (so that entities O1 does not declare are empty);
-* a data property has the data values of the literals `lt` with
+* a data property has the data values of the literals `lt` in `L` with
   `T(x, P, lt)`;
 * NAMED is the whole domain, and anonymous individuals denote their blank
   nodes.
@@ -32,12 +33,27 @@ namespace Complete
 
 open Pinned.Rules
 
-/-- A model of the rules, an assignment of blank nodes, and the extension
-chosen for datatypes outside NDT. -/
+/-- The datatype rules dt-type2, dt-eq, dt-diff and dt-not-type of Table 8,
+for the literals satisfying `L`. -/
+structure DtOn (D : DatatypeMap) (L : Literal → Prop) (M : Structure) : Prop where
+  type2 : ∀ lt dt v, L lt → dt ∈ rlDatatypes → D.value lt = some v → D.InValueSpace dt v →
+    (Rules.dtType2 lt dt).Holds M
+  eq : ∀ lt₁ lt₂ v, L lt₁ → L lt₂ → D.value lt₁ = some v → D.value lt₂ = some v →
+    (Rules.dtEq lt₁ lt₂).Holds M
+  diff : ∀ lt₁ lt₂ v₁ v₂, L lt₁ → L lt₂ → D.value lt₁ = some v₁ → D.value lt₂ = some v₂ →
+    v₁ ≠ v₂ → (Rules.dtDiff lt₁ lt₂).Holds M
+  notType : ∀ lt dt v, L lt → dt ∈ rlDatatypes → D.value lt = some v → D.NotInValueSpace dt v →
+    (Rules.dtNotType lt dt).Holds M
+
+/-- A model of the rules of Tables 4-7 and of the datatype rules for the
+literals in `L`, an assignment of blank nodes, and the extension chosen for
+datatypes outside NDT. -/
 structure Ctx (D : DatatypeMap) where
   M : Structure
   β : BNode → M.D
-  rules : Tables D M
+  rules : T4 M ∧ T5 M ∧ T6 M ∧ T7 M
+  L : Literal → Prop
+  dt : DtOn D L M
   dtx : IRI → D.Val ⊕ Unit → Prop
 
 /-- An RL datatype is rdfs:Literal or in NDT. -/
@@ -69,8 +85,30 @@ theorem holds_nil : K.Holds [] := fun _ h => nomatch h
 theorem t4 : T4 K.M := K.rules.1
 theorem t5 : T5 K.M := K.rules.2.1
 theorem t6 : T6 K.M := K.rules.2.2.1
-theorem t7 : T7 K.M := K.rules.2.2.2.1
-theorem t8 : T8 D K.M := K.rules.2.2.2.2.1
+theorem t7 : T7 K.M := K.rules.2.2.2
+
+theorem dtType2_on {lt : Literal} {dt : IRI} {v : D.Val} (hL : K.L lt) (hdt : dt ∈ rlDatatypes)
+    (hv : D.value lt = some v) (hs : D.InValueSpace dt v) :
+    K.M.T (K.M.const (.lit lt)) (cI K.M (.rdf "type")) (cI K.M dt) :=
+  K.dt.type2 lt dt v hL hdt hv hs (fun _ => cI K.M dt) (fun _ h => nomatch h) _
+    (List.mem_singleton_self _)
+
+theorem dtEq_on {lt₁ lt₂ : Literal} {v : D.Val} (hL₁ : K.L lt₁) (hL₂ : K.L lt₂)
+    (h₁ : D.value lt₁ = some v) (h₂ : D.value lt₂ = some v) :
+    K.M.T (K.M.const (.lit lt₁)) (cI K.M (.owl "sameAs")) (K.M.const (.lit lt₂)) :=
+  K.dt.eq lt₁ lt₂ v hL₁ hL₂ h₁ h₂ (fun _ => K.M.const (.lit lt₁)) (fun _ h => nomatch h) _
+    (List.mem_singleton_self _)
+
+theorem dtDiff_on {lt₁ lt₂ : Literal} {v₁ v₂ : D.Val} (hL₁ : K.L lt₁) (hL₂ : K.L lt₂)
+    (h₁ : D.value lt₁ = some v₁) (h₂ : D.value lt₂ = some v₂) (hne : v₁ ≠ v₂) :
+    K.M.T (K.M.const (.lit lt₁)) (cI K.M (.owl "differentFrom")) (K.M.const (.lit lt₂)) :=
+  K.dt.diff lt₁ lt₂ v₁ v₂ hL₁ hL₂ h₁ h₂ hne (fun _ => K.M.const (.lit lt₁)) (fun _ h => nomatch h) _
+    (List.mem_singleton_self _)
+
+theorem dtNotType_on {lt : Literal} {dt : IRI} {v : D.Val} (hL : K.L lt) (hdt : dt ∈ rlDatatypes)
+    (hv : D.value lt = some v) (hn : D.NotInValueSpace dt v)
+    (h1 : K.M.T (K.M.const (.lit lt)) (cI K.M (.rdf "type")) (cI K.M dt)) : False :=
+  K.dt.notType lt dt v hL hdt hv hn (fun _ => cI K.M dt) (List.forall_mem_cons.2 ⟨h1, fun _ h => nomatch h⟩)
 
 @[simp] theorem val_iri (i : IRI) : K.val (.iri i) = cI K.M i := rfl
 @[simp] theorem val_lit (lt : Literal) : K.val (.lit lt) = K.M.const (.lit lt) := rfl
@@ -120,16 +158,17 @@ theorem rel_o_iff {n m s p : Node} (h : K.rel n m) : K.T s p n ↔ K.T s p m :=
   ⟨K.rel_o h, K.rel_o (K.rel_symm h)⟩
 
 /-- Two literals that are `owl:sameAs` in `M` have the same data value. -/
-theorem lit_value_eq {lt₁ lt₂ : Literal} {v₁ v₂ : D.Val} (h₁ : D.value lt₁ = some v₁)
-    (h₂ : D.value lt₂ = some v₂) (h : K.T (.lit lt₁) sa (.lit lt₂)) : v₁ = v₂ := by
+theorem lit_value_eq {lt₁ lt₂ : Literal} {v₁ v₂ : D.Val} (hL₁ : K.L lt₁) (hL₂ : K.L lt₂)
+    (h₁ : D.value lt₁ = some v₁) (h₂ : D.value lt₂ = some v₂) (h : K.T (.lit lt₁) sa (.lit lt₂)) :
+    v₁ = v₂ := by
   apply Classical.byContradiction
   intro hne
-  exact eqDiff1_ap K.t4 h (dtDiff_ap K.t8 h₁ h₂ hne)
+  exact eqDiff1_ap K.t4 h (K.dtDiff_on hL₁ hL₂ h₁ h₂ hne)
 
 /-- Literals with the same data value are `owl:sameAs` in `M`. -/
-theorem lit_sameAs {lt₁ lt₂ : Literal} {v : D.Val} (h₁ : D.value lt₁ = some v)
-    (h₂ : D.value lt₂ = some v) : K.T (.lit lt₁) sa (.lit lt₂) :=
-  dtEq_ap K.t8 h₁ h₂
+theorem lit_sameAs {lt₁ lt₂ : Literal} {v : D.Val} (hL₁ : K.L lt₁) (hL₂ : K.L lt₂)
+    (h₁ : D.value lt₁ = some v) (h₂ : D.value lt₂ = some v) : K.T (.lit lt₁) sa (.lit lt₂) :=
+  K.dtEq_on hL₁ hL₂ h₁ h₂
 
 /-! ## The interpretation -/
 
@@ -143,9 +182,10 @@ def opN (P : IRI) (n m : Node) : Prop :=
   P = V.owlTopObjectProperty ∨ (P ≠ V.owlBottomObjectProperty ∧
     K.T (.iri P) R.rdfType (R.owl "ObjectProperty") ∧ K.T n (.iri P) m)
 
-/-- The data values of `P` at `n`: those of the literals `lt` with `T(n, P, lt)`. -/
+/-- The data values of `P` at `n`: those of the literals `lt` in `L` with
+`T(n, P, lt)`. -/
 def dvN (P : IRI) (n : Node) : D.Val ⊕ Unit → Prop
-  | .inl v => ∃ lt, D.value lt = some v ∧ K.T n (.iri P) (.lit lt)
+  | .inl v => ∃ lt, K.L lt ∧ D.value lt = some v ∧ K.T n (.iri P) (.lit lt)
   | .inr _ => False
 
 /-- `(x, d) ∈ (P)DP`. -/
@@ -307,15 +347,15 @@ theorem dpN_iff {P : IRI} (hP : K.GoodDP P) (n : Node) (d : D.Val ⊕ Unit) :
   · intro h; exact Or.inr ⟨hP.2.1, hP.2.2, h⟩
 
 /-- `(x, (lt)LT) ∈ (P)DP` is the triple `T(x, P, lt)`. -/
-theorem dp_lit_iff {P : IRI} (hP : K.GoodDP P) {lt : Literal} {v : D.Val}
+theorem dp_lit_iff {P : IRI} (hP : K.GoodDP P) {lt : Literal} {v : D.Val} (hL : K.L lt)
     (hv : D.value lt = some v) (n : Node) :
     K.J.dp P (K.q n) (.inl v) ↔ K.T n (.iri P) (.lit lt) := by
   show K.dpN P n (.inl v) ↔ _
   rw [K.dpN_iff hP]
   constructor
-  · rintro ⟨lt', hv', h⟩
-    exact K.rel_o (Or.inr (K.lit_sameAs hv' hv)) h
-  · intro h; exact ⟨lt, hv, h⟩
+  · rintro ⟨lt', hL', hv', h⟩
+    exact K.rel_o (Or.inr (K.lit_sameAs hL' hL hv' hv)) h
+  · intro h; exact ⟨lt, hL, hv, h⟩
 
 theorem dp_inr {P : IRI} (hP : K.GoodDP P) (n : Node) (u : K.J.Extra) :
     ¬ K.J.dp P (K.q n) (.inr u) := by
@@ -324,13 +364,13 @@ theorem dp_inr {P : IRI} (hP : K.GoodDP P) (n : Node) (u : K.J.Extra) :
 
 /-- Every data value of a good data property comes from a literal. -/
 theorem dp_cases {P : IRI} (hP : K.GoodDP P) {n : Node} {d : D.Val ⊕ Unit} (h : K.J.dp P (K.q n) d) :
-    ∃ lt v, d = .inl v ∧ D.value lt = some v ∧ K.T n (.iri P) (.lit lt) := by
+    ∃ lt v, d = .inl v ∧ K.L lt ∧ D.value lt = some v ∧ K.T n (.iri P) (.lit lt) := by
   change K.dpN P n d at h
   rw [K.dpN_iff hP] at h
   cases d with
   | inl v =>
-    obtain ⟨lt, hv, h⟩ := h
-    exact ⟨lt, v, rfl, hv, h⟩
+    obtain ⟨lt, hL, hv, h⟩ := h
+    exact ⟨lt, v, rfl, hL, hv, h⟩
   | inr _ => exact h.elim
 
 /-! ## Object property expressions -/

@@ -142,10 +142,11 @@ variable {D : DatatypeMap} (K : Ctx D)
 
 /-- The vocabulary and literals of a class expression are good. -/
 def GoodCE (CE : ClassExpr) : Prop :=
-  (∀ u ∈ CE.uses, K.GoodUse u) ∧ ∀ lt ∈ CE.lits, (D.value lt).isSome = true
+  (∀ u ∈ CE.uses, K.GoodUse u) ∧ ∀ lt ∈ CE.lits, (D.value lt).isSome = true ∧ K.L lt
 
 def GoodCEL (CEs : List ClassExpr) : Prop :=
-  (∀ u ∈ ClassExpr.usesL CEs, K.GoodUse u) ∧ ∀ lt ∈ ClassExpr.litsL CEs, (D.value lt).isSome = true
+  (∀ u ∈ ClassExpr.usesL CEs, K.GoodUse u) ∧
+    ∀ lt ∈ ClassExpr.litsL CEs, (D.value lt).isSome = true ∧ K.L lt
 
 /-- `M` satisfies cls-maxdqc1 and cls-maxdqc2. -/
 def DataRules : Prop := Rules.clsMaxdqc1.Holds K.M ∧ Rules.clsMaxdqc2.Holds K.M
@@ -179,9 +180,9 @@ theorem listSem_of {q : List Nat} {els : List (Node × Graph)} (hne : els ≠ []
 mutual
 theorem dr_sub : ∀ (DR : DataRange) (p : List Nat), DR.isRL = true → DR.wf = true →
     (∀ u ∈ DR.uses, K.GoodUse u) → K.Holds (DR.toRDF p).2 →
-    ∀ (lt : Literal) (v : D.Val), D.value lt = some v → DR.ext K.J [.inl v] →
+    ∀ (lt : Literal) (v : D.Val), K.L lt → D.value lt = some v → DR.ext K.J [.inl v] →
       K.T (.lit lt) R.rdfType (DR.toRDF p).1
-  | .datatype DT, p, hrl, _, hg, _, lt, v, hv, hext => by
+  | .datatype DT, p, hrl, _, hg, _, lt, v, hL, hv, hext => by
     obtain ⟨y, hy, hdt⟩ := hext
     simp only [List.cons.injEq, and_true] at hy
     subst hy
@@ -189,14 +190,14 @@ theorem dr_sub : ∀ (DR : DataRange) (p : List Nat), DR.isRL = true → DR.wf =
     have hgd : GoodDT D DT := hg (DT, .datatype) (by simp [DataRange.uses])
     show K.M.T _ (cI K.M (.rdf "type")) (cI K.M DT)
     rcases hgd hrl' with rfl | hn
-    · exact dtType2_ap K.t8 hrl' hv (Or.inl rfl)
+    · exact K.dtType2_on hL hrl' hv (Or.inl rfl)
     · have hl : DT ≠ V.rdfsLiteral := by
         intro h; subst h; simp [D.ndt_literal] at hn
       simp only [Interp.dt, hl, if_false, hn, if_true] at hdt
       obtain ⟨w, hw, hvs⟩ := hdt
       cases hw
-      exact dtType2_ap K.t8 hrl' hv (Or.inr ⟨hn, hvs⟩)
-  | .intersectionOf DRs, p, hrl, hwf, hg, hG, lt, v, hv, hext => by
+      exact K.dtType2_on hL hrl' hv (Or.inr ⟨hn, hvs⟩)
+  | .intersectionOf DRs, p, hrl, hwf, hg, hG, lt, v, hL, hv, hext => by
     simp only [DataRange.isRL] at hrl
     simp only [DataRange.wf, Bool.and_eq_true, decide_eq_true_eq] at hwf
     simp only [DataRange.toRDF] at hG ⊢
@@ -211,21 +212,21 @@ theorem dr_sub : ∀ (DR : DataRange) (p : List Nat), DR.isRL = true → DR.wf =
       | cons _ _ => simp [DataRange.toRDFL] at h
     have hext' : ∀ DR ∈ DRs, DR.ext K.J [.inl v] := (DataRange.extAll_iff K.J DRs _).1 hext
     have hT := Zip2.all (B := fun e : Node × Graph => K.T (.lit lt) R.rdfType e.1)
-      (fun _ _ h h' => h lt v hv h') hz hext'
+      (fun _ _ h h' => h lt v hL hv h') hz hext'
     exact clsInt1_ap K.t6 hint (K.listSem_of hne hs) (by
       intro ck hck
       simp only [List.mem_map] at hck
       obtain ⟨e, he, rfl⟩ := hck
       exact hT e he)
-  | .unionOf _, _, hrl, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
-  | .complementOf _, _, hrl, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
-  | .oneOf _, _, hrl, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
-  | .datatypeRestriction _ _, _, hrl, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
+  | .unionOf _, _, hrl, _, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
+  | .complementOf _, _, hrl, _, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
+  | .oneOf _, _, hrl, _, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
+  | .datatypeRestriction _ _, _, hrl, _, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
 theorem dr_subL : ∀ (DRs : List DataRange) (q : List Nat) (j : Nat),
     DataRange.isRLAll DRs = true → DataRange.wfAll DRs = true →
     (∀ u ∈ DataRange.usesL DRs, K.GoodUse u) →
     (∀ e ∈ DataRange.toRDFL q j DRs, K.Holds e.2) →
-    Zip2 (fun DR e => ∀ (lt : Literal) (v : D.Val), D.value lt = some v →
+    Zip2 (fun DR e => ∀ (lt : Literal) (v : D.Val), K.L lt → D.value lt = some v →
       DR.ext K.J [.inl v] → K.T (.lit lt) R.rdfType (e : Node × Graph).1)
       DRs (DataRange.toRDFL q j DRs)
   | [], _, _, _, _, _, _ => trivial
@@ -241,9 +242,9 @@ end
 mutual
 theorem dr_super : ∀ (DR : DataRange) (p : List Nat), DR.isRL = true → DR.wf = true →
     (∀ u ∈ DR.uses, K.GoodUse u) → K.Holds (DR.toRDF p).2 →
-    ∀ (lt : Literal) (v : D.Val), D.value lt = some v →
+    ∀ (lt : Literal) (v : D.Val), K.L lt → D.value lt = some v →
       K.T (.lit lt) R.rdfType (DR.toRDF p).1 → DR.ext K.J [.inl v]
-  | .datatype DT, p, hrl, _, hg, _, lt, v, hv, hT => by
+  | .datatype DT, p, hrl, _, hg, _, lt, v, hL, hv, hT => by
     refine ⟨_, rfl, ?_⟩
     have hrl' : DT ∈ rlDatatypes := by simpa [DataRange.isRL] using hrl
     have hgd : GoodDT D DT := hg (DT, .datatype) (by simp [DataRange.uses])
@@ -255,8 +256,8 @@ theorem dr_super : ∀ (DR : DataRange) (p : List Nat), DR.isRL = true → DR.wf
       refine ⟨v, rfl, ?_⟩
       apply Classical.byContradiction
       intro hvs
-      exact dtNotType_ap K.t8 hrl' hv ⟨hn, hvs⟩ hT
-  | .intersectionOf DRs, p, hrl, hwf, hg, hG, lt, v, hv, hT => by
+      exact K.dtNotType_on hL hrl' hv ⟨hn, hvs⟩ hT
+  | .intersectionOf DRs, p, hrl, hwf, hg, hG, lt, v, hL, hv, hT => by
     simp only [DataRange.isRL] at hrl
     simp only [DataRange.wf, Bool.and_eq_true, decide_eq_true_eq] at hwf
     simp only [DataRange.toRDF] at hG hT
@@ -273,17 +274,17 @@ theorem dr_super : ∀ (DR : DataRange) (p : List Nat), DR.isRL = true → DR.wf
     apply (DataRange.extAll_iff K.J DRs _).2
     exact Zip2.all_rev (A := fun DR => DR.ext K.J [.inl v])
       (B := fun e : Node × Graph => K.T (.lit lt) R.rdfType e.1)
-      (fun _ _ h h' => h lt v hv h') hz
+      (fun _ _ h h' => h lt v hL hv h') hz
       (fun e he => hcs _ (List.mem_map.2 ⟨e, he, rfl⟩))
-  | .unionOf _, _, hrl, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
-  | .complementOf _, _, hrl, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
-  | .oneOf _, _, hrl, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
-  | .datatypeRestriction _ _, _, hrl, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
+  | .unionOf _, _, hrl, _, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
+  | .complementOf _, _, hrl, _, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
+  | .oneOf _, _, hrl, _, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
+  | .datatypeRestriction _ _, _, hrl, _, _, _, _, _, _, _, _ => by simp [DataRange.isRL] at hrl
 theorem dr_superL : ∀ (DRs : List DataRange) (q : List Nat) (j : Nat),
     DataRange.isRLAll DRs = true → DataRange.wfAll DRs = true →
     (∀ u ∈ DataRange.usesL DRs, K.GoodUse u) →
     (∀ e ∈ DataRange.toRDFL q j DRs, K.Holds e.2) →
-    Zip2 (fun DR e => ∀ (lt : Literal) (v : D.Val), D.value lt = some v →
+    Zip2 (fun DR e => ∀ (lt : Literal) (v : D.Val), K.L lt → D.value lt = some v →
       K.T (.lit lt) R.rdfType (e : Node × Graph).1 → DR.ext K.J [.inl v])
       DRs (DataRange.toRDFL q j DRs)
   | [], _, _, _, _, _, _ => trivial
@@ -423,23 +424,24 @@ theorem ce_sub : ∀ (CE : ClassExpr) (p : List Nat), CE.isSub = true → CE.wf 
     show K.T n R.rdfType (.bnode (.gen p))
     match ys, hrel with
     | [y], ⟨hy, _⟩ =>
-      obtain ⟨lt, v, rfl, hv, hlt⟩ := K.dp_cases hgP hy
+      obtain ⟨lt, v, rfl, hL, hv, hlt⟩ := K.dp_cases hgP hy
       have hwf' : DR.wf = true := by
         simp only [Bool.and_eq_true] at hwf; exact hwf.2
       exact clsSvf1_ap K.t6 hsvf hon hlt
         (K.dr_sub DR (1 :: p) hs hwf' (fun u hu => hg.1 u (by simp [ClassExpr.uses, hu])) hd
-          lt v hv hdr)
+          lt v hL hv hdr)
     | [], h => exact h.elim
     | _ :: _ :: _, ⟨_, h⟩ => exact h.elim
   | .dataAllValuesFrom _ _, _, hs, _, _, _, _, _ => by simp [ClassExpr.isSub] at hs
   | .dataHasValue P lt, p, _, _, hg, hG, n, he => by
     have hgP : K.GoodDP P := hg.1 (P, .dataProperty) (by simp [ClassExpr.uses])
-    obtain ⟨v, hv⟩ := Option.isSome_iff_exists.1 (hg.2 lt (by simp [ClassExpr.lits]))
+    obtain ⟨hsome, hL⟩ := hg.2 lt (by simp [ClassExpr.lits])
+    obtain ⟨v, hv⟩ := Option.isSome_iff_exists.1 hsome
     change K.J.dp P (K.q n) (K.J.lit lt) at he
     rw [K.lit_J hv] at he
     simp only [ClassExpr.toRDF] at hG
     obtain ⟨hon, -, hrest⟩ := K.holds_restriction hG
-    exact clsHv2_ap K.t6 (hrest _ (List.mem_singleton_self _)) hon ((K.dp_lit_iff hgP hv n).1 he)
+    exact clsHv2_ap K.t6 (hrest _ (List.mem_singleton_self _)) hon ((K.dp_lit_iff hgP hL hv n).1 he)
   | .dataMinCardinality _ _, _, hs, _, _, _, _, _ => by simp [ClassExpr.isSub] at hs
   | .dataMaxCardinality _ _, _, hs, _, _, _, _, _ => by simp [ClassExpr.isSub] at hs
   | .dataExactCardinality _ _, _, hs, _, _, _, _, _ => by simp [ClassExpr.isSub] at hs
@@ -611,20 +613,21 @@ theorem ce_super : ∀ (CE : ClassExpr) (p : List Nat), CE.isSuper = true → CE
     intro ys hrel
     match ys, hrel with
     | [y], ⟨hy, _⟩ =>
-      obtain ⟨lt, v, rfl, hv, hlt⟩ := K.dp_cases hgP hy
+      obtain ⟨lt, v, rfl, hL, hv, hlt⟩ := K.dp_cases hgP hy
       exact K.dr_super DR (1 :: p) hs hwf' (fun u hu => hg.1 u (by simp [ClassExpr.uses, hu])) hd
-        lt v hv (clsAvf_ap K.t6 havf hon hT hlt)
+        lt v hL hv (clsAvf_ap K.t6 havf hon hT hlt)
     | [], h => exact h.elim
     | _ :: _ :: _, ⟨_, h⟩ => exact h.elim
   | .dataHasValue P lt, p, _, _, _, hg, hG, n, hT => by
     have hgP : K.GoodDP P := hg.1 (P, .dataProperty) (by simp [ClassExpr.uses])
-    obtain ⟨v, hv⟩ := Option.isSome_iff_exists.1 (hg.2 lt (by simp [ClassExpr.lits]))
+    obtain ⟨hsome, hL⟩ := hg.2 lt (by simp [ClassExpr.lits])
+    obtain ⟨v, hv⟩ := Option.isSome_iff_exists.1 hsome
     simp only [ClassExpr.toRDF] at hG
     change K.T n R.rdfType (.bnode (.gen p)) at hT
     obtain ⟨hon, -, hrest⟩ := K.holds_restriction hG
     show K.J.dp P (K.q n) (K.J.lit lt)
     rw [K.lit_J hv]
-    exact (K.dp_lit_iff hgP hv n).2 (clsHv1_ap K.t6 (hrest _ (List.mem_singleton_self _)) hon hT)
+    exact (K.dp_lit_iff hgP hL hv n).2 (clsHv1_ap K.t6 (hrest _ (List.mem_singleton_self _)) hon hT)
   | .dataMinCardinality _ _, _, hs, _, _, _, _, _, _ => by simp [ClassExpr.isSuper] at hs
   | .dataMaxCardinality m P, p, hs, _, _, hg, hG, n, hT => by
     simp only [ClassExpr.isSuper, decide_eq_true_eq] at hs
@@ -637,13 +640,13 @@ theorem ce_super : ∀ (CE : ClassExpr) (p : List Nat), CE.isSuper = true → CE
     rcases nnInt_cases hs with rfl | rfl
     · apply atMost_zero
       intro y hy
-      obtain ⟨lt, v, rfl, hv, hlt⟩ := K.dp_cases hgP hy
+      obtain ⟨lt, v, rfl, -, hv, hlt⟩ := K.dp_cases hgP hy
       exact clsMaxc1_ap K.t6 hmx hon hT hlt
     · apply atMost_one
       intro y₁ y₂ h₁ h₂
-      obtain ⟨lt₁, v₁, rfl, hv₁, hlt₁⟩ := K.dp_cases hgP h₁
-      obtain ⟨lt₂, v₂, rfl, hv₂, hlt₂⟩ := K.dp_cases hgP h₂
-      rw [K.lit_value_eq hv₁ hv₂ (clsMaxc2_ap K.t6 hmx hon hT hlt₁ hlt₂)]
+      obtain ⟨lt₁, v₁, rfl, hL₁, hv₁, hlt₁⟩ := K.dp_cases hgP h₁
+      obtain ⟨lt₂, v₂, rfl, hL₂, hv₂, hlt₂⟩ := K.dp_cases hgP h₂
+      rw [K.lit_value_eq hL₁ hL₂ hv₁ hv₂ (clsMaxc2_ap K.t6 hmx hon hT hlt₁ hlt₂)]
   | .dataExactCardinality _ _, _, hs, _, _, _, _, _, _ => by simp [ClassExpr.isSuper] at hs
   | .dataMinCardinalityQ _ _ _, _, hs, _, _, _, _, _, _ => by simp [ClassExpr.isSuper] at hs
   | .dataMaxCardinalityQ m P DR, p, hs, hwf, hq, hg, hG, n, hT => by
@@ -658,21 +661,21 @@ theorem ce_super : ∀ (CE : ClassExpr) (p : List Nat), CE.isSuper = true → CE
     obtain ⟨hon, -, hrest⟩ := K.holds_restriction hG
     rw [K.holds_cons, K.holds_cons] at hrest
     obtain ⟨hmx, hodr, hd⟩ := hrest
-    have hsb : ∀ lt v, D.value lt = some v → DR.ext K.J [.inl v] →
+    have hsb : ∀ lt v, K.L lt → D.value lt = some v → DR.ext K.J [.inl v] →
         K.T (.lit lt) R.rdfType (DR.toRDF (1 :: p)).1 :=
       K.dr_sub DR (1 :: p) hs.2 hwf.2 (fun u hu => hg.1 u (by simp [ClassExpr.uses, hu])) hd
     show AtMost m fun y => K.J.dp P (K.q n) y ∧ DR.ext K.J [y]
     rcases nnInt_cases hs.1 with rfl | rfl
     · apply atMost_zero
       rintro y ⟨hy, hdr⟩
-      obtain ⟨lt, v, rfl, hv, hlt⟩ := K.dp_cases hgP hy
-      exact clsMaxdqc1_ap hr₁ hmx hon hodr hT hlt (hsb lt v hv hdr)
+      obtain ⟨lt, v, rfl, hL, hv, hlt⟩ := K.dp_cases hgP hy
+      exact clsMaxdqc1_ap hr₁ hmx hon hodr hT hlt (hsb lt v hL hv hdr)
     · apply atMost_one
       rintro y₁ y₂ ⟨h₁, hd₁⟩ ⟨h₂, hd₂⟩
-      obtain ⟨lt₁, v₁, rfl, hv₁, hlt₁⟩ := K.dp_cases hgP h₁
-      obtain ⟨lt₂, v₂, rfl, hv₂, hlt₂⟩ := K.dp_cases hgP h₂
-      rw [K.lit_value_eq hv₁ hv₂ (clsMaxdqc2_ap hr₂ hmx hon hodr hT hlt₁ (hsb lt₁ v₁ hv₁ hd₁) hlt₂
-        (hsb lt₂ v₂ hv₂ hd₂))]
+      obtain ⟨lt₁, v₁, rfl, hL₁, hv₁, hlt₁⟩ := K.dp_cases hgP h₁
+      obtain ⟨lt₂, v₂, rfl, hL₂, hv₂, hlt₂⟩ := K.dp_cases hgP h₂
+      rw [K.lit_value_eq hL₁ hL₂ hv₁ hv₂ (clsMaxdqc2_ap hr₂ hmx hon hodr hT hlt₁
+        (hsb lt₁ v₁ hL₁ hv₁ hd₁) hlt₂ (hsb lt₂ v₂ hL₂ hv₂ hd₂))]
   | .dataExactCardinalityQ _ _ _, _, hs, _, _, _, _, _, _ => by simp [ClassExpr.isSuper] at hs
 theorem ce_superL : ∀ (CEs : List ClassExpr) (q : List Nat) (j : Nat),
     ClassExpr.isSuperAll CEs = true → ClassExpr.wfAll CEs = true →

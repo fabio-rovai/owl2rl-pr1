@@ -1,4 +1,4 @@
-import OwlRlPr1.Full.Complete.Vocab
+import OwlRlPr1.Full.Complete.Lits
 import OwlRlPr1.Full.Complete.Statement
 
 /-!
@@ -7,6 +7,9 @@ import OwlRlPr1.Full.Complete.Statement
 `complete`: under `CompleteHyp`, if O1 entails O2 under the Direct Semantics,
 then FO(RDF(O1)) ∪ R entails FO(RDF(O2)), for every datatype map and both
 readings of the premise, with R all instances of all 78 rules.
+`complete_on` needs only the instances of the four literal-ranging datatype
+rules for the literals of RDF(O1) and RDF(O2), and `complete_data` covers the
+second variant of repair (b).
 
 The proof does not build the least fixpoint of the rules. Take any
 structure `M` and assignment satisfying R ∪ FO(RDF(O1)); `Ctx.J` reads a
@@ -308,7 +311,8 @@ theorem o2_assertion (f : NodeID → K.J.Obj) {ax : Axiom} (hpr : ax.isPR1Assert
     (hrl : ax.isRL = true) (hwf : ax.wf = true)
     (hex : ∀ u ∈ ax.uses, (u.2 = .objectProperty ∨ u.2 = .dataProperty) →
       u.1 ∉ rlExcludedProperties)
-    (hlit : ∀ lt ∈ ax.lits, (D.value lt).isSome = true) (hs : (K.J.reinterp f).sat ax) (k : Nat) :
+    (hlit : ∀ lt ∈ ax.lits, (D.value lt).isSome = true ∧ K.L lt) (hs : (K.J.reinterp f).sat ax)
+    (k : Nat) :
     (∀ (β' : BNode → K.M.D), ∀ t ∈ (ax.toRDF k).mains ++ (ax.toRDF k).side,
       K.M.T (K.M.nodeVal β' t.s) (K.M.nodeVal β' t.p) (K.M.nodeVal β' t.o)) ∧
     (∀ C, (C, Kind.cls) ∈ ax.uses → K.T (.iri C) R.rdfType (R.owl "Class")) ∧
@@ -358,15 +362,16 @@ theorem o2_assertion (f : NodeID → K.J.Obj) {ax : Axiom} (hpr : ax.isPR1Assert
     | named i =>
       have hx := hex (P, .dataProperty) (by simp [Axiom.uses]) (Or.inr rfl)
       simp only [rlExcludedProperties, List.mem_cons, List.mem_nil_iff, or_false, not_or] at hx
-      obtain ⟨v, hv⟩ := Option.isSome_iff_exists.1 (hlit lt (by simp [Axiom.lits]))
+      obtain ⟨hsome, hL⟩ := hlit lt (by simp [Axiom.lits])
+      obtain ⟨v, hv⟩ := Option.isSome_iff_exists.1 hsome
       have hs' : K.dpN P (.iri i) (K.J.lit lt) := hs
       rw [K.lit_J hv] at hs'
-      rcases hs' with h | ⟨-, hdec, lt', hv', hT⟩
+      rcases hs' with h | ⟨-, hdec, lt', hL', hv', hT⟩
       · exact absurd h hx.2.2.1
       refine ⟨fun β' t ht => ?_, fun C hC => ?_, fun P' hP' => ?_, fun P' hP' => ?_⟩
       · simp only [Axiom.toRDF, List.append_nil, List.mem_singleton] at ht
         subst ht
-        exact K.rel_o (Or.inr (K.lit_sameAs hv' hv)) hT
+        exact K.rel_o (Or.inr (K.lit_sameAs hL' hL hv' hv)) hT
       · simp [Axiom.uses, Individual.uses] at hC
       · simp [Axiom.uses, Individual.uses] at hP'
       · simp [Axiom.uses, Individual.uses] at hP'; subst hP'; exact hdec
@@ -410,24 +415,71 @@ theorem o2_assertion (f : NodeID → K.J.Obj) {ax : Axiom} (hpr : ax.isPR1Assert
 
 end Ctx
 
+/-! ## The rules from `RLTheoryOn` -/
+
+/-- Tables 4-7 from the instances of the rules (which `RLTheoryOn` does not
+restrict). -/
+theorem rules47_of_on {D : DatatypeMap} {G : Graph} {M : Structure}
+    (h : ∀ (nm : RuleName) (r : Rule), nm.InstOn D G r → r.Holds M) :
+    T4 M ∧ T5 M ∧ T6 M ∧ T7 M :=
+  ⟨⟨h .eqRef _ rfl, h .eqSym _ rfl, h .eqTrans _ rfl, h .eqRepS _ rfl, h .eqRepP _ rfl,
+     h .eqRepO _ rfl, h .eqDiff1 _ rfl,
+     fun n i j hi hij hjn => h .eqDiff2 _ ⟨n, i, j, hi, hij, hjn, rfl⟩,
+     fun n i j hi hij hjn => h .eqDiff3 _ ⟨n, i, j, hi, hij, hjn, rfl⟩⟩,
+   ⟨fun ap hap => h .prpAp _ ⟨ap, hap, rfl⟩, h .prpDom _ rfl, h .prpRng _ rfl, h .prpFp _ rfl,
+     h .prpIfp _ rfl, h .prpIrp _ rfl, h .prpSymp _ rfl, h .prpAsyp _ rfl, h .prpTrp _ rfl,
+     h .prpSpo1 _ rfl, fun n hn => h .prpSpo2 _ ⟨n, hn, rfl⟩, h .prpEqp1 _ rfl,
+     h .prpEqp2 _ rfl, h .prpPdw _ rfl,
+     fun n i j hi hij hjn => h .prpAdp _ ⟨n, i, j, hi, hij, hjn, rfl⟩,
+     h .prpInv1 _ rfl, h .prpInv2 _ rfl, fun n hn => h .prpKey _ ⟨n, hn, rfl⟩,
+     h .prpNpa1 _ rfl, h .prpNpa2 _ rfl⟩,
+   ⟨h .clsThing _ rfl, h .clsNothing1 _ rfl, h .clsNothing2 _ rfl,
+     fun n hn => h .clsInt1 _ ⟨n, hn, rfl⟩, fun n hn => h .clsInt2 _ ⟨n, hn, rfl⟩,
+     fun n i hi hin => h .clsUni _ ⟨n, i, hi, hin, rfl⟩, h .clsCom _ rfl, h .clsSvf1 _ rfl,
+     h .clsSvf2 _ rfl, h .clsAvf _ rfl, h .clsHv1 _ rfl, h .clsHv2 _ rfl, h .clsMaxc1 _ rfl,
+     h .clsMaxc2 _ rfl, h .clsMaxqc1 _ rfl, h .clsMaxqc2 _ rfl, h .clsMaxqc3 _ rfl,
+     h .clsMaxqc4 _ rfl, fun n hn => h .clsOo _ ⟨n, hn, rfl⟩⟩,
+   ⟨h .caxSco _ rfl, h .caxEqc1 _ rfl, h .caxEqc2 _ rfl, h .caxDw _ rfl,
+     fun n i j hi hij hjn => h .caxAdc _ ⟨n, i, j, hi, hij, hjn, rfl⟩⟩⟩
+
+/-- The datatype rules of `RLTheoryOn D G`, for the literals of `G`. -/
+theorem dtOn_of_on {D : DatatypeMap} {G : Graph} {M : Structure}
+    (h : ∀ (nm : RuleName) (r : Rule), nm.InstOn D G r → r.Holds M) :
+    DtOn D (fun lt => lt ∈ G.lits) M :=
+  ⟨fun lt dt v h0 h1 h2 h3 => h .dtType2 _ ⟨lt, dt, v, h0, h1, h2, h3, rfl⟩,
+   fun lt₁ lt₂ v h0 h0' h1 h2 => h .dtEq _ ⟨lt₁, lt₂, v, h0, h0', h1, h2, rfl⟩,
+   fun lt₁ lt₂ v₁ v₂ h0 h0' h1 h2 h3 => h .dtDiff _ ⟨lt₁, lt₂, v₁, v₂, h0, h0', h1, h2, h3, rfl⟩,
+   fun lt dt v h0 h1 h2 h3 => h .dtNotType _ ⟨lt, dt, v, h0, h1, h2, h3, rfl⟩⟩
+
+theorem lits_append_left {G₁ G₂ : Graph} {lt : Literal} (h : lt ∈ G₁.lits) :
+    lt ∈ (G₁ ++ G₂).lits := by
+  simp only [Graph.lits, List.flatMap_append, List.mem_append] at h ⊢
+  exact Or.inl h
+
+theorem lits_append_right {G₁ G₂ : Graph} {lt : Literal} (h : lt ∈ G₂.lits) :
+    lt ∈ (G₁ ++ G₂).lits := by
+  simp only [Graph.lits, List.flatMap_append, List.mem_append] at h ⊢
+  exact Or.inr h
+
 /-! ## The theorem -/
 
 /-- Completeness for any rule set `Rs` that contains the 78 rules, when O1
 has no qualified data maximum cardinality or `Rs` has cls-maxdqc1 and
 cls-maxdqc2. -/
 theorem complete_gen (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (Rs : Theory)
-    (hRL : ∀ φ, RLTheory D φ → Rs φ) (h : CoreHyp D O1 O2)
+    (hRL : ∀ φ, RLTheoryOn D (RDF O1 ++ RDF O2) φ → Rs φ) (h : CoreHyp D O1 O2)
     (hq : O1.NoQualifiedDataMax ∨ (Rs Rules.clsMaxdqc1.toFormula ∧ Rs Rules.clsMaxdqc2.toFormula))
     (hE : DEntails D O1 O2) : FOEntails (Rs.add (rd.FO (RDF O1))) (FOex (RDF O2)) := by
   intro M ρ hΓ
-  have hR : Tables D M := (models_RLTheory_iff D M ρ).1 (fun φ hφ => hΓ φ (Or.inr (hRL φ hφ)))
+  have hI : ∀ (nm : RuleName) (r : Rule), nm.InstOn D (RDF O1 ++ RDF O2) r → r.Holds M :=
+    fun nm r hr => (Rule.sat_toFormula r M ρ).1 (hΓ _ (Or.inr (hRL _ ⟨nm, r, hr, rfl⟩)))
   have hF : (FOex (RDF O1)).sat M ρ := by
     have := hΓ _ (Or.inl rfl)
     cases rd
     · exact this
     · exact FOsk_imp_FOex M ρ this
   obtain ⟨β, hβ⟩ := sat_FOex.1 hF
-  let K : Ctx D := ⟨M, β, hR, dtxOf D O1⟩
+  let K : Ctx D := ⟨M, β, rules47_of_on hI, _, dtOn_of_on hI, dtxOf D O1⟩
   have hG : K.Holds (RDF O1) := hβ
   -- J is a model of O1
   have hsat : ∀ ax ∈ O1.axs, K.J.sat ax := by
@@ -444,8 +496,9 @@ theorem complete_gen (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (Rs : T
           · exact Or.inr ⟨(Rule.sat_toFormula _ M ρ).1 (hΓ _ (Or.inr h₁)),
               (Rule.sat_toFormula _ M ρ).1 (hΓ _ (Or.inr h₂))⟩
         uses := huses
-        lits := fun lt hlt => h.map1.1 lt
-          (List.mem_append_left _ (List.mem_flatMap.2 ⟨a, ha, List.mem_append_left _ hlt⟩))
+        lits := fun lt hlt => ⟨h.map1.1 lt
+          (List.mem_append_left _ (List.mem_flatMap.2 ⟨a, ha, List.mem_append_left _ hlt⟩)),
+          lits_append_left (lit_mem_rdf ha hlt)⟩
         holds := fun t ht => hG t (hk t ht) }
     apply K.sat_axiom hok
     intro DT DR hdd
@@ -479,8 +532,9 @@ theorem complete_gen (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (Rs : T
     fun a ha hpr k => K.o2_assertion f' hpr (h.rl2.2.1.1 a ha) (h.rl2.1 a ha)
       (fun u hu hk => h.rl2.2.1.2.1 u (List.mem_append_left _
         (List.mem_flatMap.2 ⟨a, ha, List.mem_append_left _ hu⟩)) hk)
-      (fun lt hlt => h.map2.1 lt
-        (List.mem_append_left _ (List.mem_flatMap.2 ⟨a, ha, List.mem_append_left _ hlt⟩)))
+      (fun lt hlt => ⟨h.map2.1 lt
+        (List.mem_append_left _ (List.mem_flatMap.2 ⟨a, ha, List.mem_append_left _ hlt⟩)),
+        lits_append_right (lit_mem_rdf ha hlt)⟩)
       (hf' a.ax (List.mem_map.2 ⟨a, ha, rfl⟩)) k
   -- the header
   let h₁ : Node := match O1.header with
@@ -537,13 +591,21 @@ Semantics with respect to D, then FO(RDF(O1)) ∪ R entails FO(RDF(O2)), for
 the rules of all six tables, every datatype map and both readings. -/
 theorem complete (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (h : CompleteHyp D O1 O2)
     (hE : DEntails D O1 O2) : FOEntails ((RLTheory D).add (rd.FO (RDF O1))) (FOex (RDF O2)) :=
-  complete_gen D rd O1 O2 (RLTheory D) (fun _ h => h) h.toCoreHyp (Or.inl h.noQDMax1) hE
+  complete_gen D rd O1 O2 (RLTheory D) (RLTheoryOn_sub D _) h.toCoreHyp (Or.inl h.noQDMax1) hE
+
+/-- **Completeness with the datatype rules on the literals of the two
+graphs**: dt-type2, dt-eq, dt-diff and dt-not-type are needed only for the
+literals of RDF(O1) and RDF(O2) (`RLTheoryOn`). -/
+theorem complete_on (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (h : CompleteHyp D O1 O2)
+    (hE : DEntails D O1 O2) :
+    FOEntails ((RLTheoryOn D (RDF O1 ++ RDF O2)).add (rd.FO (RDF O1))) (FOex (RDF O2)) :=
+  complete_gen D rd O1 O2 _ (fun _ h => h) h.toCoreHyp (Or.inl h.noQDMax1) hE
 
 /-- **Completeness with the two data rules**: qualified data maximum
 cardinalities may stay in O1 when R has cls-maxdqc1 and cls-maxdqc2. -/
 theorem complete_data (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology) (h : CoreHyp D O1 O2)
     (hE : DEntails D O1 O2) : FOEntails ((RLTheoryData D).add (rd.FO (RDF O1))) (FOex (RDF O2)) :=
-  complete_gen D rd O1 O2 (RLTheoryData D) (fun _ h => Or.inl h) h
+  complete_gen D rd O1 O2 (RLTheoryData D) (fun φ h => Or.inl (RLTheoryOn_sub D _ φ h)) h
     (Or.inr ⟨Or.inr (Or.inl rfl), Or.inr (Or.inr rfl)⟩) hE
 
 /-- **Completeness of `PR1Repaired2`**: the "only if" direction of Theorem PR1
@@ -566,6 +628,14 @@ theorem pr1RepairedData2_complete (D : DatatypeMap) (rd : Reading) (O1 O2 : Onto
     (h : PR1RepairedData2Hyp D O1 O2) :
     DEntails D O1 O2 → FOEntails ((RLTheoryData D).add (rd.FO (RDF O1))) (FOex (RDF O2)) :=
   complete_data D rd O1 O2 (CoreHyp.of_repairedData2 h)
+
+/-- `pr1Repaired2_complete` with the datatype rules on the literals of
+RDF(O1) and RDF(O2) only. -/
+theorem pr1Repaired2_complete_on (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology)
+    (h : PR1Repaired2Hyp D O1 O2) :
+    DEntails D O1 O2 →
+      FOEntails ((RLTheoryOn D (RDF O1 ++ RDF O2)).add (rd.FO (RDF O1))) (FOex (RDF O2)) :=
+  complete_on D rd O1 O2 (CompleteHyp.of_repaired2 h)
 
 end Complete
 end Full

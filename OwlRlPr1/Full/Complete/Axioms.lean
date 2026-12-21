@@ -56,7 +56,7 @@ structure AxOK (ax : Axiom) (k : Nat) : Prop where
   wf : ax.wf = true
   qd : K.QD ax.hasQDataMax
   uses : ∀ u ∈ ax.uses, K.GoodUse u
-  lits : ∀ lt ∈ ax.lits, (D.value lt).isSome = true
+  lits : ∀ lt ∈ ax.lits, (D.value lt).isSome = true ∧ K.L lt
   holds : K.Holds ((ax.toRDF k).mains ++ (ax.toRDF k).side)
 
 theorem args_ce (k : Nat) (CEs : List ClassExpr) :
@@ -371,8 +371,8 @@ theorem dp_transfer {P Q : IRI} (gP : K.GoodDP P) (gQ : K.GoodDP Q)
     ∀ x y, K.J.dp P x y → K.J.dp Q x y := by
   intro x y hxy
   obtain ⟨n, rfl⟩ := K.q_surj x
-  obtain ⟨lt, v, rfl, hv, hlt⟩ := K.dp_cases gP hxy
-  exact (K.dp_lit_iff gQ hv n).2 (hT _ _ hlt)
+  obtain ⟨lt, v, rfl, hL, hv, hlt⟩ := K.dp_cases gP hxy
+  exact (K.dp_lit_iff gQ hL hv n).2 (hT _ _ hlt)
 
 theorem goodDP_of {ax : Axiom} {k : Nat} (h : K.AxOK ax k) {P : IRI}
     (hP : (P, Kind.dataProperty) ∈ ax.uses) : K.GoodDP P := h.uses _ hP
@@ -418,8 +418,8 @@ theorem sat_disjointDataProperties {Ps : List IRI} {k : Nat}
     ⟨hd, fun x y hxy => hd x y ⟨hxy.2, hxy.1⟩⟩
   rintro x y ⟨h₁, h₂⟩
   obtain ⟨n, rfl⟩ := K.q_surj x
-  obtain ⟨lt, v, rfl, hv, hlt⟩ := K.dp_cases (hg _ (List.getElem_mem hj)) h₁
-  have h₂' := (K.dp_lit_iff (hg _ (List.getElem_mem hl)) hv n).1 h₂
+  obtain ⟨lt, v, rfl, hL, hv, hlt⟩ := K.dp_cases (hg _ (List.getElem_mem hj)) h₁
+  have h₂' := (K.dp_lit_iff (hg _ (List.getElem_mem hl)) hL hv n).1 h₂
   rcases hcase with ⟨h2, hdw⟩ | ⟨-, z, w, hty, hm, hL⟩
   · have : j = 0 ∧ l = 1 := by simp at h2; omega
     obtain ⟨rfl, rfl⟩ := this
@@ -443,7 +443,7 @@ theorem sat_dataPropertyDomain {P : IRI} {CE : ClassExpr} {k : Nat}
   show ∀ x y, K.J.dp P x y → CE.ext K.J x
   intro x y hxy
   obtain ⟨n, rfl⟩ := K.q_surj x
-  obtain ⟨lt, v, rfl, hv, hlt⟩ := K.dp_cases g₁ hxy
+  obtain ⟨lt, v, rfl, -, hv, hlt⟩ := K.dp_cases g₁ hxy
   exact K.ce_super CE [1, k] hrl hwf hq g₂ h₂ n (prpDom_ap K.t5 hs hlt)
 
 theorem sat_dataPropertyRange {P : IRI} {DR : DataRange} {k : Nat}
@@ -458,9 +458,9 @@ theorem sat_dataPropertyRange {P : IRI} {DR : DataRange} {k : Nat}
   show ∀ x y, K.J.dp P x y → DR.ext K.J [y]
   intro x y hxy
   obtain ⟨n, rfl⟩ := K.q_surj x
-  obtain ⟨lt, v, rfl, hv, hlt⟩ := K.dp_cases g₁ hxy
-  exact K.dr_super DR [1, k] hrl hwf.2 (fun u hu => h.uses u (by simp [Axiom.uses, hu])) h₂ lt v hv
-    (prpRng_ap K.t5 hs hlt)
+  obtain ⟨lt, v, rfl, hL, hv, hlt⟩ := K.dp_cases g₁ hxy
+  exact K.dr_super DR [1, k] hrl hwf.2 (fun u hu => h.uses u (by simp [Axiom.uses, hu])) h₂ lt v hL
+    hv (prpRng_ap K.t5 hs hlt)
 
 theorem sat_functionalDataProperty {P : IRI} {k : Nat}
     (h : K.AxOK (.functionalDataProperty P) k) : K.J.sat (.functionalDataProperty P) := by
@@ -471,9 +471,9 @@ theorem sat_functionalDataProperty {P : IRI} {k : Nat}
   show ∀ x y₁ y₂, K.J.dp P x y₁ → K.J.dp P x y₂ → y₁ = y₂
   intro x y₁ y₂ h₁ h₂
   obtain ⟨n, rfl⟩ := K.q_surj x
-  obtain ⟨lt₁, v₁, rfl, hv₁, hlt₁⟩ := K.dp_cases g h₁
-  obtain ⟨lt₂, v₂, rfl, hv₂, hlt₂⟩ := K.dp_cases g h₂
-  rw [K.lit_value_eq hv₁ hv₂ (prpFp_ap K.t5 hc hlt₁ hlt₂)]
+  obtain ⟨lt₁, v₁, rfl, hL₁, hv₁, hlt₁⟩ := K.dp_cases g h₁
+  obtain ⟨lt₂, v₂, rfl, hL₂, hv₂, hlt₂⟩ := K.dp_cases g h₂
+  rw [K.lit_value_eq hL₁ hL₂ hv₁ hv₂ (prpFp_ap K.t5 hc hlt₁ hlt₂)]
 
 /-! ## Assertions -/
 
@@ -565,25 +565,27 @@ theorem sat_dataPropertyAssertion {P : IRI} {a : Individual} {lt : Literal} {k :
     (h : K.AxOK (.dataPropertyAssertion P a lt) k) : K.J.sat (.dataPropertyAssertion P a lt) := by
   have hG := h.holds
   have g := K.goodDP_of h (P := P) (by simp [Axiom.uses])
-  obtain ⟨v, hv⟩ := Option.isSome_iff_exists.1 (h.lits lt (by simp [Axiom.lits]))
+  obtain ⟨hsome, hL⟩ := h.lits lt (by simp [Axiom.lits])
+  obtain ⟨v, hv⟩ := Option.isSome_iff_exists.1 hsome
   simp only [Axiom.toRDF, List.append_nil] at hG
   show K.J.dp P (K.J.ind a) (K.J.lit lt)
   rw [K.ind_node, K.lit_J hv]
-  exact (K.dp_lit_iff g hv _).2 (hG _ (List.mem_singleton_self _))
+  exact (K.dp_lit_iff g hL hv _).2 (hG _ (List.mem_singleton_self _))
 
 theorem sat_negativeDataPropertyAssertion {P : IRI} {a : Individual} {lt : Literal} {k : Nat}
     (h : K.AxOK (.negativeDataPropertyAssertion P a lt) k) :
     K.J.sat (.negativeDataPropertyAssertion P a lt) := by
   have hG := h.holds
   have g := K.goodDP_of h (P := P) (by simp [Axiom.uses])
-  obtain ⟨v, hv⟩ := Option.isSome_iff_exists.1 (h.lits lt (by simp [Axiom.lits]))
+  obtain ⟨hsome, hL⟩ := h.lits lt (by simp [Axiom.lits])
+  obtain ⟨v, hv⟩ := Option.isSome_iff_exists.1 hsome
   simp only [Axiom.toRDF, List.nil_append] at hG
   rw [K.holds_cons, K.holds_cons, K.holds_cons, K.holds_cons] at hG
   obtain ⟨-, hs, hap, ht, -⟩ := hG
   show ¬ K.J.dp P (K.J.ind a) (K.J.lit lt)
   rw [K.ind_node, K.lit_J hv]
   intro hp
-  exact prpNpa2_ap K.t5 hs hap ht ((K.dp_lit_iff g hv _).1 hp)
+  exact prpNpa2_ap K.t5 hs hap ht ((K.dp_lit_iff g hL hv _).1 hp)
 
 /-! ## Keys -/
 
@@ -649,8 +651,8 @@ theorem sat_hasKey {CE : ClassExpr} {ops : List OPE} {dps : List IRI} {k : Nat}
       · simp only [List.mem_map] at he
         obtain ⟨P, hP, rfl⟩ := he
         obtain ⟨w, hw₁, hw₂⟩ := hdps P hP
-        obtain ⟨lt, v, rfl, hv, hlt⟩ := K.dp_cases (hgd P hP) hw₁
-        exact ⟨.lit lt, hlt, (K.dp_lit_iff (hgd P hP) hv m).1 hw₂⟩)
+        obtain ⟨lt, v, rfl, hL, hv, hlt⟩ := K.dp_cases (hgd P hP) hw₁
+        exact ⟨.lit lt, hlt, (K.dp_lit_iff (hgd P hP) hL hv m).1 hw₂⟩)
   refine K.q_eq.2 (Or.inr (prpKey_ap K.t5 (zs := zs.map K.val) (by simp [hzl]) hk hL hxT hyT ?_))
   intro i hi
   simp only [List.getElem_map]
