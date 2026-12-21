@@ -3,10 +3,14 @@ import OwlRlPr1.Full.Findings
 import OwlRlPr1.Full.NonVacuity
 
 /-!
-# Two further defects of the soundness direction, and why the new
-hypotheses are needed
+# Gaps A and B: two gaps of the first formalisation that the soundness
+proof found
 
-* Finding 8 (`finding8`): the reserved vocabulary. `Ontology.InRL` admits
+Neither is a defect of the Recommendation. Each is a condition of the
+specification that `Ontology.InRL` or `DatatypeMap` left out; without it the
+soundness direction of `PR1Repaired` and both alternatives fails.
+
+* Gap A (`gapA`), reserved IRIs used as entities. `Ontology.InRL` admits
   an O1 that declares `owl:sameAs` an object property and asserts
   `ObjectPropertyAssertion( owl:sameAs :a :b )`. Its triple is
   `:a owl:sameAs :b`, eq-rep-s copies `:a rdf:type :C` to `:b`, and the
@@ -19,8 +23,9 @@ hypotheses are needed
   MUST NOT be used to identify object properties in an OWL 2 DL
   ontology"), so this is a gap in `InRL`, which omits §5.1-§5.6, and not a
   defect of the Recommendation. Repair: `Ontology.ReservedOK` on O1.
-* Finding 9 (`finding9`): the datatype map. `DatatypeMap` admits a map that
-  contains xsd:nonNegativeInteger and gives "0" and "1" the same value. Then
+* Gap B (`gapB`), a datatype map that identifies the cardinality
+  literals. `DatatypeMap` admits a map that contains
+  xsd:nonNegativeInteger and gives "0" and "1" the same value. Then
   dt-eq derives `"1" owl:sameAs "0"`, eq-rep-o turns `owl:maxCardinality 1`
   into `owl:maxCardinality 0`, and cls-maxc1 makes a consistent O1 with
   `SubClassOf( :C ObjectMaxCardinality( 1 :p ) )` inconsistent under the
@@ -28,11 +33,11 @@ hypotheses are needed
   2 datatype map ("If, however, D contains a datatype DT from the OWL 2
   datatype map, then ... ( LV , DT )LS for each LV ∈ NLS(DT) ... are
   required to coincide with the definitions for DT in the OWL 2 datatype
-  map"), so this too is a gap of the formalisation. Repair:
-  `DatatypeMap.SeparatesCards`.
+  map"), so this too is a gap of the formalisation and not a defect of the
+  Recommendation. Repair: `DatatypeMap.SeparatesCards`.
 
-`pr1Repaired2_hyp_onv` shows the twice-repaired hypotheses still hold of the
-non-vacuity instance, for a datatype map that meets the new condition.
+`pr1Sound_hyp_onv` shows `PR1SoundHyp` still holds of the non-vacuity
+instance, for a datatype map that meets the new condition.
 -/
 
 set_option linter.constructorNameAsVariable false
@@ -41,7 +46,7 @@ set_option linter.unusedSimpArgs false
 namespace OwlRlPr1
 namespace Full
 namespace Sound
-namespace Finding
+namespace Gap
 
 open Port
 
@@ -50,7 +55,7 @@ def P : IRI := .user "p"
 def a : IRI := .user "a"
 def b : IRI := .user "b"
 
-/-! ## Finding 8: a reserved IRI as an object property -/
+/-! ## Gap A: a reserved IRI as an object property -/
 
 /-- O1r = { Declaration( Class( :C ) ) Declaration( ObjectProperty( owl:sameAs ) )
 Declaration( NamedIndividual( :a ) ) Declaration( NamedIndividual( :b ) )
@@ -146,10 +151,10 @@ theorem not_direct_entailed_r (D : DatatypeMap) : ¬ DEntails D O1r O2r := by
   have := hg (.classAssertion (.cls C) (.named b)) (by simp [O2r, Ontology.axs_ofAxioms])
   simp [Interp.sat, ClassExpr.ext, Interp.reinterp, Ir, a, b, C, V.owlThing] at this
 
-/-- Finding 8: `PR1Repaired`, `PR1RepairedDataRules` and `PR1RepairedGuarded`
+/-- Gap A: `PR1Repaired`, `PR1RepairedDataRules` and `PR1RepairedGuarded`
 are false for every datatype map and both readings; the "only if" direction
 (soundness) fails. -/
-theorem finding8 (D : DatatypeMap) (rd : Reading) :
+theorem gapA (D : DatatypeMap) (rd : Reading) :
     ¬ PR1Repaired D rd ∧ ¬ PR1RepairedDataRules D rd ∧ ¬ PR1RepairedGuarded D rd := by
   refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
   · exact not_direct_entailed_r D ((h _ _ (hyp_r D)).2
@@ -159,7 +164,7 @@ theorem finding8 (D : DatatypeMap) (rd : Reading) :
   · exact not_direct_entailed_r D ((h _ _ (guardedHyp_r D)).2
       (reading_of_ex (fo_entailed_r _ (Or.inl ⟨.eqRepS, _, by decide, rfl, rfl⟩)) rd))
 
-/-! ## Finding 9: a datatype map that identifies the cardinalities 0 and 1 -/
+/-! ## Gap B: a datatype map that identifies the cardinalities 0 and 1 -/
 
 /-- A datatype map with xsd:nonNegativeInteger in NDT and a one-point value
 space: every lexical form has the same value. -/
@@ -328,11 +333,11 @@ theorem not_direct_entailed_c : ¬ DEntails D01 O1c O2c := by
   simp only [Interp.sat, ClassExpr.ext] at this
   exact Ic.cls_nothing _ this
 
-/-- Finding 9: for the datatype map D01, `PR1Repaired`, `PR1RepairedDataRules`
+/-- Gap B: for the datatype map D01, `PR1Repaired`, `PR1RepairedDataRules`
 and `PR1RepairedGuarded` are false under both readings; the "only if"
 direction fails. O1c meets the reserved-vocabulary condition too, so
-Finding 9 is independent of Finding 8. -/
-theorem finding9 (rd : Reading) :
+Gap B is independent of Gap A. -/
+theorem gapB (rd : Reading) :
     ¬ PR1Repaired D01 rd ∧ ¬ PR1RepairedDataRules D01 rd ∧ ¬ PR1RepairedGuarded D01 rd := by
   have hD : (RuleName.dtEq).Inst D01 (Rules.dtEq (nnLit 1) (nnLit 0)) :=
     ⟨_, _, (), nn_values 1, nn_values 0, rfl⟩
@@ -367,16 +372,15 @@ def Dnil : DatatypeMap where
 theorem Dnil_separates : Dnil.SeparatesCards := by
   intro v h; simp [DatatypeMap.value, Dnil] at h
 
-/-- The non-vacuity instance of `Full/NonVacuity.lean` meets the twice-repaired
-hypotheses for every datatype map that separates the cardinalities, and both
+/-- The non-vacuity instance of `Full/NonVacuity.lean` meets `PR1SoundHyp` for every datatype map that separates the cardinalities, and both
 sides of the conclusion hold. -/
-theorem pr1Repaired2_hyp_onv (D : DatatypeMap) (hD : D.SeparatesCards) (rd : Reading) :
-    PR1Repaired2Hyp D NonVacuity.Onv NonVacuity.O2nv ∧ DEntails D NonVacuity.Onv NonVacuity.O2nv ∧
+theorem pr1Sound_hyp_onv (D : DatatypeMap) (hD : D.SeparatesCards) (rd : Reading) :
+    PR1SoundHyp D NonVacuity.Onv NonVacuity.O2nv ∧ DEntails D NonVacuity.Onv NonVacuity.O2nv ∧
     FOEntails ((RLTheory D).add (rd.FO (RDF NonVacuity.Onv))) (FOex (RDF NonVacuity.O2nv)) :=
   ⟨⟨NonVacuity.onv_repaired_hyp D, by decide, hD⟩, NonVacuity.onv_dentails D,
     NonVacuity.onv_fo D rd⟩
 
-end Finding
+end Gap
 end Sound
 end Full
 end OwlRlPr1
