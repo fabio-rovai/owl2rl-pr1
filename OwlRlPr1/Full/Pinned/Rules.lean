@@ -5,11 +5,11 @@ import OwlRlPr1.Full.Rules
 
 Each structure below is one table of OWL 2 Profiles (Second Edition) §4.3,
 https://www.w3.org/TR/owl2-profiles/, and each field is one rule: its
-docstring is the content-pinned cell text of `~/projects/w3c-pinned`
-(`cells/profiles.json`, normalisation `w3c-pinned/1`, HEAD db9b6a3), byte for
+docstring is the content-pinned cell text of `w3c/cells/profiles.json`
+(normalisation `w3c-pinned/1`), byte for
 byte, and its type says that a first-order structure `M` satisfies the rule
 of `Full/Rules.lean` (every instance of it, for a schema). `python3
-~/projects/w3c-pinned/check.py --doc profiles --lean --module
+w3c/check.py --doc profiles --lean --module
 OwlRlPr1.Full.Pinned.Rules --project .` checks that each of the 78 pins has
 exactly one field with its exact text; `PinGate.lean` checks that each
 field's docstring carries the label of the rule its type uses.

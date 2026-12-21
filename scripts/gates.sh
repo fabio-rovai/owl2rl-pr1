@@ -1,12 +1,12 @@
 #!/bin/sh
 # All gates: a clean build (axiom pins, axiom audit, rule-name gate) and the
-# two w3c-pinned checks of the pinned tables.
+# two checks of the pinned W3C tables (w3c/check.py).
 set -e
 export PATH="$HOME/.elan/bin:$PATH"
 cd "$(dirname "$0")/.."
 lake clean
 lake build
-W3C="${W3C_PINNED:-$HOME/projects/w3c-pinned}"
+W3C="${W3C_PINNED:-$(pwd)/w3c}"
 PYTHONDONTWRITEBYTECODE=1 python3 "$W3C/check.py" --doc ds --lean \
   --module OwlRlPr1.Full.Pinned.DirectSemantics --project "$(pwd)"
 PYTHONDONTWRITEBYTECODE=1 python3 "$W3C/check.py" --doc profiles --lean \

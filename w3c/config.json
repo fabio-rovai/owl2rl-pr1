@@ -1,0 +1,42 @@
+{
+  "normalisation": "w3c-pinned/1",
+  "docs": {
+    "profiles": {
+      "title": "OWL 2 Web Ontology Language Profiles (Second Edition)",
+      "url": "https://www.w3.org/TR/owl2-profiles/",
+      "file": "specs/owl2-profiles.html",
+      "module": "Profiles",
+      "table_naming": "number",
+      "split_ruletable_lines": false,
+      "scope": [
+        "t4",
+        "t5",
+        "t6",
+        "t7",
+        "t8",
+        "t9"
+      ],
+      "scope_note": "Tables 4-9 are the OWL 2 RL/RDF rules. Tables 1-3 are syntactic restrictions and list expansion, Table 10 is complexity; extracted but not pinned."
+    },
+    "ds": {
+      "title": "OWL 2 Web Ontology Language Direct Semantics (Second Edition)",
+      "url": "https://www.w3.org/TR/owl2-direct-semantics/",
+      "file": "specs/owl2-direct-semantics.html",
+      "module": "DirectSemantics",
+      "table_naming": "number",
+      "split_ruletable_lines": false,
+      "scope": [
+        "t1",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7",
+        "t8",
+        "t9",
+        "t10"
+      ],
+      "scope_note": "Every interpretation and satisfaction table. The document has no Table 2."
+    }
+  }
+}

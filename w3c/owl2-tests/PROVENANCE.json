@@ -1,0 +1,421 @@
+{
+  "description": "W3C OWL 2 Test Cases (OWL WG test repository exports), RL subset extraction",
+  "spec": "https://www.w3.org/TR/owl2-test/",
+  "repository_pointer": "https://www.w3.org/2009/owl-test-cases",
+  "archive": "https://www.w3.org/2009/11/owl-test/",
+  "original_location": "http://owl.semanticweb.org/exports/ (host no longer resolves; W3C archive is a wget mirror of it, see raw/root/Makefile)",
+  "retrieved_utc": "2026-12-21T09:29:33Z",
+  "primary_input": "https://www.w3.org/2009/11/owl-test/all.rdf (all non-rejected tests)",
+  "raw_files": [
+    {
+      "local_path": "raw/approved/RL-RDF-rules-tests.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/approved/RL-RDF-rules-tests.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 686,
+      "sha256": "6d2c0cd20302a4532d3f7e099636e339bf6193e61093f5569321fdfdb79845b6"
+    },
+    {
+      "local_path": "raw/approved/all.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/approved/all.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 2100744,
+      "sha256": "6236dab71c2264903131042808e79e4aa41afab528f7cf6e633d2e3926b89b04"
+    },
+    {
+      "local_path": "raw/approved/profile-EL.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/approved/profile-EL.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 191309,
+      "sha256": "545fb2cc34d2524696a14ed1caa5fd53f4139a98b22e30bb4897f1c08ed3b044"
+    },
+    {
+      "local_path": "raw/approved/profile-QL.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/approved/profile-QL.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 126917,
+      "sha256": "92da41d868143a2951076697cf69bb806c4e839ab12f58cc43f5e45930905aca"
+    },
+    {
+      "local_path": "raw/approved/profile-RL.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/approved/profile-RL.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 204477,
+      "sha256": "af67cd7a007cbed8a54255d094a88f7304ec950457e13df58b51f507c6c29d00"
+    },
+    {
+      "local_path": "raw/approved/semantics-direct.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/approved/semantics-direct.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 2100754,
+      "sha256": "f3590e0f99d9110b3bd33cc257c81ae03b68f7d1a0b63bc1c1b4f34ed54e5574"
+    },
+    {
+      "local_path": "raw/approved/syntax-dl.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/approved/syntax-dl.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 1800608,
+      "sha256": "5a98979f55accd35c0121c0b046ed405e801d1ebe4189a489ff7746eeaebbc55"
+    },
+    {
+      "local_path": "raw/approved/type-consistency.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/approved/type-consistency.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 582965,
+      "sha256": "f3c0f7d9e6ab2bf0c7806a8ab8842d14d3274a78f64b95a1ffb4cbb100503eaa"
+    },
+    {
+      "local_path": "raw/approved/type-inconsistency.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/approved/type-inconsistency.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 592805,
+      "sha256": "ee090491213f4108a8a8e7dd9f175edfa1877a2e59c285f6595dc19d5a4c58e7"
+    },
+    {
+      "local_path": "raw/approved/type-negative-entailment.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/approved/type-negative-entailment.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 115871,
+      "sha256": "1b3c0d85b5febb5718c52a68f3aa39cbad24a7caffeb463e76b2df6b18c26cef"
+    },
+    {
+      "local_path": "raw/approved/type-positive-entailment.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/approved/type-positive-entailment.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 760012,
+      "sha256": "b21aac23ef107709f0a880b4bfddfa18009cb1238d816957cf271120afccda7a"
+    },
+    {
+      "local_path": "raw/extracredit/RL-RDF-rules-tests.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/extracredit/RL-RDF-rules-tests.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 689,
+      "sha256": "af4ed99c98f340f05d3b211c38800b0ef9b9223bcb99eb4b0d5c2e43cdcf3ce4"
+    },
+    {
+      "local_path": "raw/extracredit/all.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/extracredit/all.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 655902,
+      "sha256": "2b428b1b8df90323935d75e40d03717b9bf0461d0865ca53746851cba8b64b13"
+    },
+    {
+      "local_path": "raw/extracredit/profile-EL.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/extracredit/profile-EL.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 689,
+      "sha256": "4732ab674af538e6add02a494d83845ac71ea6e3d66fb2e1e3d08e78a2c00875"
+    },
+    {
+      "local_path": "raw/extracredit/profile-QL.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/extracredit/profile-QL.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 689,
+      "sha256": "a27c27889fdc1cd53840f7bfb7f69f48df6105df908f03cc50671f5170a02c09"
+    },
+    {
+      "local_path": "raw/extracredit/profile-RL.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/extracredit/profile-RL.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 689,
+      "sha256": "92a703abee4428b252a9834c381fda42297ab5c0b439ec346a6928dde5ba846b"
+    },
+    {
+      "local_path": "raw/extracredit/semantics-direct.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/extracredit/semantics-direct.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 655912,
+      "sha256": "aba5e8791ed9dbffdc02e816dd8956494e993705e1ff009f2b6f1b42f4a2d68a"
+    },
+    {
+      "local_path": "raw/extracredit/syntax-dl.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/extracredit/syntax-dl.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 655910,
+      "sha256": "91cf17e92015403be6198554af241cc56a29104294ae33b4767653af75b293ff"
+    },
+    {
+      "local_path": "raw/extracredit/type-consistency.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/extracredit/type-consistency.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 636287,
+      "sha256": "1971b2fd75f16be22d11d7f3d36e44fa160fe8e08a248b0dc4dc03d091090bf3"
+    },
+    {
+      "local_path": "raw/extracredit/type-inconsistency.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/extracredit/type-inconsistency.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 20315,
+      "sha256": "7e67eed8ed967fa3df482e165da6d13a499ad57c37bca13034a33e92298e02f5"
+    },
+    {
+      "local_path": "raw/extracredit/type-negative-entailment.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/extracredit/type-negative-entailment.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 10437,
+      "sha256": "fab1e977bb7a68888d4ec2116d9d02bb0291cad68b2e43924b59046f793916b1"
+    },
+    {
+      "local_path": "raw/extracredit/type-positive-entailment.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/extracredit/type-positive-entailment.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 611381,
+      "sha256": "c7aa1a501aa85a6027cf7f90c3dbb08b4b557c8d1a49862033f4080b07a0fcc4"
+    },
+    {
+      "local_path": "raw/proposed/RL-RDF-rules-tests.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/proposed/RL-RDF-rules-tests.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 686,
+      "sha256": "3e5ec0ac6d773c550c8997e1df6d923416feace760203dba75a1bff83f3fb049"
+    },
+    {
+      "local_path": "raw/proposed/all.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/proposed/all.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 235027,
+      "sha256": "71959367f9378e4b58c801b9606d952e01a6b286c9bf91216234c1e21dcfe57f"
+    },
+    {
+      "local_path": "raw/proposed/profile-EL.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/proposed/profile-EL.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 15923,
+      "sha256": "9094aa201a6796329096b259fda824ee8196cc3d256913949afe655bf07073aa"
+    },
+    {
+      "local_path": "raw/proposed/profile-QL.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/proposed/profile-QL.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 11655,
+      "sha256": "dd908140f73f729b4f62304fb20c184360e0b117a3ccd6cb4c60b359becb4602"
+    },
+    {
+      "local_path": "raw/proposed/profile-RL.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/proposed/profile-RL.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 13085,
+      "sha256": "273cdab0a52786980c92540e704c5b997e60e3240c5f1971b34d0a3fb89f5bef"
+    },
+    {
+      "local_path": "raw/proposed/semantics-direct.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/proposed/semantics-direct.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 235037,
+      "sha256": "7d6790cb766df762dc8aae4bb858952ceddee87770484ebebe84bbd2be2c5ff2"
+    },
+    {
+      "local_path": "raw/proposed/syntax-dl.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/proposed/syntax-dl.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 42858,
+      "sha256": "022fcd510131059ade6dfec4195f8df3fea38a846bd1b835a997edc71597b8a0"
+    },
+    {
+      "local_path": "raw/proposed/type-consistency.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/proposed/type-consistency.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 223950,
+      "sha256": "a46fd5e68c8b3ee8f80d04f634ce207090a8a016a86c81189d9b429987775306"
+    },
+    {
+      "local_path": "raw/proposed/type-inconsistency.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/proposed/type-inconsistency.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 11767,
+      "sha256": "e75604f9a145fec4fd62c4cf0f9ab30acb3c4a7e779169f7dd8d999f7d57eb24"
+    },
+    {
+      "local_path": "raw/proposed/type-negative-entailment.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/proposed/type-negative-entailment.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 41342,
+      "sha256": "46ad918210c3fba30edab75cfe35fd8ea1298512654e4ee7b1e420cd01e55449"
+    },
+    {
+      "local_path": "raw/proposed/type-positive-entailment.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/proposed/type-positive-entailment.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 151092,
+      "sha256": "8475f13442f2a13f0693dae5a540679f4748b883eaa00f116dc37049723e090a"
+    },
+    {
+      "local_path": "raw/root/Makefile",
+      "url": "https://www.w3.org/2009/11/owl-test/Makefile",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 201,
+      "sha256": "7972e299082e0b7aff654a5b0f217017f8dde8b475eb89470e164b009aa7f930"
+    },
+    {
+      "local_path": "raw/root/RL-RDF-rules-tests.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/RL-RDF-rules-tests.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 725,
+      "sha256": "509e40b5b55922343c873f0ec6dea11771d9b3c109645362d9242f85209628a4"
+    },
+    {
+      "local_path": "raw/root/all.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "primary input",
+      "bytes": 3093215,
+      "sha256": "5383f1ddf4cf2f03703a2f886f41d4e5bc375633a1cfa94a03254fd89330f8bb"
+    },
+    {
+      "local_path": "raw/root/profile-EL.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/profile-EL.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 244108,
+      "sha256": "39b2faabbd524c8cdd4cdb69f600f1ffad920aa24fcb3325364a7d333413d5dc"
+    },
+    {
+      "local_path": "raw/root/profile-QL.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/profile-QL.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 181202,
+      "sha256": "32a09e1192e11aac6434e51312f8f52ecbc3db44d67351644446c72bf24bca44"
+    },
+    {
+      "local_path": "raw/root/profile-RL.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/profile-RL.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 260221,
+      "sha256": "6415369555af022fedd0fe9a7d6b56eb274f89284e4109d7303540ec75c76988"
+    },
+    {
+      "local_path": "raw/root/semantics-direct.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/semantics-direct.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 3080905,
+      "sha256": "41babf0bb03d81c5608242af6633b31bef68b2adbb97031d00d0bf33cf1bdb69"
+    },
+    {
+      "local_path": "raw/root/syntax-dl.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/syntax-dl.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 2583992,
+      "sha256": "76b332603f4fb2a84da360c0e9e03f4f22fc8042ceed3c0cba646e7234dbf9c6"
+    },
+    {
+      "local_path": "raw/root/type-consistency.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/type-consistency.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 2461376,
+      "sha256": "187103346d0d027b7e88a3dde2722ce293b9a5fe6107aa5ed7933b7c79cb2e3d"
+    },
+    {
+      "local_path": "raw/root/type-inconsistency.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/type-inconsistency.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 616733,
+      "sha256": "36cd3505d1cf2144225dd9220f1a339451221d11b0cbe7d30e3d2f817352fc52"
+    },
+    {
+      "local_path": "raw/root/type-negative-entailment.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/type-negative-entailment.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 166337,
+      "sha256": "dbf41f9d567e5ca1718b0a18297e83f63f95f1eeb786a9d8162d5113b023a51a"
+    },
+    {
+      "local_path": "raw/root/type-positive-entailment.rdf",
+      "url": "https://www.w3.org/2009/11/owl-test/type-positive-entailment.rdf",
+      "retrieved_utc": "2026-12-21T09:29:33Z",
+      "role": "cross-check input",
+      "bytes": 1521176,
+      "sha256": "44a488e4b01fc96923a9f632c6f0218acdc2e23fd1fd0f1ccffa9d8987227ad0"
+    },
+    {
+      "local_path": "raw/wayback-20160703/all.rdf",
+      "url": "https://web.archive.org/web/20160703034201id_/http://owl.semanticweb.org/exports/all.rdf",
+      "retrieved_utc": "2026-12-21T09:31:47Z",
+      "role": "comparison only (later live-site export); not used for extraction",
+      "bytes": 3103548,
+      "sha256": "446e9eae0488e7eb58a8bd7db92b5fb358316c63e3cad1749103cd912664bee4"
+    },
+    {
+      "local_path": "raw/wayback-20160703/profile-RL.rdf",
+      "url": "https://web.archive.org/web/20160703021155id_/http://owl.semanticweb.org/exports/profile-RL.rdf",
+      "retrieved_utc": "2026-12-21T09:31:47Z",
+      "role": "comparison only (later live-site export); not used for extraction",
+      "bytes": 262771,
+      "sha256": "941d02a52cb96029d5b3500143cf7f006e371326f8798874a8d0d20966555ceb"
+    }
+  ],
+  "extraction_script": "extract_rl.py",
+  "extraction_script_sha256": "f143f51b577d96165b9387d27f9b9f4c86ee74382030ca2b1c75094476aea889",
+  "notes": [
+    "Selection: test:profile test:RL and at least one of Positive/NegativeEntailmentTest, Consistency/InconsistencyTest; kept only if premise and every conclusion/nonconclusion carry both test:fs* and test:rdfXml* literals in the export.",
+    "Functional-syntax text exists in the export only where the test author supplied it (normative syntax FUNCTIONAL, or both); most WebOnt-derived tests are RDF/XML only. The wiki's FS views were on-demand conversions by the Manchester OWL Syntax Converter and were not archived; no converted forms are included here.",
+    "NegativeEntailmentTest non-entailed ontologies are written as nonconclusion.ofn/.rdf.",
+    "The 2016 Wayback export (493 tests) adds 4 contributed tests and changes the profile tags of 5 tests (e.g. WebOnt-I5.26-010 loses RL); the set of RL tests with both forms is the same 40 in both versions. Extraction uses the frozen 2009 W3C archive.",
+    "rl/dropped.json lists the RL semantic tests excluded for a missing form."
+  ],
+  "stats": {
+    "total_tests": 489,
+    "rl_semantic_tests": 90,
+    "rl_tests_any_type": 91,
+    "rl_semantic_tests_with_fs_and_rdf": 40,
+    "rl_semantic_tests_dropped_missing_form": 50,
+    "profile_RL_export_size": 91,
+    "rl_tests_missing_from_profile_RL_export": 0
+  },
+  "rl_semantic_type_counts_before_form_filter": {
+    "ConsistencyTest": 76,
+    "PositiveEntailmentTest": 30,
+    "InconsistencyTest": 14,
+    "NegativeEntailmentTest": 6
+  },
+  "kept_type_counts": {
+    "ConsistencyTest": 33,
+    "PositiveEntailmentTest": 9,
+    "InconsistencyTest": 7,
+    "NegativeEntailmentTest": 1
+  },
+  "kept_status_counts": {
+    "approved": 24,
+    "none": 16
+  }
+}

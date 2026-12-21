@@ -1,0 +1,22 @@
+{
+ "profiles": {
+  "file": "specs/owl2-profiles.html",
+  "url": "https://www.w3.org/TR/owl2-profiles/",
+  "sha256": "1599d792a39fe30000913822deffd78cb0905542c3ee3d956efc9e51a7273c05",
+  "bytes": 182784,
+  "fetched": "Sun, 20 Dec 2026 21:42:36 GMT",
+  "last_modified": "Mon, 02 Oct 2017 10:45:20 GMT",
+  "content_type": "text/html; charset=utf-8",
+  "user_agent": "Mozilla/5.0 (compatible; spec-fetch/1.0)"
+ },
+ "ds": {
+  "file": "specs/owl2-direct-semantics.html",
+  "url": "https://www.w3.org/TR/owl2-direct-semantics/",
+  "sha256": "282db71227a69895c6113e4141ac32aa8dfd5dd1e87420fa57245898f7b89022",
+  "bytes": 69981,
+  "fetched": "Sun, 20 Dec 2026 21:42:36 GMT",
+  "last_modified": "Mon, 02 Oct 2017 10:45:17 GMT",
+  "content_type": "text/html; charset=utf-8",
+  "user_agent": "Mozilla/5.0 (compatible; spec-fetch/1.0)"
+ }
+}

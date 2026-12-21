@@ -27,6 +27,8 @@ python3 scripts/bridge/bij.py cert/asserted.tsv graph.json bij.tsv
 | Script | Role |
 |---|---|
 | `scripts/bridge/run_corpus.py` | the corpus run, writes `evidence/bridge/` |
+| `w3c/owl2-tests/` | the 40 RL tests the corpus runs, `extract_rl.py` and `PROVENANCE.json` (source URLs and sha256) |
+| `scripts/bridge/oo-fixture/` | OO 2.2.0's `tests/fixtures/ofn/all_constructs.ofn` |
 | `scripts/bridge/selftest.py` | the gate self-test, run by `scripts/gates.sh` |
 
 | Verdict | Theorem | Hypotheses decided |

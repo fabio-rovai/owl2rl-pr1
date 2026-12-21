@@ -5,10 +5,10 @@ import OwlRlPr1.Full.Direct
 
 Each structure below is one table of OWL 2 Direct Semantics (Second Edition),
 https://www.w3.org/TR/owl2-direct-semantics/, and each field is one row: its
-docstring is the content-pinned cell text of `~/projects/w3c-pinned`
-(`cells/ds.json`, normalisation `w3c-pinned/1`, HEAD db9b6a3), byte for byte,
+docstring is the content-pinned cell text of `w3c/cells/ds.json`
+(normalisation `w3c-pinned/1`), byte for byte,
 and its type states that row for the definitions of `Full/Direct.lean`.
-`python3 ~/projects/w3c-pinned/check.py --doc ds --lean --module
+`python3 w3c/check.py --doc ds --lean --module
 OwlRlPr1.Full.Pinned.DirectSemantics --project .` checks coverage (every one
 of the 62 pins has exactly one field) and the docstrings.
 `Interp.conforms` proves that every interpretation meets every row, so the

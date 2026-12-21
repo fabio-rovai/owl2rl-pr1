@@ -1,0 +1,4038 @@
+{
+ "doc": "ds",
+ "title": "OWL 2 Web Ontology Language Direct Semantics (Second Edition)",
+ "url": "https://www.w3.org/TR/owl2-direct-semantics/",
+ "file": "specs/owl2-direct-semantics.html",
+ "html_sha256": "282db71227a69895c6113e4141ac32aa8dfd5dd1e87420fa57245898f7b89022",
+ "normalisation": "w3c-pinned/1",
+ "tables": [
+  {
+   "key": "t1",
+   "number": "1",
+   "caption": "Table 1. Interpreting Object Property Expressions",
+   "ordinal": 1,
+   "struct": "T1",
+   "in_scope": true,
+   "informative": false,
+   "section": "2.2.1 Object Property Expressions",
+   "anchor": null,
+   "html_sha256": "08e052737c3bc5fe5e17988cd665702a4374e5fc60b42be773736f90ac482f5e",
+   "rows": 2,
+   "width": 2,
+   "row_kinds": [
+    "header",
+    "condition"
+   ],
+   "cells": [
+    {
+     "index": 0,
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Object Property Expression",
+     "text_sha256": "32920a9dc64d3df85816da13b8c03100fd3c46612a422d065da87b79f0ead694",
+     "html": "<th> Object Property Expression\n</th>",
+     "html_sha256": "bf13cd7d15f60ca606e6097d95c09ae22aa6a435171608750e0655f50f2bcef4"
+    },
+    {
+     "index": 1,
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Interpretation ⋅ ^{OP}",
+     "text_sha256": "87231a291ca313f068ad6df1487284bcde883301c2ae1e2365294d01a4a3f2e0",
+     "html": "<th> Interpretation <i>&sdot;&nbsp;<sup>OP</sup></i>\n</th>",
+     "html_sha256": "c5b77dc0f9c1f5aec9ff7f6223255419bd524dbdb449eaf20c9d93410aa3c848"
+    },
+    {
+     "index": 2,
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Object Property Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectInverseOf( OP )",
+     "text_sha256": "339cea07db3a66124e6690bc92e2db5c4b7eea8093ff1044c0ca157bcf09ef47",
+     "html": "<td class=\"name\"> ObjectInverseOf( OP )\n</td>",
+     "html_sha256": "d6cefc8d9bcf91daf205e870f5cc1fab0e19b36e76b6f347c744203b354004ff"
+    },
+    {
+     "index": 3,
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{OP}",
+     "context": null,
+     "anchors": [],
+     "text": "{ ( x , y ) | ( y , x ) ∈ (OP)^{OP} }",
+     "text_sha256": "fddc5cfd1dcdf751b015526c3f8d117531a8dce51aac70ec9f36e918cc6cf016",
+     "html": "<td> { ( <i>x</i> , <i>y</i> ) | ( <i>y</i> , <i>x</i> ) &isin; <i>(OP)<sup>OP</sup></i> }\n</td>",
+     "html_sha256": "186a2ba64f7d02cd641a8cadc6c863e718fb8a65f081056919a70ef973a68837"
+    }
+   ],
+   "units": [
+    {
+     "row": 2,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t1_r2",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t1_r2\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 1. Interpreting Object Property Expressions\nrow: 2\nc1 [Object Property Expression]: ObjectInverseOf( OP )\nc2 [Interpretation ⋅ ^{OP}]: { ( x , y ) | ( y , x ) ∈ (OP)^{OP} }",
+     "sha256": "8ae3c8d77109f7e8c7495ee961ff233720f48d4e6bedafdbff8526456df93daf",
+     "cells": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t3",
+   "number": "3",
+   "caption": "Table 3. Interpreting Data Ranges",
+   "ordinal": 2,
+   "struct": "T3",
+   "in_scope": true,
+   "informative": false,
+   "section": "2.2.2 Data Ranges",
+   "anchor": null,
+   "html_sha256": "d379445dc6a703f056b948952e26951f271362b7e901f0790193dc6aeecc95e8",
+   "rows": 6,
+   "width": 2,
+   "row_kinds": [
+    "header",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition"
+   ],
+   "cells": [
+    {
+     "index": 0,
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Data Range",
+     "text_sha256": "4acbc0ee70cffbacc214cf35f16a59227ebf7380e1dddffa18b2cf5f22fa4173",
+     "html": "<th> Data Range\n</th>",
+     "html_sha256": "e1624c6a15719cc5ccfff1626a275efd94e91e0d3b77ed0af4e888745688db3f"
+    },
+    {
+     "index": 1,
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Interpretation ⋅ ^{DT}",
+     "text_sha256": "8fed64946f113feea79d2ea6f0aa08100d6b5c98ee8ea53745ee640fefb039c7",
+     "html": "<th> Interpretation <i>&sdot;&nbsp;<sup>DT</sup></i>\n</th>",
+     "html_sha256": "d3fe07f47d2187cde7325ed13b1cf10e48065b08a42e62466b01ad1475eef30c"
+    },
+    {
+     "index": 2,
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Data Range",
+     "context": null,
+     "anchors": [],
+     "text": "DataIntersectionOf( DR_{1} ... DR_{n} )",
+     "text_sha256": "0ce4ed661e8d5a76ca674bbf11f0cae85879986616e098fb03004836ddc97fd1",
+     "html": "<td class=\"name\"> DataIntersectionOf( DR<sub>1</sub> ... DR<sub>n</sub> )\n</td>",
+     "html_sha256": "f43fea84c563b478894e52efbddeef5ba895dc3c1dbc5aaac581157946f1305f"
+    },
+    {
+     "index": 3,
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{DT}",
+     "context": null,
+     "anchors": [],
+     "text": "(DR_{1})^{DT} ∩ ... ∩ (DR_{n})^{DT}",
+     "text_sha256": "2ca1f8274c497d59547022a33f18833ae672af21e395b2105e8a4418ac5576e9",
+     "html": "<td> <i>(DR<sub>1</sub>)<sup>DT</sup></i> &cap; ... &cap; <i>(DR<sub>n</sub>)<sup>DT</sup></i>\n</td>",
+     "html_sha256": "ad87ef0a6855bb666742c570a17cac64eac17a88958cd194bd343d504c40f692"
+    },
+    {
+     "index": 4,
+     "row": 3,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      3
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Data Range",
+     "context": null,
+     "anchors": [],
+     "text": "DataUnionOf( DR_{1} ... DR_{n} )",
+     "text_sha256": "d1cf7b28d81a6549d077d888fcc31e01e3e8fb3947698a41c4b686c4371e39ed",
+     "html": "<td class=\"name\"> DataUnionOf( DR<sub>1</sub> ... DR<sub>n</sub> )\n</td>",
+     "html_sha256": "46f22b4a0f682f77d76663a87612d257441968f39d6b3527d2cceeb005160d21"
+    },
+    {
+     "index": 5,
+     "row": 3,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      3
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{DT}",
+     "context": null,
+     "anchors": [],
+     "text": "(DR_{1})^{DT} ∪ ... ∪ (DR_{n})^{DT}",
+     "text_sha256": "0f9ca889b6fa9033126ae20f8c0a50b2fead535279a2719a10dca521f15d8797",
+     "html": "<td> <i>(DR<sub>1</sub>)<sup>DT</sup></i> &cup; ... &cup; <i>(DR<sub>n</sub>)<sup>DT</sup></i>\n</td>",
+     "html_sha256": "4f31dfe58e820291a9f797d8d747b74bfd66594c9ca65511ca3d24b3a1f2d913"
+    },
+    {
+     "index": 6,
+     "row": 4,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      4
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Data Range",
+     "context": null,
+     "anchors": [],
+     "text": "DataComplementOf( DR )",
+     "text_sha256": "4de5c88ec164d19b49f0a62b56c20a588ab7386d4039a7d643ad86cfc94e68aa",
+     "html": "<td class=\"name\"> DataComplementOf( DR )\n</td>",
+     "html_sha256": "a964d71b68ff9a8e59e7effab1d976b58a443010c6a02761e872511a31556977"
+    },
+    {
+     "index": 7,
+     "row": 4,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      4
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{DT}",
+     "context": null,
+     "anchors": [],
+     "text": "(Δ_{D})^{n} \\ (DR)^{DT} where n is the arity of DR",
+     "text_sha256": "a5cfe831403175ed339a951137a16f7d7086dc34e21e8434242624ac2d3f289f",
+     "html": "<td> <i>(&Delta;<sub>D</sub>)<sup>n</sup></i> \\ <i>(DR)<sup>DT</sup></i> where <i>n</i> is the arity of <i>DR</i>\n</td>",
+     "html_sha256": "97b195bb01191c57f2268513d559811a018545906dc750db23303a5147dd66ac"
+    },
+    {
+     "index": 8,
+     "row": 5,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      5
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Data Range",
+     "context": null,
+     "anchors": [],
+     "text": "DataOneOf( lt_{1} ... lt_{n} )",
+     "text_sha256": "c38ea5d253c9b46d74d6c1d45891f983de3df9a4a282f2607800c7dfde329254",
+     "html": "<td class=\"name\"> DataOneOf( lt<sub>1</sub> ... lt<sub>n</sub> )\n</td>",
+     "html_sha256": "bb61544d74b69ae8a98e79abaa2fc79910f7c654c7cdb7285480b068c5ba38a6"
+    },
+    {
+     "index": 9,
+     "row": 5,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      5
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{DT}",
+     "context": null,
+     "anchors": [],
+     "text": "{ (lt_{1})^{LT} , ... , (lt_{n})^{LT} }",
+     "text_sha256": "522003b0a74d3e1a17cf3c068f8c1a6607483fd35220d23776cb76ffdc3d303f",
+     "html": "<td> { <i>(lt<sub>1</sub>)<sup>LT</sup></i> , ... , <i>(lt<sub>n</sub>)<sup>LT</sup></i> }\n</td>",
+     "html_sha256": "57e66a05e56310e42089786100e333acf70202ad8a723552c677d375c906f277"
+    },
+    {
+     "index": 10,
+     "row": 6,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      6
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Data Range",
+     "context": null,
+     "anchors": [],
+     "text": "DatatypeRestriction( DT F_{1} lt_{1} ... F_{n} lt_{n} )",
+     "text_sha256": "eb08543c0e80daed80fef408aeab13f5c01c91f3e8bb59910312ec72db8f7945",
+     "html": "<td class=\"name\"> DatatypeRestriction( DT F<sub>1</sub> lt<sub>1</sub> ... F<sub>n</sub> lt<sub>n</sub> )\n</td>",
+     "html_sha256": "c3b71216b4e5e6468d4dd8a9a66b65cf70e39fbf0db38cb36bfe3708386cc5d7"
+    },
+    {
+     "index": 11,
+     "row": 6,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      6
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{DT}",
+     "context": null,
+     "anchors": [],
+     "text": "(DT)^{DT} ∩ ( F_{1} , lt_{1} )^{FA} ∩ ... ∩ ( F_{n} , lt_{n} )^{FA}",
+     "text_sha256": "d4e873057f57f4edfdb713b4de6dda03ff335821cfc032f8a3503a21d055b0f2",
+     "html": "<td> <i>(DT)<sup>DT</sup></i> &cap; ( <i>F<sub>1</sub></i> , <i>lt<sub>1</sub></i> )<i><sup>FA</sup></i> &cap; ... &cap; ( <i>F<sub>n</sub></i> , <i>lt<sub>n</sub></i> )<i><sup>FA</sup></i>\n</td>",
+     "html_sha256": "24ad481e1a8ec9bcb7af0d48a08ca0b71563acd4009e6a3dc2d229e10675d9c6"
+    }
+   ],
+   "units": [
+    {
+     "row": 2,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t3_r2",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t3_r2\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 3. Interpreting Data Ranges\nrow: 2\nc1 [Data Range]: DataIntersectionOf( DR_{1} ... DR_{n} )\nc2 [Interpretation ⋅ ^{DT}]: (DR_{1})^{DT} ∩ ... ∩ (DR_{n})^{DT}",
+     "sha256": "6bf9f66250a7057abf9e2f9ae503fc684eaaa5d6aeb636738fe65dc078cc825a",
+     "cells": [
+      2,
+      3
+     ]
+    },
+    {
+     "row": 3,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t3_r3",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t3_r3\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 3. Interpreting Data Ranges\nrow: 3\nc1 [Data Range]: DataUnionOf( DR_{1} ... DR_{n} )\nc2 [Interpretation ⋅ ^{DT}]: (DR_{1})^{DT} ∪ ... ∪ (DR_{n})^{DT}",
+     "sha256": "80526b5acc637cbd58dcbe0de7af9cfb54783931ca6372fa0d7ce503a7a4e845",
+     "cells": [
+      4,
+      5
+     ]
+    },
+    {
+     "row": 4,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t3_r4",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t3_r4\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 3. Interpreting Data Ranges\nrow: 4\nc1 [Data Range]: DataComplementOf( DR )\nc2 [Interpretation ⋅ ^{DT}]: (Δ_{D})^{n} \\ (DR)^{DT} where n is the arity of DR",
+     "sha256": "b14397505df0f2abf8d85d4fddee3703b30b9cd7385431587fff2da5fc4fbfdd",
+     "cells": [
+      6,
+      7
+     ]
+    },
+    {
+     "row": 5,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t3_r5",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t3_r5\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 3. Interpreting Data Ranges\nrow: 5\nc1 [Data Range]: DataOneOf( lt_{1} ... lt_{n} )\nc2 [Interpretation ⋅ ^{DT}]: { (lt_{1})^{LT} , ... , (lt_{n})^{LT} }",
+     "sha256": "6dd7e681dc8a6712045af04ff950a67fbdf35d1efdb5d604d474605476faa489",
+     "cells": [
+      8,
+      9
+     ]
+    },
+    {
+     "row": 6,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t3_r6",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t3_r6\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 3. Interpreting Data Ranges\nrow: 6\nc1 [Data Range]: DatatypeRestriction( DT F_{1} lt_{1} ... F_{n} lt_{n} )\nc2 [Interpretation ⋅ ^{DT}]: (DT)^{DT} ∩ ( F_{1} , lt_{1} )^{FA} ∩ ... ∩ ( F_{n} , lt_{n} )^{FA}",
+     "sha256": "3fdcf163b17bc23cfb219a4ec310000543996237abe9cf381e67e58aad85ecdd",
+     "cells": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t4",
+   "number": "4",
+   "caption": "Table 4. Interpreting Class Expressions",
+   "ordinal": 3,
+   "struct": "T4",
+   "in_scope": true,
+   "informative": false,
+   "section": "2.2.3 Class Expressions",
+   "anchor": null,
+   "html_sha256": "72f068c74e1bc9e9bd9867401d2b0b80eed16acfc569372c4e48bde2003288f2",
+   "rows": 24,
+   "width": 2,
+   "row_kinds": [
+    "header",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition"
+   ],
+   "cells": [
+    {
+     "index": 0,
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Class Expression",
+     "text_sha256": "6ec4b896ac274b171e5ef7ca2d174a46bf9d1001624da7807ca4be79e78eb66a",
+     "html": "<th> Class Expression\n</th>",
+     "html_sha256": "09042a8b2af806617461ade7df685ad38a34b34f664c6b1a8c8f150a523068e4"
+    },
+    {
+     "index": 1,
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Interpretation ⋅ ^{C}",
+     "text_sha256": "af0a32c56d0762a452ad67355ed02753429605458e010481a9582a5e16f67136",
+     "html": "<th> Interpretation <i>&sdot;&nbsp;<sup>C</sup></i>\n</th>",
+     "html_sha256": "406a8cf0cde168b7b332e2901a298eaee4adf687601d17b5f465e435b9fd741b"
+    },
+    {
+     "index": 2,
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectIntersectionOf( CE_{1} ... CE_{n} )",
+     "text_sha256": "75ac1adbfd121d5a21f5ff7d22f2aa755e485c8f5767d5f22b41abadd88216c8",
+     "html": "<td class=\"name\"> ObjectIntersectionOf( CE<sub>1</sub> ... CE<sub>n</sub> )\n</td>",
+     "html_sha256": "cec7bbd52a817933cdcb8a8c3db87b5668bee02521e0ec0a6caae0d27c0295c0"
+    },
+    {
+     "index": 3,
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "(CE_{1})^{C} ∩ ... ∩ (CE_{n})^{C}",
+     "text_sha256": "0b133d21457201c3f2841e05c915d659c7e103554feace8c2484e5c6e8f8deb3",
+     "html": "<td> <i>(CE<sub>1</sub>)<sup>C</sup></i> &cap; ... &cap; <i>(CE<sub>n</sub>)<sup>C</sup></i>\n</td>",
+     "html_sha256": "cb041e7b8bdd1e5cc80dde1bfcee998423b4496844877106d84257f396951d33"
+    },
+    {
+     "index": 4,
+     "row": 3,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      3
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectUnionOf( CE_{1} ... CE_{n} )",
+     "text_sha256": "f7323b4978b189cb20f10623f91dc170422a22e3ceab9060cfa298f3a4c0c599",
+     "html": "<td class=\"name\"> ObjectUnionOf( CE<sub>1</sub> ... CE<sub>n</sub> )\n</td>",
+     "html_sha256": "0c1af8caa2df4647b101ca0fa107c1ace8d4e5f28b8d9526ccf7c50e837870a6"
+    },
+    {
+     "index": 5,
+     "row": 3,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      3
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "(CE_{1})^{C} ∪ ... ∪ (CE_{n})^{C}",
+     "text_sha256": "e946984d2baaa04d9deffda0a6159a42045ccbd91f1b5add86e8aca12962385a",
+     "html": "<td> <i>(CE<sub>1</sub>)<sup>C</sup></i> &cup; ... &cup; <i>(CE<sub>n</sub>)<sup>C</sup></i>\n</td>",
+     "html_sha256": "469bd891c92c55afd0c10fa9f4a13cdf542ef24041a21762e64b767a30eaf2f2"
+    },
+    {
+     "index": 6,
+     "row": 4,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      4
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectComplementOf( CE )",
+     "text_sha256": "5c78c35b9ee1424b9b09f05bf0c702759238fd08b462b00d3632e947f2402f6a",
+     "html": "<td class=\"name\"> ObjectComplementOf( CE )\n</td>",
+     "html_sha256": "a36917f27a04c3e058ba89be852cc72ed7578957af67dbde0e5797dac307647f"
+    },
+    {
+     "index": 7,
+     "row": 4,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      4
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "Δ_{I} \\ (CE)^{C}",
+     "text_sha256": "aa05f21cccf1a8d2b5bde524b5887b71862dd35f75996cdb929d5d7e3e9c6906",
+     "html": "<td> <i>&Delta;<sub>I</sub></i> \\ <i>(CE)<sup>C</sup></i>\n</td>",
+     "html_sha256": "5a9d88d232706add77825eb4e256c81091a53586b91a08f55ff77e24baac0427"
+    },
+    {
+     "index": 8,
+     "row": 5,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      5
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectOneOf( a_{1} ... a_{n} )",
+     "text_sha256": "27e1dae50b020105c7a5ff385b7c2e2d9d1e009c587c66fdc18fcd8907b2a1df",
+     "html": "<td class=\"name\"> ObjectOneOf( a<sub>1</sub> ... a<sub>n</sub> )\n</td>",
+     "html_sha256": "ac1e8b0257861ccb8ff00942125528be510bd4cc200215b20ef2dd6a1a129cb9"
+    },
+    {
+     "index": 9,
+     "row": 5,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      5
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ (a_{1})^{I} , ... , (a_{n})^{I} }",
+     "text_sha256": "6c251d005bd15eb2354eccd03b8f5a28c7ff4ea2abff4928b49c139956d59fbb",
+     "html": "<td> { <i>(a<sub>1</sub>)<sup>I</sup></i> , ... , <i>(a<sub>n</sub>)<sup>I</sup></i> }\n</td>",
+     "html_sha256": "ddb6914fcf2d28e65cd39b2a7268634f0aa83319c3b36b85d2ae6f7af3118e12"
+    },
+    {
+     "index": 10,
+     "row": 6,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      6
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectSomeValuesFrom( OPE CE )",
+     "text_sha256": "44b7c734673f0ec5d63757d09525826ad4161b8d23ea1e914422c008c0adad9a",
+     "html": "<td class=\"name\"> ObjectSomeValuesFrom( OPE CE )\n</td>",
+     "html_sha256": "582caf72a4d67069a3d32d22547cb1efa1b1fd409b6124e106f603ac9324c1e9"
+    },
+    {
+     "index": 11,
+     "row": 6,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      6
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | ∃ y : ( x, y ) ∈ (OPE)^{OP} and y ∈ (CE)^{C} }",
+     "text_sha256": "1d206f80b969c68c68eee65ec28db4f66322a49b22dccfb8f627be37d253d3e0",
+     "html": "<td> { <i>x</i> | &exist; <i>y</i>&nbsp;: ( <i>x</i>, <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> and <i>y</i> &isin; <i>(CE)<sup>C</sup></i> }\n</td>",
+     "html_sha256": "dc2f081d4aee8ace90b73280b02bc84219e2c61ed52974a99c11fe97bbbabdf5"
+    },
+    {
+     "index": 12,
+     "row": 7,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      7
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectAllValuesFrom( OPE CE )",
+     "text_sha256": "6ceebf697ad3cc81715616a50985949e1d359ef0a157225b95d9ffbac6265820",
+     "html": "<td class=\"name\"> ObjectAllValuesFrom( OPE CE )\n</td>",
+     "html_sha256": "8a0b06ad4765865b3226dfeaa680ced1f0d3b52fcf94740307104fc93aa97253"
+    },
+    {
+     "index": 13,
+     "row": 7,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      7
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | ∀ y : ( x, y ) ∈ (OPE)^{OP} implies y ∈ (CE)^{C} }",
+     "text_sha256": "c81c23b3ce0b44f52507739226499cb2e8808fc9b1e7fb167d3b507ea724f057",
+     "html": "<td> { <i>x</i> | &forall; <i>y</i>&nbsp;: ( <i>x</i>, <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> implies <i>y</i> &isin; <i>(CE)<sup>C</sup></i> }\n</td>",
+     "html_sha256": "4a8a91b679a673032bae5cb5da57f801f932e9be9b1c2c7aa68edda0773ed13e"
+    },
+    {
+     "index": 14,
+     "row": 8,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      8
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectHasValue( OPE a )",
+     "text_sha256": "a5846cc98870d647c2ddaae29ddb6170e62084c4b3ee939bee7b8b620b66846f",
+     "html": "<td class=\"name\"> ObjectHasValue( OPE a )\n</td>",
+     "html_sha256": "4df6b228b1465cc2970e7b9d1992f0b6136db44e8e6c61a2bf78dea6035f8400"
+    },
+    {
+     "index": 15,
+     "row": 8,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      8
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | ( x , (a)^{I} ) ∈ (OPE)^{OP} }",
+     "text_sha256": "b000d47716ca136d938d05d4803526344d8a3d8db6ba22dde1bb24c71f223b4d",
+     "html": "<td> { <i>x</i> | ( <i>x</i> , <i>(a)<sup>I</sup></i> ) &isin; <i>(OPE)<sup>OP</sup></i> }\n</td>",
+     "html_sha256": "5e7d8baa82b94e191a7e9bb06d78bb20cd9e98093e1480c9d5cc6b399676f9a3"
+    },
+    {
+     "index": 16,
+     "row": 9,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      9
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectHasSelf( OPE )",
+     "text_sha256": "597477583b0bf273e39ee86f62ad3758ff908b43d17c8a5699cdb9c9f2020bf3",
+     "html": "<td class=\"name\"> ObjectHasSelf( OPE )\n</td>",
+     "html_sha256": "30e4f6ae342ab8efcad0a305dfd17cde3069825d8071baf7b8808a6b33f1b59e"
+    },
+    {
+     "index": 17,
+     "row": 9,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      9
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | ( x , x ) ∈ (OPE)^{OP} }",
+     "text_sha256": "971fa58c853bd31c29da7838cbadd785a3529033189c2718bd0ddfec997db897",
+     "html": "<td> { <i>x</i> | ( <i>x</i> , <i>x</i> ) &isin; <i>(OPE)<sup>OP</sup></i> }\n</td>",
+     "html_sha256": "e45941f876f2d4c1496e7281a7bdddca510f3db18f2abd56c0267f600fa1bd0d"
+    },
+    {
+     "index": 18,
+     "row": 10,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      10
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectMinCardinality( n OPE )",
+     "text_sha256": "178a4b6f1b06f52943b2b478474e906ba87cce1a721507bb8e299bf1aa3788e9",
+     "html": "<td class=\"name\"> ObjectMinCardinality( n OPE )\n</td>",
+     "html_sha256": "55831d6755b93a6ab755c801ee8d58a9d1430c0fe9cb3e6bd8eb6fc8cf400d05"
+    },
+    {
+     "index": 19,
+     "row": 10,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      10
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | #{ y | ( x , y ) ∈ (OPE)^{OP} } ≥ n }",
+     "text_sha256": "a15d2be836dd7992cc09c9e57df39767ae9de36d5f3200c43d4a57547c39e953",
+     "html": "<td> { <i>x</i> | #{ <i>y</i> | ( <i>x</i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> } &ge; n }\n</td>",
+     "html_sha256": "83d088d216debc20ab00c316062d5568563b9c4a2198aff437fd560c7633db9f"
+    },
+    {
+     "index": 20,
+     "row": 11,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      11
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectMaxCardinality( n OPE )",
+     "text_sha256": "0be9fa2899e9efb7b52d714f3d8ef690c83494cc811869c54a51cbdde048b10b",
+     "html": "<td class=\"name\"> ObjectMaxCardinality( n OPE )\n</td>",
+     "html_sha256": "e14e69ed44812ce2f07515771b640367ea406f195266f0692a8b41a22fb05900"
+    },
+    {
+     "index": 21,
+     "row": 11,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      11
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | #{ y | ( x , y ) ∈ (OPE)^{OP} } ≤ n }",
+     "text_sha256": "1d42b974d7befbad7a2c568989cede9234498ee5ce8f437a5d884180dca506ae",
+     "html": "<td> { <i>x</i> | #{ <i>y</i> | ( <i>x</i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> } &le; n }\n</td>",
+     "html_sha256": "d8bf144037ea6e34d4aed293ed076d9706e3eb94a817299edf310fd839e11f0e"
+    },
+    {
+     "index": 22,
+     "row": 12,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      12
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectExactCardinality( n OPE )",
+     "text_sha256": "cd2d59a5ba244c513032a53081927e0b9860e7a48feb729aff145bc7c433ab94",
+     "html": "<td class=\"name\"> ObjectExactCardinality( n OPE )\n</td>",
+     "html_sha256": "7b8417c3a4860ed2d03f1222e2815cd7c16b72cf28e0097f71a34513e7ed8311"
+    },
+    {
+     "index": 23,
+     "row": 12,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      12
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | #{ y | ( x , y ) ∈ (OPE)^{OP} } = n }",
+     "text_sha256": "231799dc71986d8afb30e129c2a084966fef390a71e69093dc8eb39b846d227a",
+     "html": "<td> { <i>x</i> | #{ <i>y</i> | ( <i>x</i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> } = n }\n</td>",
+     "html_sha256": "70f51670483c45940ee3ee5d9e8b9c0e93df52e9d6226392f2a06bdca4a178f3"
+    },
+    {
+     "index": 24,
+     "row": 13,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      13
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectMinCardinality( n OPE CE )",
+     "text_sha256": "62bfd28950c4b444513ef2708371a2095afe3cc457fb0996c094caa8e62098ed",
+     "html": "<td class=\"name\"> ObjectMinCardinality( n OPE CE )\n</td>",
+     "html_sha256": "131b7b52434a4e50903119a2a4a2de73466ab1367d10b65b75dd86e2ab6962c7"
+    },
+    {
+     "index": 25,
+     "row": 13,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      13
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | #{ y | ( x , y ) ∈ (OPE)^{OP} and y ∈ (CE)^{C} } ≥ n }",
+     "text_sha256": "b0ee0fb8ed21063a576e49a3b011c793c5a03244ed9902eb39f80cc3ffd3c915",
+     "html": "<td> { <i>x</i> | #{ <i>y</i> | ( <i>x</i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> and <i>y</i> &isin; <i>(CE)<sup>C</sup></i> } &ge; n }\n</td>",
+     "html_sha256": "099112117c0c3373a802c554f53e3d271240895d8e43bff9b250b52289a8d89f"
+    },
+    {
+     "index": 26,
+     "row": 14,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      14
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectMaxCardinality( n OPE CE )",
+     "text_sha256": "25187a973aaf476406c3ffc9118db70add86f3af7ac14b57f109620011aee4a2",
+     "html": "<td class=\"name\"> ObjectMaxCardinality( n OPE CE )\n</td>",
+     "html_sha256": "4188342bb966368e017f4ae529be244f003b8a58508fa0692daaea837a17b4fa"
+    },
+    {
+     "index": 27,
+     "row": 14,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      14
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | #{ y | ( x , y ) ∈ (OPE)^{OP} and y ∈ (CE)^{C} } ≤ n }",
+     "text_sha256": "b451a80506dea8444cf0338ba78286935de3e86b4b15d0f6ca4d5c0eeaf90e88",
+     "html": "<td> { <i>x</i> | #{ <i>y</i> | ( <i>x</i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> and <i>y</i> &isin; <i>(CE)<sup>C</sup></i> } &le; n }\n</td>",
+     "html_sha256": "224f5bd040b2d614ca5264d045f400fcfb55a42cc036e01fd65d17e123126f78"
+    },
+    {
+     "index": 28,
+     "row": 15,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      15
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectExactCardinality( n OPE CE )",
+     "text_sha256": "a0ccfc450c13677dfd8b5c5d40117a70b48bc222defe8cccaa88a0f8518ddfba",
+     "html": "<td class=\"name\"> ObjectExactCardinality( n OPE CE )\n</td>",
+     "html_sha256": "dfe3047bccf04b66d12faa8fde7906922df06d98d48a38b61c8abd3783e5b12f"
+    },
+    {
+     "index": 29,
+     "row": 15,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      15
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | #{ y | ( x , y ) ∈ (OPE)^{OP} and y ∈ (CE)^{C} } = n }",
+     "text_sha256": "f7b96805891604970af966049c29f8992867917811a445f8d811f6e839976fb4",
+     "html": "<td> { <i>x</i> | #{ <i>y</i> | ( <i>x</i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> and <i>y</i> &isin; <i>(CE)<sup>C</sup></i> } = n }\n</td>",
+     "html_sha256": "df1494f7d8634d0911af877456907f67482c05c64b08012677496e044bb4f4ae"
+    },
+    {
+     "index": 30,
+     "row": 16,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      16
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "DataSomeValuesFrom( DPE_{1} ... DPE_{n} DR )",
+     "text_sha256": "1b43f3c3c8336e1ff25afebfa4aa4db5b5ff7b7722e16c9a0f7aa5735afb2d63",
+     "html": "<td class=\"name\"> DataSomeValuesFrom( DPE<sub>1</sub> ... DPE<sub>n</sub> DR )\n</td>",
+     "html_sha256": "41ea9954311415547a36906d1bd79af0722d1ffdd4122ce33666c514d35b48a6"
+    },
+    {
+     "index": 31,
+     "row": 16,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      16
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | ∃ y_{1}, ... , y_{n} : ( x , y_{k} ) ∈ (DPE_{k})^{DP} for each 1 ≤ k ≤ n and ( y_{1} , ... , y_{n} ) ∈ (DR)^{DT} }",
+     "text_sha256": "2239619326ef4d1d0ec2f6898db83db61c555067924b04e681d429d4810d722c",
+     "html": "<td> { <i>x</i> | &exist; <i>y<sub>1</sub></i>, ... , <i>y<sub>n</sub></i>&nbsp;: ( <i>x</i> , <i>y<sub>k</sub></i> ) &isin; <i>(DPE<sub>k</sub>)<sup>DP</sup></i> for each 1 &le; <i>k</i> &le; <i>n</i> and ( <i>y<sub>1</sub></i> , ... , <i>y<sub>n</sub></i> ) &isin; <i>(DR)<sup>DT</sup></i> }\n</td>",
+     "html_sha256": "0a2dc460c296bfeba95a2f5aed18e79f7a3c6d040929a81bc04c9a0bc5bf30bd"
+    },
+    {
+     "index": 32,
+     "row": 17,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      17
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "DataAllValuesFrom( DPE_{1} ... DPE_{n} DR )",
+     "text_sha256": "7432eb828b337dbef29d359ff0b786d4aac60cebbca72ea5115619245af643cf",
+     "html": "<td class=\"name\"> DataAllValuesFrom( DPE<sub>1</sub> ... DPE<sub>n</sub> DR )\n</td>",
+     "html_sha256": "98fe63e3f42ecf9938035ada9b4efa1c09c923af946083a275444410c2600251"
+    },
+    {
+     "index": 33,
+     "row": 17,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      17
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | ∀ y_{1}, ... , y_{n} : ( x , y_{k} ) ∈ (DPE_{k})^{DP} for each 1 ≤ k ≤ n imply ( y_{1} , ... , y_{n} ) ∈ (DR)^{DT} }",
+     "text_sha256": "36c13481c41bc3d5456fdb5d333615cc7a954cb393bdfa5b619702b0622e0e36",
+     "html": "<td> { <i>x</i> | &forall; <i>y<sub>1</sub></i>, ... , <i>y<sub>n</sub></i>&nbsp;: ( <i>x</i> , <i>y<sub>k</sub></i> ) &isin; <i>(DPE<sub>k</sub>)<sup>DP</sup></i> for each 1 &le; <i>k</i> &le; <i>n</i> imply ( <i>y<sub>1</sub></i> , ... , <i>y<sub>n</sub></i> ) &isin; <i>(DR)<sup>DT</sup></i> }\n</td>",
+     "html_sha256": "c25da5c3fa6f3aacd795dc46771a7c2bc6db9d57c3987d084f4be8f0a1fad10b"
+    },
+    {
+     "index": 34,
+     "row": 18,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      18
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "DataHasValue( DPE lt )",
+     "text_sha256": "61d1f576819948cc1465df09fd0b5228d538cad49d4b8706727defa5eceadca8",
+     "html": "<td class=\"name\"> DataHasValue( DPE lt )\n</td>",
+     "html_sha256": "843237901b4cd1aa6334dbe3d70927b4d9653a55b4ea54e36a6416be96762568"
+    },
+    {
+     "index": 35,
+     "row": 18,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      18
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | ( x , (lt)^{LT} ) ∈ (DPE)^{DP} }",
+     "text_sha256": "f4ce2fd70df905b77eb10e8e8eabdb1f761c9ee45e74d5b87ec82d66df4c2a3b",
+     "html": "<td> { <i>x</i> | ( <i>x</i> , <i>(lt)<sup>LT</sup></i> ) &isin; <i>(DPE)<sup>DP</sup></i> }\n</td>",
+     "html_sha256": "378bf4b10e58d0c45a16011b85b557c83e2ae6d52861eae85e654af3daec5cc6"
+    },
+    {
+     "index": 36,
+     "row": 19,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      19
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "DataMinCardinality( n DPE )",
+     "text_sha256": "7b82b96f055872b68dda8d4c154fa618d0817a7d6bd102ff94e40cd363412031",
+     "html": "<td class=\"name\"> DataMinCardinality( n DPE )\n</td>",
+     "html_sha256": "2a215fea09a1e518bd89a205fd9fb908afbde62db3f6cf6fc40126a070b0b92f"
+    },
+    {
+     "index": 37,
+     "row": 19,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      19
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | #{ y | ( x , y ) ∈ (DPE)^{DP}} ≥ n }",
+     "text_sha256": "76c3d12cda44b6dc6b7ffc5d2a067fbd7435e9bbfc35adc8b45804d39f5865f1",
+     "html": "<td> { <i>x</i> | #{ <i>y</i> | ( <i>x</i> , <i>y</i> ) &isin; <i>(DPE)<sup>DP</sup></i>} &ge; n }\n</td>",
+     "html_sha256": "bf07ecc06b70534eb2e4f5079f2f35a3caec1b06664da033509257e3784a2fe0"
+    },
+    {
+     "index": 38,
+     "row": 20,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      20
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "DataMaxCardinality( n DPE )",
+     "text_sha256": "a0e9ea11b9e59b3baa5af02d6372bb36743d171b6be48cbc956b6e8a73dc23b2",
+     "html": "<td class=\"name\"> DataMaxCardinality( n DPE )\n</td>",
+     "html_sha256": "94a4a6fa2f6bf9871e49964908bf28a900ac142bd1b7346a6450ee0024115a67"
+    },
+    {
+     "index": 39,
+     "row": 20,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      20
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | #{ y | ( x , y ) ∈ (DPE)^{DP} } ≤ n }",
+     "text_sha256": "ebf25a48566d2a65043737a4cdc0337e165da99f995a0500dd73f90bbef4d9df",
+     "html": "<td> { <i>x</i> | #{ <i>y</i> | ( <i>x</i> , <i>y</i> ) &isin; <i>(DPE)<sup>DP</sup></i> } &le; n }\n</td>",
+     "html_sha256": "1539a4ba4ce9261315e0fe8851eb80fc749a076b182810d055ed525136222c80"
+    },
+    {
+     "index": 40,
+     "row": 21,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      21
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "DataExactCardinality( n DPE )",
+     "text_sha256": "290677dfcf7ea062b0797dbd79fc0f27e0c1a6def78ea3d98f587ad335b9f3bd",
+     "html": "<td class=\"name\"> DataExactCardinality( n DPE )\n</td>",
+     "html_sha256": "af7a114dbc4a2915171f90a9614b491febff7fa0da586133f6d8412700ec2248"
+    },
+    {
+     "index": 41,
+     "row": 21,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      21
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | #{ y | ( x , y ) ∈ (DPE)^{DP} } = n }",
+     "text_sha256": "bfbbef3109580fca689141aa1fb4aec1a1c7c2a68e50d0b7eba22e1f24a4eb29",
+     "html": "<td> { <i>x</i> | #{ <i>y</i> | ( <i>x</i> , <i>y</i> ) &isin; <i>(DPE)<sup>DP</sup></i> } = n }\n</td>",
+     "html_sha256": "d8827b52f4a15e8629a98976cfc383e59b1c8da93e5e022b05056da9b0c8cb29"
+    },
+    {
+     "index": 42,
+     "row": 22,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      22
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "DataMinCardinality( n DPE DR )",
+     "text_sha256": "362b19d2e9c7936832b86b41867ed87039426d8a75462c7af87ae9f334c84301",
+     "html": "<td class=\"name\"> DataMinCardinality( n DPE DR )\n</td>",
+     "html_sha256": "b83dd257bb317bc9770c981dee88949a8607c4b3becb8b0a833a8dd6ad2413ee"
+    },
+    {
+     "index": 43,
+     "row": 22,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      22
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | #{ y | ( x , y ) ∈ (DPE)^{DP} and y ∈ (DR)^{DT} } ≥ n }",
+     "text_sha256": "6ca5552a86ab95970ba30ebe26566f6b08c5f9fb7346afa10e53347de1f2ee31",
+     "html": "<td> { <i>x</i> | #{ <i>y</i> | ( <i>x</i> , <i>y</i> ) &isin; <i>(DPE)<sup>DP</sup></i> and <i>y</i> &isin; <i>(DR)<sup>DT</sup></i> } &ge; n }\n</td>",
+     "html_sha256": "da55d67849f70efbac39b1f0cb7fa493af1df7eade85276002675e934b7a77c2"
+    },
+    {
+     "index": 44,
+     "row": 23,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      23
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "DataMaxCardinality( n DPE DR )",
+     "text_sha256": "b31835ed99b0afa4f7d217373f8e2e92ce94bb24e8f2c3d2f83c916633108c42",
+     "html": "<td class=\"name\"> DataMaxCardinality( n DPE DR )\n</td>",
+     "html_sha256": "7a07f80cbbc3c75f61e85665f68c9ea3cbdc6bb8c033bf13e7f46b41c60d8a6e"
+    },
+    {
+     "index": 45,
+     "row": 23,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      23
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | #{ y | ( x , y ) ∈ (DPE)^{DP} and y ∈ (DR)^{DT} } ≤ n }",
+     "text_sha256": "1c47f3a772a1b3216c8200a2e5c361ff45f29b220c4a72995cece2e661644198",
+     "html": "<td> { <i>x</i> | #{ <i>y</i> | ( <i>x</i> , <i>y</i> ) &isin; <i>(DPE)<sup>DP</sup></i> and <i>y</i> &isin; <i>(DR)<sup>DT</sup></i> } &le; n }\n</td>",
+     "html_sha256": "28eca7b6bb766ab29ceb8122538cbe4c1130e94901312ac7ffeb4e87b4fd3e6e"
+    },
+    {
+     "index": 46,
+     "row": 24,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      24
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Class Expression",
+     "context": null,
+     "anchors": [],
+     "text": "DataExactCardinality( n DPE DR )",
+     "text_sha256": "3a42b357dca000f035e01878299a39a7de31e538187b623cf3cb10bd5e16bef5",
+     "html": "<td class=\"name\"> DataExactCardinality( n DPE DR )\n</td>",
+     "html_sha256": "c1c3f6ecf2c0d35d3be8178f457202aa7cac5d0ab04c376b26e07ef19ae385ac"
+    },
+    {
+     "index": 47,
+     "row": 24,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      24
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Interpretation ⋅ ^{C}",
+     "context": null,
+     "anchors": [],
+     "text": "{ x | #{ y | ( x , y ) ∈ (DPE)^{DP} and y ∈ (DR)^{DT} } = n }",
+     "text_sha256": "b13c0aba51fc871b7b8e041f2ec43cc6cddaa14f8c06dac2206a3ae12cebc86f",
+     "html": "<td> { <i>x</i> | #{ <i>y</i> | ( <i>x</i> , <i>y</i> ) &isin; <i>(DPE)<sup>DP</sup></i> and <i>y</i> &isin; <i>(DR)<sup>DT</sup></i> } = n }\n</td>",
+     "html_sha256": "f985f33d50b04565a9afd025a1adadb818172afc727c145029474d59c28d647a"
+    }
+   ],
+   "units": [
+    {
+     "row": 2,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r2",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r2\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 2\nc1 [Class Expression]: ObjectIntersectionOf( CE_{1} ... CE_{n} )\nc2 [Interpretation ⋅ ^{C}]: (CE_{1})^{C} ∩ ... ∩ (CE_{n})^{C}",
+     "sha256": "799868cc2a455b32f161b1cd9a1afa1cd933e3613da9ddcd9af1240b763b15e1",
+     "cells": [
+      2,
+      3
+     ]
+    },
+    {
+     "row": 3,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r3",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r3\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 3\nc1 [Class Expression]: ObjectUnionOf( CE_{1} ... CE_{n} )\nc2 [Interpretation ⋅ ^{C}]: (CE_{1})^{C} ∪ ... ∪ (CE_{n})^{C}",
+     "sha256": "4f177881933b6c768722ee35b647a48d92cca93e1fa1ee60e9c19d0b8d80ead6",
+     "cells": [
+      4,
+      5
+     ]
+    },
+    {
+     "row": 4,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r4",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r4\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 4\nc1 [Class Expression]: ObjectComplementOf( CE )\nc2 [Interpretation ⋅ ^{C}]: Δ_{I} \\ (CE)^{C}",
+     "sha256": "f942a030ad62a9b11eae53330ad7b730078ae2a8a99d1346c79a446c2386689a",
+     "cells": [
+      6,
+      7
+     ]
+    },
+    {
+     "row": 5,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r5",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r5\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 5\nc1 [Class Expression]: ObjectOneOf( a_{1} ... a_{n} )\nc2 [Interpretation ⋅ ^{C}]: { (a_{1})^{I} , ... , (a_{n})^{I} }",
+     "sha256": "5183a79fa01611c66e76222dc25b06c8e4dd2f95f49209bea9e39364abac191d",
+     "cells": [
+      8,
+      9
+     ]
+    },
+    {
+     "row": 6,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r6",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r6\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 6\nc1 [Class Expression]: ObjectSomeValuesFrom( OPE CE )\nc2 [Interpretation ⋅ ^{C}]: { x | ∃ y : ( x, y ) ∈ (OPE)^{OP} and y ∈ (CE)^{C} }",
+     "sha256": "6c5b9601617c9a10f1dbbea335efee10497dc3d9888227c7e5cc05fe40b0fbc4",
+     "cells": [
+      10,
+      11
+     ]
+    },
+    {
+     "row": 7,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r7",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r7\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 7\nc1 [Class Expression]: ObjectAllValuesFrom( OPE CE )\nc2 [Interpretation ⋅ ^{C}]: { x | ∀ y : ( x, y ) ∈ (OPE)^{OP} implies y ∈ (CE)^{C} }",
+     "sha256": "08bc580a1a5781bd20d79db2c54da2483003524b2bd55ae7d568109126c2d371",
+     "cells": [
+      12,
+      13
+     ]
+    },
+    {
+     "row": 8,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r8",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r8\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 8\nc1 [Class Expression]: ObjectHasValue( OPE a )\nc2 [Interpretation ⋅ ^{C}]: { x | ( x , (a)^{I} ) ∈ (OPE)^{OP} }",
+     "sha256": "2aab16ec9705993b8a5f962063aed8ee6fbbcf23815fbcbf411ab235219b21db",
+     "cells": [
+      14,
+      15
+     ]
+    },
+    {
+     "row": 9,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r9",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r9\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 9\nc1 [Class Expression]: ObjectHasSelf( OPE )\nc2 [Interpretation ⋅ ^{C}]: { x | ( x , x ) ∈ (OPE)^{OP} }",
+     "sha256": "7b0bf18c2f2736bd30eaf4714c2939df9b5e6a18861a91c607fd0f2a01d089fc",
+     "cells": [
+      16,
+      17
+     ]
+    },
+    {
+     "row": 10,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r10",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r10\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 10\nc1 [Class Expression]: ObjectMinCardinality( n OPE )\nc2 [Interpretation ⋅ ^{C}]: { x | #{ y | ( x , y ) ∈ (OPE)^{OP} } ≥ n }",
+     "sha256": "006df396703fb78508b495b56214060487192b6b1617150c8922023a8c8eee3e",
+     "cells": [
+      18,
+      19
+     ]
+    },
+    {
+     "row": 11,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r11",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r11\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 11\nc1 [Class Expression]: ObjectMaxCardinality( n OPE )\nc2 [Interpretation ⋅ ^{C}]: { x | #{ y | ( x , y ) ∈ (OPE)^{OP} } ≤ n }",
+     "sha256": "50148c1e7d57d776965dbbaeac8d481b6a6714b9934c770f9710303bcaf5c6f8",
+     "cells": [
+      20,
+      21
+     ]
+    },
+    {
+     "row": 12,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r12",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r12\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 12\nc1 [Class Expression]: ObjectExactCardinality( n OPE )\nc2 [Interpretation ⋅ ^{C}]: { x | #{ y | ( x , y ) ∈ (OPE)^{OP} } = n }",
+     "sha256": "f0d32e62d93c450641ccd170ac126a1c58a13b43e205ec90a72d51e1615bcfa8",
+     "cells": [
+      22,
+      23
+     ]
+    },
+    {
+     "row": 13,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r13",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r13\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 13\nc1 [Class Expression]: ObjectMinCardinality( n OPE CE )\nc2 [Interpretation ⋅ ^{C}]: { x | #{ y | ( x , y ) ∈ (OPE)^{OP} and y ∈ (CE)^{C} } ≥ n }",
+     "sha256": "518f8e0c4d01a4f8eeda74fcb1c723702182bc19ef02cb80e9b61ddd26a765a2",
+     "cells": [
+      24,
+      25
+     ]
+    },
+    {
+     "row": 14,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r14",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r14\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 14\nc1 [Class Expression]: ObjectMaxCardinality( n OPE CE )\nc2 [Interpretation ⋅ ^{C}]: { x | #{ y | ( x , y ) ∈ (OPE)^{OP} and y ∈ (CE)^{C} } ≤ n }",
+     "sha256": "f92a1162ae6310199c8f96763023a280505efa8ed7ac9777bbd7f4fceeef09d4",
+     "cells": [
+      26,
+      27
+     ]
+    },
+    {
+     "row": 15,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r15",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r15\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 15\nc1 [Class Expression]: ObjectExactCardinality( n OPE CE )\nc2 [Interpretation ⋅ ^{C}]: { x | #{ y | ( x , y ) ∈ (OPE)^{OP} and y ∈ (CE)^{C} } = n }",
+     "sha256": "19d264d07ec11daa8add09400f011d1f75b6747b83017cb39ca02ac0d18ba2ee",
+     "cells": [
+      28,
+      29
+     ]
+    },
+    {
+     "row": 16,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r16",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r16\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 16\nc1 [Class Expression]: DataSomeValuesFrom( DPE_{1} ... DPE_{n} DR )\nc2 [Interpretation ⋅ ^{C}]: { x | ∃ y_{1}, ... , y_{n} : ( x , y_{k} ) ∈ (DPE_{k})^{DP} for each 1 ≤ k ≤ n and ( y_{1} , ... , y_{n} ) ∈ (DR)^{DT} }",
+     "sha256": "27a8e34f3ba800f5f92294e48413c11b47f8af595c9801d0917c8d420fdcdb22",
+     "cells": [
+      30,
+      31
+     ]
+    },
+    {
+     "row": 17,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r17",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r17\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 17\nc1 [Class Expression]: DataAllValuesFrom( DPE_{1} ... DPE_{n} DR )\nc2 [Interpretation ⋅ ^{C}]: { x | ∀ y_{1}, ... , y_{n} : ( x , y_{k} ) ∈ (DPE_{k})^{DP} for each 1 ≤ k ≤ n imply ( y_{1} , ... , y_{n} ) ∈ (DR)^{DT} }",
+     "sha256": "b61dd76892eb985fa04e027add12ef082a2fb8861b27debda08bd88ca65eb5b5",
+     "cells": [
+      32,
+      33
+     ]
+    },
+    {
+     "row": 18,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r18",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r18\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 18\nc1 [Class Expression]: DataHasValue( DPE lt )\nc2 [Interpretation ⋅ ^{C}]: { x | ( x , (lt)^{LT} ) ∈ (DPE)^{DP} }",
+     "sha256": "6e7c13342f4b50c9fa0ffebda3bb4483657dc4e088ee5bf42c41baa8e10ba271",
+     "cells": [
+      34,
+      35
+     ]
+    },
+    {
+     "row": 19,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r19",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r19\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 19\nc1 [Class Expression]: DataMinCardinality( n DPE )\nc2 [Interpretation ⋅ ^{C}]: { x | #{ y | ( x , y ) ∈ (DPE)^{DP}} ≥ n }",
+     "sha256": "d152d66efc9a6223c97fb798536f14af10d63b93e72b5472c2b46163a11a3671",
+     "cells": [
+      36,
+      37
+     ]
+    },
+    {
+     "row": 20,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r20",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r20\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 20\nc1 [Class Expression]: DataMaxCardinality( n DPE )\nc2 [Interpretation ⋅ ^{C}]: { x | #{ y | ( x , y ) ∈ (DPE)^{DP} } ≤ n }",
+     "sha256": "bd5849b021203d4567ca4f34d6033d0601acea81396fa4f6cb26e2e9c58dbda3",
+     "cells": [
+      38,
+      39
+     ]
+    },
+    {
+     "row": 21,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r21",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r21\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 21\nc1 [Class Expression]: DataExactCardinality( n DPE )\nc2 [Interpretation ⋅ ^{C}]: { x | #{ y | ( x , y ) ∈ (DPE)^{DP} } = n }",
+     "sha256": "7f904cdf13c25d223cbe6fc69d9729cfbfb285f23e05e81fab42ea8f29031f01",
+     "cells": [
+      40,
+      41
+     ]
+    },
+    {
+     "row": 22,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r22",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r22\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 22\nc1 [Class Expression]: DataMinCardinality( n DPE DR )\nc2 [Interpretation ⋅ ^{C}]: { x | #{ y | ( x , y ) ∈ (DPE)^{DP} and y ∈ (DR)^{DT} } ≥ n }",
+     "sha256": "1370d2fdfeb3529bacc2aff1a0fb2d74cbcf8d59872f216d7dfc320414d602fe",
+     "cells": [
+      42,
+      43
+     ]
+    },
+    {
+     "row": 23,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r23",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r23\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 23\nc1 [Class Expression]: DataMaxCardinality( n DPE DR )\nc2 [Interpretation ⋅ ^{C}]: { x | #{ y | ( x , y ) ∈ (DPE)^{DP} and y ∈ (DR)^{DT} } ≤ n }",
+     "sha256": "b6a3a6e7d54bf591a4125e455ca7eb20875e66712118c78662665a5cd8d63141",
+     "cells": [
+      44,
+      45
+     ]
+    },
+    {
+     "row": 24,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t4_r24",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t4_r24\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 4. Interpreting Class Expressions\nrow: 24\nc1 [Class Expression]: DataExactCardinality( n DPE DR )\nc2 [Interpretation ⋅ ^{C}]: { x | #{ y | ( x , y ) ∈ (DPE)^{DP} and y ∈ (DR)^{DT} } = n }",
+     "sha256": "d506e741739b5b797523dd02b907af5be66d6b3d4c57ac7e4075c80b6641dfa4",
+     "cells": [
+      46,
+      47
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t5",
+   "number": "5",
+   "caption": "Table 5. Satisfaction of Class Expression Axioms in an Interpretation",
+   "ordinal": 4,
+   "struct": "T5",
+   "in_scope": true,
+   "informative": false,
+   "section": "2.3.1 Class Expression Axioms",
+   "anchor": null,
+   "html_sha256": "4228336417d8b624d66cbd70f192db7f898704a99109ca288c49ee64537029ee",
+   "rows": 5,
+   "width": 2,
+   "row_kinds": [
+    "header",
+    "condition",
+    "condition",
+    "condition",
+    "condition"
+   ],
+   "cells": [
+    {
+     "index": 0,
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Axiom",
+     "text_sha256": "59d466820d86172a91f7865459a097c856e5195287c16f9b50864ff54603080f",
+     "html": "<th> Axiom\n</th>",
+     "html_sha256": "4ef2a93793e4c20a0a058edfd11fb5813a5ddbd1fff82d7cf71c62252d8a8377"
+    },
+    {
+     "index": 1,
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Condition",
+     "text_sha256": "39b36d38d6eb03c89206f3b7b74397e7a9d9abb081ad48e3f73dece59dab7ae4",
+     "html": "<th> Condition\n</th>",
+     "html_sha256": "01d2ad4bcf7499d0b5fef5164ed12e39de113795dc4c5f4c52d04ecd964b19d8"
+    },
+    {
+     "index": 2,
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "SubClassOf( CE_{1} CE_{2} )",
+     "text_sha256": "d0096a07a9468b3fcf5ab3bd91cda8475e2d552a09bf737bf0f6560615e40d28",
+     "html": "<td class=\"name\"> SubClassOf( CE<sub>1</sub> CE<sub>2</sub> )\n</td>",
+     "html_sha256": "55ac53f34df6a68e3bf30100175160d9d7757ed22c73978da0c67dee24d19e37"
+    },
+    {
+     "index": 3,
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(CE_{1})^{C} ⊆ (CE_{2})^{C}",
+     "text_sha256": "f8a68e3132c612fbdecddce477d3b3f6dd8e343d9f7f13e3564f7fdc02be443f",
+     "html": "<td> <i>(CE<sub>1</sub>)<sup>C</sup></i> &sube; <i>(CE<sub>2</sub>)<sup>C</sup></i>\n</td>",
+     "html_sha256": "47c7ab075edd013f4c3a0d7f4b466ec0c453c89f35a54351ed68a251079b8d66"
+    },
+    {
+     "index": 4,
+     "row": 3,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      3
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "EquivalentClasses( CE_{1} ... CE_{n} )",
+     "text_sha256": "038cef6f64e789efdf7d9a2d063559e2066ac0c984f3b2d8f9be14b2c338ec14",
+     "html": "<td class=\"name\"> EquivalentClasses( CE<sub>1</sub> ... CE<sub>n</sub> )\n</td>",
+     "html_sha256": "445accad79127f4f8fdf6ac22d492fb632dce46b91da5dde1f0f27b7a864cb0d"
+    },
+    {
+     "index": 5,
+     "row": 3,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      3
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(CE_{j})^{C} = (CE_{k})^{C} for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n",
+     "text_sha256": "a9ec38e307c72d1b9bf7cdd05bbecb115f4a155cb789b63fd0c56c1a23c5322e",
+     "html": "<td> <i>(CE<sub>j</sub>)<sup>C</sup></i> = <i>(CE<sub>k</sub>)<sup>C</sup></i> for each 1 &le; <i>j</i> &le; <i>n</i> and each 1 &le; <i>k</i> &le; <i>n</i>\n</td>",
+     "html_sha256": "342c929c4548b686d1a91257cbf232dc68cf50bf83ee1d287b55f69250f6ccd0"
+    },
+    {
+     "index": 6,
+     "row": 4,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      4
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "DisjointClasses( CE_{1} ... CE_{n} )",
+     "text_sha256": "3417593b1e719c9c233a60b352ad51303d30a9b26f6dce536205e8c0da4ade90",
+     "html": "<td class=\"name\"> DisjointClasses( CE<sub>1</sub> ... CE<sub>n</sub> )\n</td>",
+     "html_sha256": "cec68373e323e213c9ad097c317cc1aa4f0b1f7273eca0d422de3e6f97eb0ba1"
+    },
+    {
+     "index": 7,
+     "row": 4,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      4
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(CE_{j})^{C} ∩ (CE_{k})^{C} = ∅ for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n such that j ≠ k",
+     "text_sha256": "4d103660d9218cde141f56d53f6028b537b05399efdd28acf4d62148fe2e197b",
+     "html": "<td> <i>(CE<sub>j</sub>)<sup>C</sup></i> &cap; <i>(CE<sub>k</sub>)<sup>C</sup></i> = &empty; for each 1 &le; <i>j</i> &le; <i>n</i> and each 1 &le; <i>k</i> &le; <i>n</i> such that <i>j</i> &ne; <i>k</i>\n</td>",
+     "html_sha256": "ea6376b920c27df8305998369d319d304e042cdf2ca0a83660dd4ba47e731a0e"
+    },
+    {
+     "index": 8,
+     "row": 5,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      5
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "DisjointUnion( C CE_{1} ... CE_{n} )",
+     "text_sha256": "26d898486dc6e813df20f2f1577924aab91243ae5f40b31ecb28bdb61d7991d7",
+     "html": "<td class=\"name\"> DisjointUnion( C CE<sub>1</sub> ... CE<sub>n</sub> )\n</td>",
+     "html_sha256": "f654ba452977c4bc9afbc4d9a12ae23229d2ce4e1f0682add459bceefce02dfe"
+    },
+    {
+     "index": 9,
+     "row": 5,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      5
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(C)^{C} = (CE_{1})^{C} ∪ ... ∪ (CE_{n})^{C} and\n(CE_{j})^{C} ∩ (CE_{k})^{C} = ∅ for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n such that j ≠ k",
+     "text_sha256": "ef0af42306bdb81ef77ebe0e8822fe371e7fc73e8029a3083b954636df6564f4",
+     "html": "<td> <i>(C)<sup>C</sup></i> = <i>(CE<sub>1</sub>)<sup>C</sup></i> &cup; ... &cup; <i>(CE<sub>n</sub>)<sup>C</sup></i> and<br /> <i>(CE<sub>j</sub>)<sup>C</sup></i> &cap; <i>(CE<sub>k</sub>)<sup>C</sup></i> = &empty; for each 1 &le; <i>j</i> &le; <i>n</i> and each 1 &le; <i>k</i> &le; <i>n</i> such that <i>j</i> &ne; <i>k</i>\n</td>",
+     "html_sha256": "ef3f3fc752d5c49ba115b6d143011ec63c7eb526122d6dae42bc8e9dae938a7e"
+    }
+   ],
+   "units": [
+    {
+     "row": 2,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t5_r2",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t5_r2\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 5. Satisfaction of Class Expression Axioms in an Interpretation\nrow: 2\nc1 [Axiom]: SubClassOf( CE_{1} CE_{2} )\nc2 [Condition]: (CE_{1})^{C} ⊆ (CE_{2})^{C}",
+     "sha256": "db8dd9c7f2116bf0245b56bf16d8810ec8215692ba46c5876f12e194b4434b16",
+     "cells": [
+      2,
+      3
+     ]
+    },
+    {
+     "row": 3,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t5_r3",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t5_r3\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 5. Satisfaction of Class Expression Axioms in an Interpretation\nrow: 3\nc1 [Axiom]: EquivalentClasses( CE_{1} ... CE_{n} )\nc2 [Condition]: (CE_{j})^{C} = (CE_{k})^{C} for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n",
+     "sha256": "78a18558219ac7f704893f2bb50d4457402ab529bb020451508b205cc291e7f8",
+     "cells": [
+      4,
+      5
+     ]
+    },
+    {
+     "row": 4,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t5_r4",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t5_r4\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 5. Satisfaction of Class Expression Axioms in an Interpretation\nrow: 4\nc1 [Axiom]: DisjointClasses( CE_{1} ... CE_{n} )\nc2 [Condition]: (CE_{j})^{C} ∩ (CE_{k})^{C} = ∅ for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n such that j ≠ k",
+     "sha256": "f1592b3230e77483150c9d801ae606848eb617627fa19927a0f2bbcc83ca3b76",
+     "cells": [
+      6,
+      7
+     ]
+    },
+    {
+     "row": 5,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t5_r5",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t5_r5\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 5. Satisfaction of Class Expression Axioms in an Interpretation\nrow: 5\nc1 [Axiom]: DisjointUnion( C CE_{1} ... CE_{n} )\nc2 [Condition]: (C)^{C} = (CE_{1})^{C} ∪ ... ∪ (CE_{n})^{C} and\n| (CE_{j})^{C} ∩ (CE_{k})^{C} = ∅ for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n such that j ≠ k",
+     "sha256": "d595275d797a0aa1d4a292d7a272b9fab0a9ef8f6d29aaf48d348d2c81076b69",
+     "cells": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t6",
+   "number": "6",
+   "caption": "Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation",
+   "ordinal": 5,
+   "struct": "T6",
+   "in_scope": true,
+   "informative": false,
+   "section": "2.3.2 Object Property Expression Axioms",
+   "anchor": null,
+   "html_sha256": "cf3fb5f73a0562f492a94ac9f6a99b257591e13398c6b2f61fd9136824e2c922",
+   "rows": 15,
+   "width": 2,
+   "row_kinds": [
+    "header",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition"
+   ],
+   "cells": [
+    {
+     "index": 0,
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Axiom",
+     "text_sha256": "59d466820d86172a91f7865459a097c856e5195287c16f9b50864ff54603080f",
+     "html": "<th> Axiom\n</th>",
+     "html_sha256": "4ef2a93793e4c20a0a058edfd11fb5813a5ddbd1fff82d7cf71c62252d8a8377"
+    },
+    {
+     "index": 1,
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Condition",
+     "text_sha256": "39b36d38d6eb03c89206f3b7b74397e7a9d9abb081ad48e3f73dece59dab7ae4",
+     "html": "<th> Condition\n</th>",
+     "html_sha256": "01d2ad4bcf7499d0b5fef5164ed12e39de113795dc4c5f4c52d04ecd964b19d8"
+    },
+    {
+     "index": 2,
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "SubObjectPropertyOf( OPE_{1} OPE_{2} )",
+     "text_sha256": "d9ebee9d37bb8394c15ce88478e52dc61defdb4247e989af2c6afa31a2190a77",
+     "html": "<td class=\"name\"> SubObjectPropertyOf( OPE<sub>1</sub> OPE<sub>2</sub> )\n</td>",
+     "html_sha256": "ea48661374703fce7f9f7ffc02fd1f72e5643fd241567fcbe96b38b35528d67b"
+    },
+    {
+     "index": 3,
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(OPE_{1})^{OP} ⊆ (OPE_{2})^{OP}",
+     "text_sha256": "db5e667a8cffeee5c26ae556671a0356ed58b808a7c86b73af01d3b76ce66c90",
+     "html": "<td> <i>(OPE<sub>1</sub>)<sup>OP</sup></i> &sube; <i>(OPE<sub>2</sub>)<sup>OP</sup></i>\n</td>",
+     "html_sha256": "7a6241838d1f53ca1f9efdc9886ab76044f5e1ed26462b97cbcfa42ac74ba7cc"
+    },
+    {
+     "index": 4,
+     "row": 3,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      3
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "SubObjectPropertyOf( ObjectPropertyChain( OPE_{1} ... OPE_{n} ) OPE )",
+     "text_sha256": "31f86be835eccffedb943da0ee5ce4f9d3abf02a4f80a12009f8dd1001642700",
+     "html": "<td class=\"name\"> SubObjectPropertyOf( ObjectPropertyChain( OPE<sub>1</sub> ... OPE<sub>n</sub> ) OPE )\n</td>",
+     "html_sha256": "2e6e7ac06e35e7b1630f02609ee50de4a5f9f121aff6d2b4495077506b4ec1ed"
+    },
+    {
+     "index": 5,
+     "row": 3,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      3
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ y_{0} , ... , y_{n} : ( y_{0} , y_{1} ) ∈ (OPE_{1})^{OP} and ... and ( y_{n-1} , y_{n} ) ∈ (OPE_{n})^{OP} imply ( y_{0} , y_{n} ) ∈ (OPE)^{OP}",
+     "text_sha256": "9e2a40457340c5f0a7cfed39371fce3d77ff57bd4cf17e1e7ee5a5aee8528cbd",
+     "html": "<td> &forall; <i>y<sub>0</sub></i> , ... , <i>y<sub>n</sub></i>&nbsp;: ( <i>y<sub>0</sub></i> , <i>y<sub>1</sub></i> ) &isin; <i>(OPE<sub>1</sub>)<sup>OP</sup></i> and ... and ( <i>y<sub>n-1</sub></i> , <i>y<sub>n</sub></i> ) &isin; <i>(OPE<sub>n</sub>)<sup>OP</sup></i> imply ( <i>y<sub>0</sub></i> , <i>y<sub>n</sub></i> ) &isin; <i>(OPE)<sup>OP</sup></i>\n</td>",
+     "html_sha256": "6645fa3ab991d30208f320f7641f9e307a8d8812f114ef8ee8ae296ba0c6faf3"
+    },
+    {
+     "index": 6,
+     "row": 4,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      4
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "EquivalentObjectProperties( OPE_{1} ... OPE_{n} )",
+     "text_sha256": "535ea8de68940b8c991afb57b48e931dd856d1bed22c12b1198134a61ace6a0d",
+     "html": "<td class=\"name\"> EquivalentObjectProperties( OPE<sub>1</sub> ... OPE<sub>n</sub> )\n</td>",
+     "html_sha256": "2433f1e108cdb69a9288a38c170195d3cfc7851e6dd80331c090f78ccc917813"
+    },
+    {
+     "index": 7,
+     "row": 4,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      4
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(OPE_{j})^{OP} = (OPE_{k})^{OP} for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n",
+     "text_sha256": "4277bcdd0400c2580969816b3518f872c12746d9b216939d3bd8b0eefbd7bcd9",
+     "html": "<td> <i>(OPE<sub>j</sub>)<sup>OP</sup></i> = <i>(OPE<sub>k</sub>)<sup>OP</sup></i> for each 1 &le; <i>j</i> &le; <i>n</i> and each 1 &le; <i>k</i> &le; <i>n</i>\n</td>",
+     "html_sha256": "530964051995e6c5528d4d6f0688ec43ac6bdf9a037b8e6a4919d9c6b6e05c9e"
+    },
+    {
+     "index": 8,
+     "row": 5,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      5
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "DisjointObjectProperties( OPE_{1} ... OPE_{n} )",
+     "text_sha256": "5bc7195e780dd067460c1b2fdbd0d638edbe577377cbf7f8fb69bc993cfb405f",
+     "html": "<td class=\"name\"> DisjointObjectProperties( OPE<sub>1</sub> ... OPE<sub>n</sub> )\n</td>",
+     "html_sha256": "1bf42794da0e4bbf385a70304d5812f94bf5e1af5308a924074623f49bc10127"
+    },
+    {
+     "index": 9,
+     "row": 5,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      5
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(OPE_{j})^{OP} ∩ (OPE_{k})^{OP} = ∅ for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n such that j ≠ k",
+     "text_sha256": "68276c23b8868ef63f848d3ad27f46c0dc4d205e16b2c8f5b5ce63e1d1a45148",
+     "html": "<td> <i>(OPE<sub>j</sub>)<sup>OP</sup></i> &cap; <i>(OPE<sub>k</sub>)<sup>OP</sup></i> = &empty; for each 1 &le; <i>j</i> &le; <i>n</i> and each 1 &le; <i>k</i> &le; <i>n</i> such that <i>j</i> &ne; <i>k</i>\n</td>",
+     "html_sha256": "d1b1c7551f44b25d84d26af19cd606721b3ccd876b4845a412c576b3f0dd8e78"
+    },
+    {
+     "index": 10,
+     "row": 6,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      6
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectPropertyDomain( OPE CE )",
+     "text_sha256": "fe5ad0302af94fe9f9500fb220222ded8d5139d5bec616fc3a1c71bd76451c03",
+     "html": "<td class=\"name\"> ObjectPropertyDomain( OPE CE )\n</td>",
+     "html_sha256": "7786122179cf0c81b1a5b6d9e7192ae8484f0e28505ce2224660e40e4b82423b"
+    },
+    {
+     "index": 11,
+     "row": 6,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      6
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x , y : ( x , y ) ∈ (OPE)^{OP} implies x ∈ (CE)^{C}",
+     "text_sha256": "5a6decf0c04a3eaca3c73469cafcb9c5c601172ab81fd2a3b4fa2ebecf3f6f9e",
+     "html": "<td> &forall; <i>x</i> , <i>y</i>&nbsp;: ( <i>x</i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> implies <i>x</i> &isin; <i>(CE)<sup>C</sup></i>\n</td>",
+     "html_sha256": "3b55b47af014f4a84f55b6c080d7e8942e445390c626948ba324590a2bd4cef1"
+    },
+    {
+     "index": 12,
+     "row": 7,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      7
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectPropertyRange( OPE CE )",
+     "text_sha256": "845a46513763edc7ca7cdf2b75881e1240ac7c1d300cf4695d1dc3f5a965b39f",
+     "html": "<td class=\"name\"> ObjectPropertyRange( OPE CE )\n</td>",
+     "html_sha256": "d74d834f759ae1eaac81ff44e82ecda2703b5b5af2de3138a66632ba381a28d5"
+    },
+    {
+     "index": 13,
+     "row": 7,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      7
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x , y : ( x , y ) ∈ (OPE)^{OP} implies y ∈ (CE)^{C}",
+     "text_sha256": "240bf6ad0893b7ae77b8c26b64e628af1b6ea057cba75d3adcde03e2580239d0",
+     "html": "<td> &forall; <i>x</i> , <i>y</i>&nbsp;: ( <i>x</i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> implies <i>y</i> &isin; <i>(CE)<sup>C</sup></i>\n</td>",
+     "html_sha256": "1f183a2104d04461b9067a22ccf898a2235f5c41703aa68cde4948115b654d23"
+    },
+    {
+     "index": 14,
+     "row": 8,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      8
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "InverseObjectProperties( OPE_{1} OPE_{2} )",
+     "text_sha256": "b1d9d039a6d53bc682ea1f0bec7626175a0aecafa4c8707b0d5310257e7803b8",
+     "html": "<td class=\"name\"> InverseObjectProperties( OPE<sub>1</sub> OPE<sub>2</sub> )\n</td>",
+     "html_sha256": "0b612671049147296699b8c476c50c2905dda0a6ef81fcb1d924b33e3742e894"
+    },
+    {
+     "index": 15,
+     "row": 8,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      8
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(OPE_{1})^{OP} = { ( x , y ) | ( y , x ) ∈ (OPE_{2})^{OP} }",
+     "text_sha256": "2675ef8aa49b74a818c27315a7d9b1053cebd27f3b44c8389dec35e1ca980961",
+     "html": "<td> <i>(OPE<sub>1</sub>)<sup>OP</sup></i> = { ( <i>x</i> , <i>y</i> ) | ( <i>y</i> , <i>x</i> ) &isin; <i>(OPE<sub>2</sub>)<sup>OP</sup></i> }\n</td>",
+     "html_sha256": "79785b4e148f088d1c1eeeccb7f0b3b5357c1c8502100fad259b6c49150513c2"
+    },
+    {
+     "index": 16,
+     "row": 9,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      9
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "FunctionalObjectProperty( OPE )",
+     "text_sha256": "bf8eb892ea6974fbab1685189fe4d7f4828d9b700b6ce1db05ed37c577af5423",
+     "html": "<td class=\"name\"> FunctionalObjectProperty( OPE )\n</td>",
+     "html_sha256": "2386c2971298c8badc65bf1f66eec85553779c580e0bb3a453b3c3bc90446ce7"
+    },
+    {
+     "index": 17,
+     "row": 9,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      9
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x , y_{1} , y_{2} : ( x , y_{1} ) ∈ (OPE)^{OP} and ( x , y_{2} ) ∈ (OPE)^{OP} imply y_{1} = y_{2}",
+     "text_sha256": "71b4e4896caf34ece0bf17b5c622c731bb34b16638d587c67b31294666dfbc13",
+     "html": "<td> &forall; <i>x</i> , <i>y<sub>1</sub></i> , <i>y<sub>2</sub></i>&nbsp;: ( <i>x</i> , <i>y<sub>1</sub></i> ) &isin; <i>(OPE)<sup>OP</sup></i> and ( <i>x</i> , <i>y<sub>2</sub></i> ) &isin; <i>(OPE)<sup>OP</sup></i> imply <i>y<sub>1</sub></i> = <i>y<sub>2</sub></i>\n</td>",
+     "html_sha256": "7cfd92b057041fd69091063fbc5abc451b82bcd760b99fc87f9e3b44af738d9b"
+    },
+    {
+     "index": 18,
+     "row": 10,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      10
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "InverseFunctionalObjectProperty( OPE )",
+     "text_sha256": "28012f65ac8ec049a1e01de00f9b0046433b4f39cc6f180e8d8cd1da9ee2fd12",
+     "html": "<td class=\"name\"> InverseFunctionalObjectProperty( OPE )\n</td>",
+     "html_sha256": "021bdaacdec802fa66d2aedf15569523f7f13c42eea32c36d0326f7252bebc0d"
+    },
+    {
+     "index": 19,
+     "row": 10,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      10
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x_{1} , x_{2} , y : ( x_{1} , y ) ∈ (OPE)^{OP} and ( x_{2} , y ) ∈ (OPE)^{OP} imply x_{1} = x_{2}",
+     "text_sha256": "31e3cd4cd8ca7290584e933e9c98e6408c9106babde18751516adc94eee84e61",
+     "html": "<td> &forall; <i>x<sub>1</sub></i> , <i>x<sub>2</sub></i> , <i>y</i>&nbsp;: ( <i>x<sub>1</sub></i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> and ( <i>x<sub>2</sub></i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> imply <i>x<sub>1</sub></i> = <i>x<sub>2</sub></i>\n</td>",
+     "html_sha256": "7b3a8cca6df3ab8a457020045561fd969807c1de93e976a7ef531ab7aacb4553"
+    },
+    {
+     "index": 20,
+     "row": 11,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      11
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "ReflexiveObjectProperty( OPE )",
+     "text_sha256": "7dac8bbd803c4b2f72fc517efacb99e5fdb13f74dd7b4c9d056c7355bdecfdc5",
+     "html": "<td class=\"name\"> ReflexiveObjectProperty( OPE )\n</td>",
+     "html_sha256": "30b70eb7aa40be92a08f26ca6b4a04d14c65e018166631b85409ecea8fc644dc"
+    },
+    {
+     "index": 21,
+     "row": 11,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      11
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x : x ∈ Δ_{I} implies ( x , x ) ∈ (OPE)^{OP}",
+     "text_sha256": "41fc810c211e4b10119b72c8fe0cbca3831be49ddb5137d59c5ca36fc94f8ac9",
+     "html": "<td> &forall; <i>x</i>&nbsp;: <i>x</i> &isin; <i>&Delta;<sub>I</sub></i> implies ( <i>x</i> , <i>x</i> ) &isin; <i>(OPE)<sup>OP</sup></i>\n</td>",
+     "html_sha256": "f7f4c404e96b93dc45695a101f67aa0f864492947257364dc3bc36e45df49523"
+    },
+    {
+     "index": 22,
+     "row": 12,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      12
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "IrreflexiveObjectProperty( OPE )",
+     "text_sha256": "5960fa4b8d561a541022a49d62b01f34d7987818cba5ee54ea70d71f8616bdae",
+     "html": "<td class=\"name\"> IrreflexiveObjectProperty( OPE )\n</td>",
+     "html_sha256": "41ffe475731f3f82c263aa59504f1417212723303526106bd03cabdaeead0111"
+    },
+    {
+     "index": 23,
+     "row": 12,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      12
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x : x ∈ Δ_{I} implies ( x , x ) ∉ (OPE)^{OP}",
+     "text_sha256": "7c7ecf24e7db703fdc5740a1ac1d272c16adf48e9b5f9cfaded11a9c2237ff06",
+     "html": "<td> &forall; <i>x</i>&nbsp;: <i>x</i> &isin; <i>&Delta;<sub>I</sub></i> implies ( <i>x</i> , <i>x</i> ) &notin; <i>(OPE)<sup>OP</sup></i>\n</td>",
+     "html_sha256": "efb2781069a079060e9d45ed3cea2f9d4258d76ce57d80a7b35c42cb5b06f332"
+    },
+    {
+     "index": 24,
+     "row": 13,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      13
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "SymmetricObjectProperty( OPE )",
+     "text_sha256": "d4931cd619d60333324203a692d5346ffb7d36f9f011f18ffd955ac09c42d9fa",
+     "html": "<td class=\"name\"> SymmetricObjectProperty( OPE )\n</td>",
+     "html_sha256": "672bc8995aa9a9f35677214e722742cbaba5846fca757c7df05df0209ab18ee6"
+    },
+    {
+     "index": 25,
+     "row": 13,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      13
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x , y : ( x , y ) ∈ (OPE)^{OP} implies ( y , x ) ∈ (OPE)^{OP}",
+     "text_sha256": "fc1e35cbc1d24b6b43ed0f37c5d72d7ffc2e9391c1a40a8723e03c1bd39ab0c0",
+     "html": "<td> &forall; <i>x</i> , <i>y</i>&nbsp;: ( <i>x</i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> implies ( <i>y</i> , <i>x</i> ) &isin; <i>(OPE)<sup>OP</sup></i>\n</td>",
+     "html_sha256": "909192e19f284f58c588f0c2e092c4e47e7174851c37b5933edab261aaa98731"
+    },
+    {
+     "index": 26,
+     "row": 14,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      14
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "AsymmetricObjectProperty( OPE )",
+     "text_sha256": "ac5ee7f49ff2136d965de28468f8239b4886f6e4d281cde846c992db89460d55",
+     "html": "<td class=\"name\"> AsymmetricObjectProperty( OPE )\n</td>",
+     "html_sha256": "c3565a2feb1de7280e1e7c915922ebfa448b79707e29b5131b1ab76e93e9e374"
+    },
+    {
+     "index": 27,
+     "row": 14,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      14
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x , y : ( x , y ) ∈ (OPE)^{OP} implies ( y , x ) ∉ (OPE)^{OP}",
+     "text_sha256": "e98716549e44ef1a1f5d0bba92a4d70c106da6a7e3dd8c147a85bdb74b9ed269",
+     "html": "<td> &forall; <i>x</i> , <i>y</i>&nbsp;: ( <i>x</i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> implies ( <i>y</i> , <i>x</i> ) &notin; <i>(OPE)<sup>OP</sup></i>\n</td>",
+     "html_sha256": "203204d50dfc60b9b1eeade0073db7e43f49de77ed83868ec8429451e6753749"
+    },
+    {
+     "index": 28,
+     "row": 15,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      15
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "TransitiveObjectProperty( OPE )",
+     "text_sha256": "f8239164a4484572b865e0305cc7b4612507a5c0112982f6d7b9252f6985ecfc",
+     "html": "<td class=\"name\"> TransitiveObjectProperty( OPE )\n</td>",
+     "html_sha256": "73aee76070b0ba66bb496881044bb42e97a5ba291bc219846fe5f22e0f8dc19d"
+    },
+    {
+     "index": 29,
+     "row": 15,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      15
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x , y , z : ( x , y ) ∈ (OPE)^{OP} and ( y , z ) ∈ (OPE)^{OP} imply ( x , z ) ∈ (OPE)^{OP}",
+     "text_sha256": "9ad3fc42e572f4d11ddf4fea4fa4d9ad540ae1f6ee69538b5101a7e85e047a02",
+     "html": "<td> &forall; <i>x</i> , <i>y</i> , <i>z</i>&nbsp;: ( <i>x</i> , <i>y</i> ) &isin; <i>(OPE)<sup>OP</sup></i> and ( <i>y</i> , <i>z</i> ) &isin; <i>(OPE)<sup>OP</sup></i> imply ( <i>x</i> , <i>z</i> ) &isin; <i>(OPE)<sup>OP</sup></i>\n</td>",
+     "html_sha256": "ed130919dc0fc83248afb1ba325625e779299acff751d21aa5da30f06b1b853a"
+    }
+   ],
+   "units": [
+    {
+     "row": 2,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r2",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r2\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 2\nc1 [Axiom]: SubObjectPropertyOf( OPE_{1} OPE_{2} )\nc2 [Condition]: (OPE_{1})^{OP} ⊆ (OPE_{2})^{OP}",
+     "sha256": "8c6a1062a2d11bb95499e8a7f245df1b398a21d995d88a29fdfd3329b593055e",
+     "cells": [
+      2,
+      3
+     ]
+    },
+    {
+     "row": 3,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r3",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r3\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 3\nc1 [Axiom]: SubObjectPropertyOf( ObjectPropertyChain( OPE_{1} ... OPE_{n} ) OPE )\nc2 [Condition]: ∀ y_{0} , ... , y_{n} : ( y_{0} , y_{1} ) ∈ (OPE_{1})^{OP} and ... and ( y_{n-1} , y_{n} ) ∈ (OPE_{n})^{OP} imply ( y_{0} , y_{n} ) ∈ (OPE)^{OP}",
+     "sha256": "f7ea17529eee8dd0f31d4b8bea62db4f58bcd5a32dda43d57035c0085f743cd4",
+     "cells": [
+      4,
+      5
+     ]
+    },
+    {
+     "row": 4,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r4",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r4\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 4\nc1 [Axiom]: EquivalentObjectProperties( OPE_{1} ... OPE_{n} )\nc2 [Condition]: (OPE_{j})^{OP} = (OPE_{k})^{OP} for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n",
+     "sha256": "a239e79487d4085fbc6c2066464d932fbc668f23586cceef8f3f482e56f14816",
+     "cells": [
+      6,
+      7
+     ]
+    },
+    {
+     "row": 5,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r5",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r5\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 5\nc1 [Axiom]: DisjointObjectProperties( OPE_{1} ... OPE_{n} )\nc2 [Condition]: (OPE_{j})^{OP} ∩ (OPE_{k})^{OP} = ∅ for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n such that j ≠ k",
+     "sha256": "6348f54064683cac94f4df7465c4d55c3c9c039848bbeaa94a098266bb9e9ed0",
+     "cells": [
+      8,
+      9
+     ]
+    },
+    {
+     "row": 6,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r6",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r6\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 6\nc1 [Axiom]: ObjectPropertyDomain( OPE CE )\nc2 [Condition]: ∀ x , y : ( x , y ) ∈ (OPE)^{OP} implies x ∈ (CE)^{C}",
+     "sha256": "e455e8117629a4fbcaa4c7ec6d3af3342db8b75fbfc708fba39954693e0acd14",
+     "cells": [
+      10,
+      11
+     ]
+    },
+    {
+     "row": 7,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r7",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r7\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 7\nc1 [Axiom]: ObjectPropertyRange( OPE CE )\nc2 [Condition]: ∀ x , y : ( x , y ) ∈ (OPE)^{OP} implies y ∈ (CE)^{C}",
+     "sha256": "8abaae3573046490c3f220d2587a7c99138ff4f796f441fb71728bdd148dc2f6",
+     "cells": [
+      12,
+      13
+     ]
+    },
+    {
+     "row": 8,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r8",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r8\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 8\nc1 [Axiom]: InverseObjectProperties( OPE_{1} OPE_{2} )\nc2 [Condition]: (OPE_{1})^{OP} = { ( x , y ) | ( y , x ) ∈ (OPE_{2})^{OP} }",
+     "sha256": "b8b1c32c90043b25612c955d497057b8f0240790af08c42ad1422aef580a3fd0",
+     "cells": [
+      14,
+      15
+     ]
+    },
+    {
+     "row": 9,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r9",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r9\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 9\nc1 [Axiom]: FunctionalObjectProperty( OPE )\nc2 [Condition]: ∀ x , y_{1} , y_{2} : ( x , y_{1} ) ∈ (OPE)^{OP} and ( x , y_{2} ) ∈ (OPE)^{OP} imply y_{1} = y_{2}",
+     "sha256": "647c7c9f826b46117060265a883b26712e079281998c1751e761c5bfc3dedd34",
+     "cells": [
+      16,
+      17
+     ]
+    },
+    {
+     "row": 10,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r10",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r10\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 10\nc1 [Axiom]: InverseFunctionalObjectProperty( OPE )\nc2 [Condition]: ∀ x_{1} , x_{2} , y : ( x_{1} , y ) ∈ (OPE)^{OP} and ( x_{2} , y ) ∈ (OPE)^{OP} imply x_{1} = x_{2}",
+     "sha256": "b57539460979b531cf4a573d33aff534e7a0ac96686ea93629f833a077d78ed7",
+     "cells": [
+      18,
+      19
+     ]
+    },
+    {
+     "row": 11,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r11",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r11\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 11\nc1 [Axiom]: ReflexiveObjectProperty( OPE )\nc2 [Condition]: ∀ x : x ∈ Δ_{I} implies ( x , x ) ∈ (OPE)^{OP}",
+     "sha256": "d7499c76a7d6854f85624082abd71eb71b038b14817717b423ef9c60b865b70c",
+     "cells": [
+      20,
+      21
+     ]
+    },
+    {
+     "row": 12,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r12",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r12\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 12\nc1 [Axiom]: IrreflexiveObjectProperty( OPE )\nc2 [Condition]: ∀ x : x ∈ Δ_{I} implies ( x , x ) ∉ (OPE)^{OP}",
+     "sha256": "d57834b26c082c33301682ca3b2919adaf34ae1b1b8127d15b8e7ca69d6608b4",
+     "cells": [
+      22,
+      23
+     ]
+    },
+    {
+     "row": 13,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r13",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r13\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 13\nc1 [Axiom]: SymmetricObjectProperty( OPE )\nc2 [Condition]: ∀ x , y : ( x , y ) ∈ (OPE)^{OP} implies ( y , x ) ∈ (OPE)^{OP}",
+     "sha256": "acfa18a36d42f77d85aa154407529d794dac769b5642f883405890c5e943549d",
+     "cells": [
+      24,
+      25
+     ]
+    },
+    {
+     "row": 14,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r14",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r14\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 14\nc1 [Axiom]: AsymmetricObjectProperty( OPE )\nc2 [Condition]: ∀ x , y : ( x , y ) ∈ (OPE)^{OP} implies ( y , x ) ∉ (OPE)^{OP}",
+     "sha256": "593353c381fe8410d0cdf7bb102048dc0d9555df2a5a71e8bfbc479bd46bd6ae",
+     "cells": [
+      26,
+      27
+     ]
+    },
+    {
+     "row": 15,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t6_r15",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t6_r15\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 6. Satisfaction of Object Property Expression Axioms in an Interpretation\nrow: 15\nc1 [Axiom]: TransitiveObjectProperty( OPE )\nc2 [Condition]: ∀ x , y , z : ( x , y ) ∈ (OPE)^{OP} and ( y , z ) ∈ (OPE)^{OP} imply ( x , z ) ∈ (OPE)^{OP}",
+     "sha256": "ffb8a1b67f1939234dac18890afb73bdeb4da1e6deac359e7ab48f718e0b589f",
+     "cells": [
+      28,
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t7",
+   "number": "7",
+   "caption": "Table 7. Satisfaction of Data Property Expression Axioms in an Interpretation",
+   "ordinal": 6,
+   "struct": "T7",
+   "in_scope": true,
+   "informative": false,
+   "section": "2.3.3 Data Property Expression Axioms",
+   "anchor": null,
+   "html_sha256": "7b5a32b80d6216ceefbb32116b35bcb7eeb97426cecc1f4167de6882dc29cf37",
+   "rows": 7,
+   "width": 2,
+   "row_kinds": [
+    "header",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition"
+   ],
+   "cells": [
+    {
+     "index": 0,
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Axiom",
+     "text_sha256": "59d466820d86172a91f7865459a097c856e5195287c16f9b50864ff54603080f",
+     "html": "<th> Axiom\n</th>",
+     "html_sha256": "4ef2a93793e4c20a0a058edfd11fb5813a5ddbd1fff82d7cf71c62252d8a8377"
+    },
+    {
+     "index": 1,
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Condition",
+     "text_sha256": "39b36d38d6eb03c89206f3b7b74397e7a9d9abb081ad48e3f73dece59dab7ae4",
+     "html": "<th> Condition\n</th>",
+     "html_sha256": "01d2ad4bcf7499d0b5fef5164ed12e39de113795dc4c5f4c52d04ecd964b19d8"
+    },
+    {
+     "index": 2,
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "SubDataPropertyOf( DPE_{1} DPE_{2} )",
+     "text_sha256": "e7eadba44871e477b19a81cb048e81a3f43a4dfa58162d6162a79918ae4b3df1",
+     "html": "<td class=\"name\"> SubDataPropertyOf( DPE<sub>1</sub> DPE<sub>2</sub> )\n</td>",
+     "html_sha256": "ec28892b2b627eda65d90d8f09f79a301b0d6867d176777285f1e15a99530250"
+    },
+    {
+     "index": 3,
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(DPE_{1})^{DP} ⊆ (DPE_{2})^{DP}",
+     "text_sha256": "8703ab228d89223fdc6ff9e9773539eb0588c57716de5f37d831e0f863f21cdd",
+     "html": "<td> <i>(DPE<sub>1</sub>)<sup>DP</sup></i> &sube; <i>(DPE<sub>2</sub>)<sup>DP</sup></i>\n</td>",
+     "html_sha256": "c31ff57830b94a90e8ce51ee3dd7388b5ad859e99a0c5848d5087411e2023cec"
+    },
+    {
+     "index": 4,
+     "row": 3,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      3
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "EquivalentDataProperties( DPE_{1} ... DPE_{n} )",
+     "text_sha256": "453ecd1f5b6b2c0914cc38f10f9dd01b55afd16add55efdbbc398091af64eb06",
+     "html": "<td class=\"name\"> EquivalentDataProperties( DPE<sub>1</sub> ... DPE<sub>n</sub> )\n</td>",
+     "html_sha256": "4cd06f6e4481638b07e1d3642ef3142e1b4a3aaafe87bda7628b74d6b32f646f"
+    },
+    {
+     "index": 5,
+     "row": 3,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      3
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(DPE_{j})^{DP} = (DPE_{k})^{DP} for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n",
+     "text_sha256": "b654432b4a43ba8ea8c0f1eb90117b47abb74947d99bc4cc381af5f784a5860c",
+     "html": "<td> <i>(DPE<sub>j</sub>)<sup>DP</sup></i> = <i>(DPE<sub>k</sub>)<sup>DP</sup></i> for each 1 &le; <i>j</i> &le; <i>n</i> and each 1 &le; <i>k</i> &le; <i>n</i>\n</td>",
+     "html_sha256": "d2829c448abaeeb31326e1833a16e60237d8a3b4699cf950e696338a9e096dae"
+    },
+    {
+     "index": 6,
+     "row": 4,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      4
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "DisjointDataProperties( DPE_{1} ... DPE_{n} )",
+     "text_sha256": "5599822a70c06a60a3174516eb0d02daa363edf07a149d0dc732c3239999d787",
+     "html": "<td class=\"name\"> DisjointDataProperties( DPE<sub>1</sub> ... DPE<sub>n</sub> )\n</td>",
+     "html_sha256": "673098cddb83360892086652863b6ee01471d8ab6ff985ae7d9e132b35298764"
+    },
+    {
+     "index": 7,
+     "row": 4,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      4
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(DPE_{j})^{DP} ∩ (DPE_{k})^{DP} = ∅ for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n such that j ≠ k",
+     "text_sha256": "254467b0b772f5a4f3762b709c96da299073846448c5cd315a3686cba1363e8d",
+     "html": "<td> <i>(DPE<sub>j</sub>)<sup>DP</sup></i> &cap; <i>(DPE<sub>k</sub>)<sup>DP</sup></i> = &empty; for each 1 &le; <i>j</i> &le; <i>n</i> and each 1 &le; <i>k</i> &le; <i>n</i> such that <i>j</i> &ne; <i>k</i>\n</td>",
+     "html_sha256": "44ec64e19ba664c6f9407b1cde49e78dcafcb443ab297cbda048c988c799e69f"
+    },
+    {
+     "index": 8,
+     "row": 5,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      5
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "DataPropertyDomain( DPE CE )",
+     "text_sha256": "69aebca6de2e918b37e5d78b3b0d0d86800fff14ff4b86ce932d7364c7692ca9",
+     "html": "<td class=\"name\"> DataPropertyDomain( DPE CE )\n</td>",
+     "html_sha256": "ac5d0a6443d747771d1ea4bf68a1e23fc4465e679d108038ed6f8a811f79cd87"
+    },
+    {
+     "index": 9,
+     "row": 5,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      5
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x , y : ( x , y ) ∈ (DPE)^{DP} implies x ∈ (CE)^{C}",
+     "text_sha256": "097328313d4e47fa419570650b50f3346406b17efd4646ec989b5aedf5f31ca9",
+     "html": "<td> &forall; <i>x</i> , <i>y</i>&nbsp;: ( <i>x</i> , <i>y</i> ) &isin; <i>(DPE)<sup>DP</sup></i> implies <i>x</i> &isin; <i>(CE)<sup>C</sup></i>\n</td>",
+     "html_sha256": "e90b67840d285be2a2c66a4e3167b0ccf02209716e2de20ddf752e3ba64c9664"
+    },
+    {
+     "index": 10,
+     "row": 6,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      6
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "DataPropertyRange( DPE DR )",
+     "text_sha256": "cb2fb9f3f009385fb90ae8a4330b5963a17804581e4f4612ae6cd97bc6606779",
+     "html": "<td class=\"name\"> DataPropertyRange( DPE DR )\n</td>",
+     "html_sha256": "17a44c1db72bab96629a228e50e3be08518fc98521bc171c33bbe088a9b06f13"
+    },
+    {
+     "index": 11,
+     "row": 6,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      6
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x , y : ( x , y ) ∈ (DPE)^{DP} implies y ∈ (DR)^{DT}",
+     "text_sha256": "a50a91a93f0f0d3b51f5273014b245137d3125239dc06a57bcb4f3d5fabc7e0f",
+     "html": "<td> &forall; <i>x</i> , <i>y</i>&nbsp;: ( <i>x , </i>y ) &isin; <i>(DPE)<sup>DP</sup></i> implies <i>y</i> &isin; <i>(DR)<sup>DT</sup></i>\n</td>",
+     "html_sha256": "17aac17e73de1f6093020b998f7cf65d0c358ba04c3574c1d1039fde9e5a3dcc"
+    },
+    {
+     "index": 12,
+     "row": 7,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      7
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "FunctionalDataProperty( DPE )",
+     "text_sha256": "2037d5d78a4645cfedb1029231c89b390e80be2fef850ea3e467cee062bddf1d",
+     "html": "<td class=\"name\"> FunctionalDataProperty( DPE )\n</td>",
+     "html_sha256": "05c21d2252c3b81f1ce5f3bf8c87c1e5123dc661284f10f09cf4f01045a31c81"
+    },
+    {
+     "index": 13,
+     "row": 7,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      7
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x , y_{1} , y_{2} : ( x , y_{1} ) ∈ (DPE)^{DP} and ( x , y_{2} ) ∈ (DPE)^{DP} imply y_{1} = y_{2}",
+     "text_sha256": "dcc739241d9e8ab65dfd608081726ef811a1c2980cf1f28f195b1144dee5bfc5",
+     "html": "<td> &forall; <i>x</i> , <i>y<sub>1</sub></i> , <i>y<sub>2</sub></i>&nbsp;: ( <i>x</i> , <i>y<sub>1</sub></i> ) &isin; <i>(DPE)<sup>DP</sup></i> and ( <i>x</i> , <i>y<sub>2</sub></i> ) &isin; <i>(DPE)<sup>DP</sup></i> imply <i>y<sub>1</sub></i> = <i>y<sub>2</sub></i>\n</td>",
+     "html_sha256": "f6c74608ad51cae46c1d303d28d45d5b0860f9bdaee444f7750762d93941f5dd"
+    }
+   ],
+   "units": [
+    {
+     "row": 2,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t7_r2",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t7_r2\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 7. Satisfaction of Data Property Expression Axioms in an Interpretation\nrow: 2\nc1 [Axiom]: SubDataPropertyOf( DPE_{1} DPE_{2} )\nc2 [Condition]: (DPE_{1})^{DP} ⊆ (DPE_{2})^{DP}",
+     "sha256": "16e3b2316008c5337409f135e887c30c2bd01928708c864083794b568c6b0792",
+     "cells": [
+      2,
+      3
+     ]
+    },
+    {
+     "row": 3,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t7_r3",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t7_r3\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 7. Satisfaction of Data Property Expression Axioms in an Interpretation\nrow: 3\nc1 [Axiom]: EquivalentDataProperties( DPE_{1} ... DPE_{n} )\nc2 [Condition]: (DPE_{j})^{DP} = (DPE_{k})^{DP} for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n",
+     "sha256": "d562cb6bd8ba15fc57c0e533b124fe61ead9582b8f27d617b5f451f01fe05f82",
+     "cells": [
+      4,
+      5
+     ]
+    },
+    {
+     "row": 4,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t7_r4",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t7_r4\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 7. Satisfaction of Data Property Expression Axioms in an Interpretation\nrow: 4\nc1 [Axiom]: DisjointDataProperties( DPE_{1} ... DPE_{n} )\nc2 [Condition]: (DPE_{j})^{DP} ∩ (DPE_{k})^{DP} = ∅ for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n such that j ≠ k",
+     "sha256": "a4cbec83bd795a44332fc61a2bf228cb8b118d09beb77d85139f981c2dd8427f",
+     "cells": [
+      6,
+      7
+     ]
+    },
+    {
+     "row": 5,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t7_r5",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t7_r5\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 7. Satisfaction of Data Property Expression Axioms in an Interpretation\nrow: 5\nc1 [Axiom]: DataPropertyDomain( DPE CE )\nc2 [Condition]: ∀ x , y : ( x , y ) ∈ (DPE)^{DP} implies x ∈ (CE)^{C}",
+     "sha256": "3791f054b4b1587dd5e2dffb63215fb95439a9d7be5cc40395fa453f54cf367c",
+     "cells": [
+      8,
+      9
+     ]
+    },
+    {
+     "row": 6,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t7_r6",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t7_r6\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 7. Satisfaction of Data Property Expression Axioms in an Interpretation\nrow: 6\nc1 [Axiom]: DataPropertyRange( DPE DR )\nc2 [Condition]: ∀ x , y : ( x , y ) ∈ (DPE)^{DP} implies y ∈ (DR)^{DT}",
+     "sha256": "4112358e8217e06a19b76c2c9580bbf508599a6d0fd636ac8bb07f7941e32754",
+     "cells": [
+      10,
+      11
+     ]
+    },
+    {
+     "row": 7,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t7_r7",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t7_r7\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 7. Satisfaction of Data Property Expression Axioms in an Interpretation\nrow: 7\nc1 [Axiom]: FunctionalDataProperty( DPE )\nc2 [Condition]: ∀ x , y_{1} , y_{2} : ( x , y_{1} ) ∈ (DPE)^{DP} and ( x , y_{2} ) ∈ (DPE)^{DP} imply y_{1} = y_{2}",
+     "sha256": "599adec42181e7dacde6ac468ce8607109d29b1c7bef487fa7a91f63e8d6f3b3",
+     "cells": [
+      12,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t8",
+   "number": "8",
+   "caption": "Table 8. Satisfaction of Datatype Definitions in an Interpretation",
+   "ordinal": 7,
+   "struct": "T8",
+   "in_scope": true,
+   "informative": false,
+   "section": "2.3.4 Datatype Definitions",
+   "anchor": null,
+   "html_sha256": "03bc995f329c5e6b03c2078033f62b63a284e52613039bc5155abbbcd2f61100",
+   "rows": 2,
+   "width": 2,
+   "row_kinds": [
+    "header",
+    "condition"
+   ],
+   "cells": [
+    {
+     "index": 0,
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Axiom",
+     "text_sha256": "59d466820d86172a91f7865459a097c856e5195287c16f9b50864ff54603080f",
+     "html": "<th> Axiom\n</th>",
+     "html_sha256": "4ef2a93793e4c20a0a058edfd11fb5813a5ddbd1fff82d7cf71c62252d8a8377"
+    },
+    {
+     "index": 1,
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Condition",
+     "text_sha256": "39b36d38d6eb03c89206f3b7b74397e7a9d9abb081ad48e3f73dece59dab7ae4",
+     "html": "<th> Condition\n</th>",
+     "html_sha256": "01d2ad4bcf7499d0b5fef5164ed12e39de113795dc4c5f4c52d04ecd964b19d8"
+    },
+    {
+     "index": 2,
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "DatatypeDefinition( DT DR )",
+     "text_sha256": "055e8ce099874a53c81916da56c4b6e78e757baa23f8d6b52560f290eadb1fe2",
+     "html": "<td class=\"name\"> DatatypeDefinition( DT DR )\n</td>",
+     "html_sha256": "09ee376353d60a6764c636e2f721cc5c31eeb774558cdc50dc9cb74001d4e36c"
+    },
+    {
+     "index": 3,
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(DT)^{DT} = (DR)^{DT}",
+     "text_sha256": "19233b10c3628742adeafb5867beca16126acd7f86a5fb16ac2c32c82911f8f7",
+     "html": "<td style=\"text-align: left\"> <i>(DT)<sup>DT</sup></i> = <i>(DR)<sup>DT</sup></i>\n</td>",
+     "html_sha256": "72fe5f7f19359a1cef8a34ec6a4641b7fd76a02aa7d315543329207f07272019"
+    }
+   ],
+   "units": [
+    {
+     "row": 2,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t8_r2",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t8_r2\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 8. Satisfaction of Datatype Definitions in an Interpretation\nrow: 2\nc1 [Axiom]: DatatypeDefinition( DT DR )\nc2 [Condition]: (DT)^{DT} = (DR)^{DT}",
+     "sha256": "f6ae3b2d606003f7b25441041ca2cb941954f443537f843641e93f1889de2938",
+     "cells": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t9",
+   "number": "9",
+   "caption": "Table 9. Satisfaction of Keys in an Interpretation",
+   "ordinal": 8,
+   "struct": "T9",
+   "in_scope": true,
+   "informative": false,
+   "section": "2.3.5 Keys",
+   "anchor": null,
+   "html_sha256": "9ae037028acabaa8856a5ab9ea63f9873dd5bddc013e10036b4e11f56c505d8d",
+   "rows": 2,
+   "width": 2,
+   "row_kinds": [
+    "header",
+    "condition"
+   ],
+   "cells": [
+    {
+     "index": 0,
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Axiom",
+     "text_sha256": "59d466820d86172a91f7865459a097c856e5195287c16f9b50864ff54603080f",
+     "html": "<th> Axiom\n</th>",
+     "html_sha256": "4ef2a93793e4c20a0a058edfd11fb5813a5ddbd1fff82d7cf71c62252d8a8377"
+    },
+    {
+     "index": 1,
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Condition",
+     "text_sha256": "39b36d38d6eb03c89206f3b7b74397e7a9d9abb081ad48e3f73dece59dab7ae4",
+     "html": "<th> Condition\n</th>",
+     "html_sha256": "01d2ad4bcf7499d0b5fef5164ed12e39de113795dc4c5f4c52d04ecd964b19d8"
+    },
+    {
+     "index": 2,
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "HasKey( CE ( OPE_{1} ... OPE_{m} ) ( DPE_{1} ... DPE_{n} ) )",
+     "text_sha256": "766616faddc526cb8256f7047ee6f4f07e8e6b88f125cd83f1ea3fefca92b756",
+     "html": "<td class=\"name\"> HasKey( CE ( OPE<sub>1</sub> ... OPE<sub>m</sub> ) ( DPE<sub>1</sub> ... DPE<sub>n</sub> ) )\n</td>",
+     "html_sha256": "d94744a2493738fc64f6228f7c44f6034ec8f663648019bfc8fe3663793dbfb7"
+    },
+    {
+     "index": 3,
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "∀ x , y , z_{1} , ... , z_{m} , w_{1} , ... , w_{n} :\nif x ∈ (CE)^{C} and x ∈ NAMED and\ny ∈ (CE)^{C} and y ∈ NAMED and\n( x , z_{i} ) ∈ (OPE_{i})^{OP} and ( y , z_{i} ) ∈ (OPE_{i})^{OP} and z_{i} ∈ NAMED for each 1 ≤ i ≤ m and\n( x , w_{j} ) ∈ (DPE_{j})^{DP} and ( y , w_{j} ) ∈ (DPE_{j})^{DP} for each 1 ≤ j ≤ n\nthen x = y",
+     "text_sha256": "bcaa61da6afd8972a5a5aa264733fd099b4158c62d48821bdceafe4152eea7ce",
+     "html": "<td style=\"text-align: left\"> &forall; <i>x</i> , <i>y</i> , <i>z<sub>1</sub></i> , ... , <i>z<sub>m</sub></i> , <i>w<sub>1</sub></i> , ... , <i>w<sub>n</sub></i>&nbsp;:<br /> &nbsp;&nbsp;&nbsp; if <i>x</i> &isin; <i>(CE)<sup>C</sup></i> and <i>x</i> &isin; <i>NAMED</i> and<br /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i>y</i> &isin; <i>(CE)<sup>C</sup></i> and <i>y</i> &isin; <i>NAMED</i> and<br /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( <i>x</i> , <i>z<sub>i</sub></i> ) &isin; <i>(OPE<sub>i</sub>)<sup>OP</sup></i> and ( <i>y</i> , <i>z<sub>i</sub></i> ) &isin; <i>(OPE<sub>i</sub>)<sup>OP</sup></i> and <i>z<sub>i</sub></i> &isin; <i>NAMED</i> for each 1 &le; <i>i</i> &le; <i>m</i> and<br /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ( <i>x</i> , <i>w<sub>j</sub></i> ) &isin; <i>(DPE<sub>j</sub>)<sup>DP</sup></i> and ( <i>y</i> , <i>w<sub>j</sub></i> ) &isin; <i>(DPE<sub>j</sub>)<sup>DP</sup></i> for each 1 &le; <i>j</i> &le; <i>n</i><br /> &nbsp;&nbsp;&nbsp; then x = y\n</td>",
+     "html_sha256": "f16e4463b1c1d22e3a38569bfa749ad1c4aaa71ab6d74aff8426af3a76f19528"
+    }
+   ],
+   "units": [
+    {
+     "row": 2,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t9_r2",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t9_r2\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 9. Satisfaction of Keys in an Interpretation\nrow: 2\nc1 [Axiom]: HasKey( CE ( OPE_{1} ... OPE_{m} ) ( DPE_{1} ... DPE_{n} ) )\nc2 [Condition]: ∀ x , y , z_{1} , ... , z_{m} , w_{1} , ... , w_{n} :\n| if x ∈ (CE)^{C} and x ∈ NAMED and\n| y ∈ (CE)^{C} and y ∈ NAMED and\n| ( x , z_{i} ) ∈ (OPE_{i})^{OP} and ( y , z_{i} ) ∈ (OPE_{i})^{OP} and z_{i} ∈ NAMED for each 1 ≤ i ≤ m and\n| ( x , w_{j} ) ∈ (DPE_{j})^{DP} and ( y , w_{j} ) ∈ (DPE_{j})^{DP} for each 1 ≤ j ≤ n\n| then x = y",
+     "sha256": "84bacd907497d0f459ca07137873f1d9ec075b858cc7072240fbecd4ef1700b6",
+     "cells": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "key": "t10",
+   "number": "10",
+   "caption": "Table 10. Satisfaction of Assertions in an Interpretation",
+   "ordinal": 9,
+   "struct": "T10",
+   "in_scope": true,
+   "informative": false,
+   "section": "2.3.6 Assertions",
+   "anchor": null,
+   "html_sha256": "78728ec2503c27ac4e63e43937464a316163e66f73436be37892b17d3b77d47a",
+   "rows": 8,
+   "width": 2,
+   "row_kinds": [
+    "header",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition",
+    "condition"
+   ],
+   "cells": [
+    {
+     "index": 0,
+     "row": 1,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Axiom",
+     "text_sha256": "59d466820d86172a91f7865459a097c856e5195287c16f9b50864ff54603080f",
+     "html": "<th> Axiom\n</th>",
+     "html_sha256": "4ef2a93793e4c20a0a058edfd11fb5813a5ddbd1fff82d7cf71c62252d8a8377"
+    },
+    {
+     "index": 1,
+     "row": 1,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      1
+     ],
+     "tag": "th",
+     "role": "header",
+     "class": "",
+     "column_header": null,
+     "context": null,
+     "anchors": [],
+     "text": "Condition",
+     "text_sha256": "39b36d38d6eb03c89206f3b7b74397e7a9d9abb081ad48e3f73dece59dab7ae4",
+     "html": "<th> Condition\n</th>",
+     "html_sha256": "01d2ad4bcf7499d0b5fef5164ed12e39de113795dc4c5f4c52d04ecd964b19d8"
+    },
+    {
+     "index": 2,
+     "row": 2,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "SameIndividual( a_{1} ... a_{n} )",
+     "text_sha256": "4bcf2518e60878306cb0548c5a98913c4633409155030022d1f635f71030281e",
+     "html": "<td class=\"name\"> SameIndividual( a<sub>1</sub> ... a<sub>n</sub> )\n</td>",
+     "html_sha256": "014166e1ab456da0e4e6b19d4ffca4354efdf457c29f5deed8864443b725f445"
+    },
+    {
+     "index": 3,
+     "row": 2,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      2
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(a_{j})^{I} = (a_{k})^{I} for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n",
+     "text_sha256": "41971267de2a6d19b84cff3c0a46b5263b1bb377e992f95ecf1d8e9b96f30f95",
+     "html": "<td> <i>(a<sub>j</sub>)<sup>I</sup></i> = <i>(a<sub>k</sub>)<sup>I</sup></i> for each 1 &le; <i>j</i> &le; <i>n</i> and each 1 &le; <i>k</i> &le; <i>n</i>\n</td>",
+     "html_sha256": "95ba37aa75c60d94472d5efa12f921930de08b776216619e131e03cc5022eaa8"
+    },
+    {
+     "index": 4,
+     "row": 3,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      3
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "DifferentIndividuals( a_{1} ... a_{n} )",
+     "text_sha256": "e585e7f8bfc53eb993331f80113031e888590360653bc8cd52d97ae7c61b3d52",
+     "html": "<td class=\"name\"> DifferentIndividuals( a<sub>1</sub> ... a<sub>n</sub> )\n</td>",
+     "html_sha256": "983e1e295fc1e0429af3c7896f3c4fc22d5142c273578202560465fb7f7f1e81"
+    },
+    {
+     "index": 5,
+     "row": 3,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      3
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(a_{j})^{I} ≠ (a_{k})^{I} for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n such that j ≠ k",
+     "text_sha256": "fb22401d3742067840b527111eacefc73ebd15bec4d0175e63aa3d16ba111aa5",
+     "html": "<td> <i>(a<sub>j</sub>)<sup>I</sup></i> &ne; <i>(a<sub>k</sub>)<sup>I</sup></i> for each 1 &le; <i>j</i> &le; <i>n</i> and each 1 &le; <i>k</i> &le; <i>n</i> such that <i>j</i> &ne; <i>k</i>\n</td>",
+     "html_sha256": "b57fb35c5a82b12333fd56d66eccc400ef6afd519ba8236f397e44e1ed356f29"
+    },
+    {
+     "index": 6,
+     "row": 4,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      4
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "ClassAssertion( CE a )",
+     "text_sha256": "5862b4016d8d8c9020cf41a6487e4697bd1e0cd48cfeaf59201dd57c285df578",
+     "html": "<td class=\"name\"> ClassAssertion( CE a )\n</td>",
+     "html_sha256": "29fc29b1f5eebf1e323fc64cb45889ac469420debb893f01798d303fc01f8154"
+    },
+    {
+     "index": 7,
+     "row": 4,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      4
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "(a)^{I} ∈ (CE)^{C}",
+     "text_sha256": "7f573bd8a989e3ffcb1398707b8033d706ba771c74ea682f84fe9552a9395611",
+     "html": "<td> <i>(a)<sup>I</sup></i> &isin; <i>(CE)<sup>C</sup></i>\n</td>",
+     "html_sha256": "f937545f2daaa43c9ae983dcef1e2f37d77fc6ecd204b64d3314ec25ce8e736a"
+    },
+    {
+     "index": 8,
+     "row": 5,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      5
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "ObjectPropertyAssertion( OPE a_{1} a_{2} )",
+     "text_sha256": "33490b693c7d060d8f919265d053742436c78d02d40f9a97b1cd19293f3afdfe",
+     "html": "<td class=\"name\"> ObjectPropertyAssertion( OPE a<sub>1</sub> a<sub>2</sub> )\n</td>",
+     "html_sha256": "13bb1d3fe8f8c22caa795ebd89546557462a44ea9978f35d6f8b4cc9f4246557"
+    },
+    {
+     "index": 9,
+     "row": 5,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      5
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "( (a_{1})^{I} , (a_{2})^{I} ) ∈ (OPE)^{OP}",
+     "text_sha256": "1133c61b822fed0c49e31949024ee382efcd86b6ac7d0b8019979914b84a4253",
+     "html": "<td> ( <i>(a<sub>1</sub>)<sup>I</sup></i> , <i>(a<sub>2</sub>)<sup>I</sup></i> ) &isin; <i>(OPE)<sup>OP</sup></i>\n</td>",
+     "html_sha256": "2a0e6548e960d50fb4de1867e2a3a6024eea2945a5c0d0476b76eefeb52f1cf9"
+    },
+    {
+     "index": 10,
+     "row": 6,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      6
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "NegativeObjectPropertyAssertion( OPE a_{1} a_{2} )",
+     "text_sha256": "cea508fe562e6c85761f1f797a98291487ffeb80755a3b349c4171c79d365a47",
+     "html": "<td class=\"name\"> NegativeObjectPropertyAssertion( OPE a<sub>1</sub> a<sub>2</sub> )\n</td>",
+     "html_sha256": "cd7fee1a80d7c9987b99158aa2d45fbbba8ae9be84d7d681d5d437ae49290253"
+    },
+    {
+     "index": 11,
+     "row": 6,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      6
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "( (a_{1})^{I} , (a_{2})^{I} ) ∉ (OPE)^{OP}",
+     "text_sha256": "22014452c2ad7c43ae75b3eca51ab9dc6995257fe062d488ab61b76a45baa365",
+     "html": "<td> ( <i>(a<sub>1</sub>)<sup>I</sup></i> , <i>(a<sub>2</sub>)<sup>I</sup></i> ) &notin; <i>(OPE)<sup>OP</sup></i>\n</td>",
+     "html_sha256": "870e60007941cdf1cd52456a23e4dd06b0233650ded6b6a7fa926983298342f4"
+    },
+    {
+     "index": 12,
+     "row": 7,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      7
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "DataPropertyAssertion( DPE a lt )",
+     "text_sha256": "9abb3bc2a62eabc7e16566e389d96a71620caeb0d49f53df2c0bbd57152a30ad",
+     "html": "<td class=\"name\"> DataPropertyAssertion( DPE a lt )\n</td>",
+     "html_sha256": "75c6d86f77f29c9373ac133aa42a9792806e82e1d0736c03d3d9336f7bd458fb"
+    },
+    {
+     "index": 13,
+     "row": 7,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      7
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "( (a)^{I} , (lt)^{LT} ) ∈ (DPE)^{DP}",
+     "text_sha256": "f19757d50f8585e1317579f8a725e9fcc98bee1b571b089a69193810e0906e16",
+     "html": "<td> ( <i>(a)<sup>I</sup></i> , <i>(lt)<sup>LT</sup></i> ) &isin; <i>(DPE)<sup>DP</sup></i>\n</td>",
+     "html_sha256": "b7c2c379309f5cbfa5b112c233f1d7937200644ef90c72e4081c54476ad4f047"
+    },
+    {
+     "index": 14,
+     "row": 8,
+     "col": 1,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      8
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "name",
+     "column_header": "Axiom",
+     "context": null,
+     "anchors": [],
+     "text": "NegativeDataPropertyAssertion( DPE a lt )",
+     "text_sha256": "0fd2fa4904d197f29f51d23a6beb3d18c496e87650484666fa76900e46740b05",
+     "html": "<td class=\"name\"> NegativeDataPropertyAssertion( DPE a lt )\n</td>",
+     "html_sha256": "2c8b7699ce41f2cd7e89efd2d3325500e956b683d6e8e70edef18c8ef46447e8"
+    },
+    {
+     "index": 15,
+     "row": 8,
+     "col": 2,
+     "rowspan": 1,
+     "colspan": 1,
+     "covers_rows": [
+      8
+     ],
+     "tag": "td",
+     "role": "condition",
+     "class": "",
+     "column_header": "Condition",
+     "context": null,
+     "anchors": [],
+     "text": "( (a)^{I} , (lt)^{LT} ) ∉ (DPE)^{DP}",
+     "text_sha256": "0f0372beb3b0b9964e5a24136ffb9473d69abb1367cd2e15127d918485ec478d",
+     "html": "<td> ( <i>(a)<sup>I</sup></i> , <i>(lt)<sup>LT</sup></i> ) &notin; <i>(DPE)<sup>DP</sup></i>\n</td>",
+     "html_sha256": "a58bd7e0e13bee278fcc78908b109280c5b97763815fe662bcb57390c60cac2a"
+    }
+   ],
+   "units": [
+    {
+     "row": 2,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t10_r2",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t10_r2\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 10. Satisfaction of Assertions in an Interpretation\nrow: 2\nc1 [Axiom]: SameIndividual( a_{1} ... a_{n} )\nc2 [Condition]: (a_{j})^{I} = (a_{k})^{I} for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n",
+     "sha256": "1973bf38fba6caf8d69f021d7479e3841196f89856ebd84a792d1da089afab97",
+     "cells": [
+      2,
+      3
+     ]
+    },
+    {
+     "row": 3,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t10_r3",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t10_r3\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 10. Satisfaction of Assertions in an Interpretation\nrow: 3\nc1 [Axiom]: DifferentIndividuals( a_{1} ... a_{n} )\nc2 [Condition]: (a_{j})^{I} ≠ (a_{k})^{I} for each 1 ≤ j ≤ n and each 1 ≤ k ≤ n such that j ≠ k",
+     "sha256": "014639eaba52708170aca0f19d74fcce0318abcce631f31e4f763484f218cafb",
+     "cells": [
+      4,
+      5
+     ]
+    },
+    {
+     "row": 4,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t10_r4",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t10_r4\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 10. Satisfaction of Assertions in an Interpretation\nrow: 4\nc1 [Axiom]: ClassAssertion( CE a )\nc2 [Condition]: (a)^{I} ∈ (CE)^{C}",
+     "sha256": "90f7d559b7a1e5f16ef43e2a9781e84149270e628487a2b245ca4b64280a8bf7",
+     "cells": [
+      6,
+      7
+     ]
+    },
+    {
+     "row": 5,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t10_r5",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t10_r5\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 10. Satisfaction of Assertions in an Interpretation\nrow: 5\nc1 [Axiom]: ObjectPropertyAssertion( OPE a_{1} a_{2} )\nc2 [Condition]: ( (a_{1})^{I} , (a_{2})^{I} ) ∈ (OPE)^{OP}",
+     "sha256": "561d746b9b6ec6522dd368b08514da406e38673231f44e7b5ecd1388f6661a31",
+     "cells": [
+      8,
+      9
+     ]
+    },
+    {
+     "row": 6,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t10_r6",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t10_r6\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 10. Satisfaction of Assertions in an Interpretation\nrow: 6\nc1 [Axiom]: NegativeObjectPropertyAssertion( OPE a_{1} a_{2} )\nc2 [Condition]: ( (a_{1})^{I} , (a_{2})^{I} ) ∉ (OPE)^{OP}",
+     "sha256": "bb49de62a668d4fcbc8d5ae723e2c345deb8465bd3549931a3e743fd02477c14",
+     "cells": [
+      10,
+      11
+     ]
+    },
+    {
+     "row": 7,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t10_r7",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t10_r7\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 10. Satisfaction of Assertions in an Interpretation\nrow: 7\nc1 [Axiom]: DataPropertyAssertion( DPE a lt )\nc2 [Condition]: ( (a)^{I} , (lt)^{LT} ) ∈ (DPE)^{DP}",
+     "sha256": "6e8ef2857c6d936ad5f0295fc7f4cf7fff4551ec1525b66418a1f9e918e7160b",
+     "cells": [
+      12,
+      13
+     ]
+    },
+    {
+     "row": 8,
+     "context": null,
+     "line": null,
+     "cell_col": null,
+     "id": "t10_r8",
+     "anchor": null,
+     "_lines": null,
+     "text": "pin: ds t10_r8\nsource: https://www.w3.org/TR/owl2-direct-semantics/\ntable: Table 10. Satisfaction of Assertions in an Interpretation\nrow: 8\nc1 [Axiom]: NegativeDataPropertyAssertion( DPE a lt )\nc2 [Condition]: ( (a)^{I} , (lt)^{LT} ) ∉ (DPE)^{DP}",
+     "sha256": "3344ece150462364501f22271d79942a7804e117a54948f9ceffc234648476f9",
+     "cells": [
+      14,
+      15
+     ]
+    }
+   ]
+  }
+ ],
+ "nested_tables": 0,
+ "inner_tags": {
+  "br": 6,
+  "i": 391,
+  "sub": 161,
+  "sup": 130
+ }
+}

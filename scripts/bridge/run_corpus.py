@@ -256,9 +256,12 @@ def derived_queries(o1, cert, cap):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--oo", default=os.path.expanduser("~/projects/oo-bridge-build/target/release/open-ontologies"))
-    ap.add_argument("--tests", default=os.path.expanduser("~/projects/oo-bridge-build/w3c-tests/rl"))
-    ap.add_argument("--fixture", default=os.path.expanduser("~/projects/oo-bridge-build/oo/tests/fixtures/ofn/all_constructs.ofn"))
+    ap.add_argument("--oo", default=os.environ.get("OO_BIN") or shutil.which("open-ontologies") or "open-ontologies",
+                    help="open-ontologies v2.2.0 binary (default: $OO_BIN, then PATH)")
+    ap.add_argument("--tests", default=os.path.join(ROOT, "w3c", "owl2-tests", "rl"),
+                    help="the RL test extraction (w3c/owl2-tests/PROVENANCE.json)")
+    ap.add_argument("--fixture", default=os.path.join(HERE, "oo-fixture", "all_constructs.ofn"),
+                    help="OO v2.2.0 tests/fixtures/ofn/all_constructs.ofn")
     ap.add_argument("--repros", default=os.path.join(HERE, "repros"),
                     help="smallest repros of OO incompleteness: premise.ofn, kind.txt, conclusion.ofn")
     ap.add_argument("--profile", default="owl-rl", help="OO's rule table: owl-rl or owl-rl-ext")

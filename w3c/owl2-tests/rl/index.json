@@ -1,0 +1,1782 @@
+[
+  {
+    "id": "DisjointClasses-001",
+    "dir": "DisjointClasses-001",
+    "test_iri": "http://owl.semanticweb.org/id/DisjointClasses-2D001",
+    "wiki_page": "http://owl.semanticweb.org/page/DisjointClasses-2D001",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "RL"
+    ],
+    "profiles_excluded": [
+      "EL",
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates a binary disjoint classes axiom based on example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "DisjointClasses-001/premise.ofn",
+      "premise_rdfxml": "DisjointClasses-001/premise.rdf",
+      "conclusion_fs": "DisjointClasses-001/conclusion.ofn",
+      "conclusion_rdfxml": "DisjointClasses-001/conclusion.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "DisjointClasses-002",
+    "dir": "DisjointClasses-002",
+    "test_iri": "http://owl.semanticweb.org/id/DisjointClasses-2D002",
+    "wiki_page": "http://owl.semanticweb.org/page/DisjointClasses-2D002",
+    "types": [
+      "InconsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "InconsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates a binary disjoint classes axiom and class assertions causing an inconsistency based on example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "DisjointClasses-002/premise.ofn",
+      "premise_rdfxml": "DisjointClasses-002/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "DisjointClasses-003",
+    "dir": "DisjointClasses-003",
+    "test_iri": "http://owl.semanticweb.org/id/DisjointClasses-2D003",
+    "wiki_page": "http://owl.semanticweb.org/page/DisjointClasses-2D003",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "RL"
+    ],
+    "profiles_excluded": [
+      "EL",
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "A modification of test DisjointClasses-001 to demonstrate a ternary disjoint classes axiom.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "DisjointClasses-003/premise.ofn",
+      "premise_rdfxml": "DisjointClasses-003/premise.rdf",
+      "conclusion_fs": "DisjointClasses-003/conclusion.ofn",
+      "conclusion_rdfxml": "DisjointClasses-003/conclusion.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-different-individuals-2-annotation-ar",
+    "dir": "FS2RDF-different-individuals-2-annotation-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Ddifferent-2Dindividuals-2D2-2Dannotation-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Ddifferent-2Dindividuals-2D2-2Dannotation-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 2 argument DifferentIndividuals with annotation",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-different-individuals-2-annotation-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-different-individuals-2-annotation-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-different-individuals-2-ar",
+    "dir": "FS2RDF-different-individuals-2-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Ddifferent-2Dindividuals-2D2-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Ddifferent-2Dindividuals-2D2-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 2 argument DifferentIndividuals",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-different-individuals-2-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-different-individuals-2-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-different-individuals-3-annotation-ar",
+    "dir": "FS2RDF-different-individuals-3-annotation-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Ddifferent-2Dindividuals-2D3-2Dannotation-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Ddifferent-2Dindividuals-2D3-2Dannotation-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 3 argument DifferentIndividuals with annotation",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-different-individuals-3-annotation-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-different-individuals-3-annotation-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-different-individuals-3-ar",
+    "dir": "FS2RDF-different-individuals-3-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Ddifferent-2Dindividuals-2D3-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Ddifferent-2Dindividuals-2D3-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 3 argument DifferentIndividuals",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-different-individuals-3-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-different-individuals-3-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-disjoint-classes-2-annotation-ar",
+    "dir": "FS2RDF-disjoint-classes-2-annotation-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Ddisjoint-2Dclasses-2D2-2Dannotation-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Ddisjoint-2Dclasses-2D2-2Dannotation-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 2 argument DisjointClasses with annotation",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-disjoint-classes-2-annotation-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-disjoint-classes-2-annotation-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-disjoint-classes-2-ar",
+    "dir": "FS2RDF-disjoint-classes-2-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Ddisjoint-2Dclasses-2D2-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Ddisjoint-2Dclasses-2D2-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 2 argument DisjointClasses",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-disjoint-classes-2-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-disjoint-classes-2-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-disjoint-classes-3-annotation-ar",
+    "dir": "FS2RDF-disjoint-classes-3-annotation-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Ddisjoint-2Dclasses-2D3-2Dannotation-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Ddisjoint-2Dclasses-2D3-2Dannotation-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 3 argument DisjointClasses with annotation",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-disjoint-classes-3-annotation-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-disjoint-classes-3-annotation-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-disjoint-classes-3-ar",
+    "dir": "FS2RDF-disjoint-classes-3-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Ddisjoint-2Dclasses-2D3-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Ddisjoint-2Dclasses-2D3-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 3 argument DisjointClasses",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-disjoint-classes-3-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-disjoint-classes-3-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-domain-range-simple-ar",
+    "dir": "FS2RDF-domain-range-simple-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Ddomain-2Drange-2Dsimple-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Ddomain-2Drange-2Dsimple-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML for simple domain and range",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-domain-range-simple-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-domain-range-simple-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-equivalent-classes-2-annotation-ar",
+    "dir": "FS2RDF-equivalent-classes-2-annotation-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Dequivalent-2Dclasses-2D2-2Dannotation-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Dequivalent-2Dclasses-2D2-2Dannotation-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 2 argument EquivalentClasses with an annotation on the axiom",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-equivalent-classes-2-annotation-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-equivalent-classes-2-annotation-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-equivalent-classes-2-ar",
+    "dir": "FS2RDF-equivalent-classes-2-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Dequivalent-2Dclasses-2D2-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Dequivalent-2Dclasses-2D2-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 2 argument EquivalentClasses",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-equivalent-classes-2-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-equivalent-classes-2-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-equivalent-classes-3-annotation-ar",
+    "dir": "FS2RDF-equivalent-classes-3-annotation-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Dequivalent-2Dclasses-2D3-2Dannotation-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Dequivalent-2Dclasses-2D3-2Dannotation-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 3 argument EquivalentClasses with an annotation on the axiom",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-equivalent-classes-3-annotation-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-equivalent-classes-3-annotation-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-equivalent-classes-3-ar",
+    "dir": "FS2RDF-equivalent-classes-3-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Dequivalent-2Dclasses-2D3-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Dequivalent-2Dclasses-2D3-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 3 argument EquivalentClasses",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-equivalent-classes-3-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-equivalent-classes-3-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-no-builtin-prefixes-ar",
+    "dir": "FS2RDF-no-builtin-prefixes-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML checking that there aren't builtin prefixes for xsd, rdf, rdfs, owl",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-no-builtin-prefixes-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-no-builtin-prefixes-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-ontology-annotation-annotation-ar",
+    "dir": "FS2RDF-ontology-annotation-annotation-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Dontology-2Dannotation-2Dannotation-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Dontology-2Dannotation-2Dannotation-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology with annotation and annotation on that annotation",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-ontology-annotation-annotation-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-ontology-annotation-annotation-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-propertychain-2-annotated-ar",
+    "dir": "FS2RDF-propertychain-2-annotated-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Dpropertychain-2D2-2Dannotated-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Dpropertychain-2D2-2Dannotated-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of simple property chain that has an annotation",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-propertychain-2-annotated-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-propertychain-2-annotated-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-propertychain-2-ar",
+    "dir": "FS2RDF-propertychain-2-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Dpropertychain-2D2-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Dpropertychain-2D2-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of simple property chain",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-propertychain-2-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-propertychain-2-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-same-individual-2-annotation-ar",
+    "dir": "FS2RDF-same-individual-2-annotation-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Dsame-2Dindividual-2D2-2Dannotation-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Dsame-2Dindividual-2D2-2Dannotation-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "EL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 2 argument SameIndividual with annotation",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-same-individual-2-annotation-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-same-individual-2-annotation-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-same-individual-2-ar",
+    "dir": "FS2RDF-same-individual-2-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Dsame-2Dindividual-2D2-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Dsame-2Dindividual-2D2-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 2 argument SameIndividual",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-same-individual-2-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-same-individual-2-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "FS2RDF-same-individual-3-annotation-ar",
+    "dir": "FS2RDF-same-individual-3-annotation-ar",
+    "test_iri": "http://owl.semanticweb.org/id/FS2RDF-2Dsame-2Dindividual-2D3-2Dannotation-2Dar",
+    "wiki_page": "http://owl.semanticweb.org/page/FS2RDF-2Dsame-2Dindividual-2D3-2Dannotation-2Dar",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "EL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "none",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Functional syntax to RDFXML translation of ontology consisting of a 3 argument SameIndividual with annotation",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "FS2RDF-same-individual-3-annotation-ar/premise.ofn",
+      "premise_rdfxml": "FS2RDF-same-individual-3-annotation-ar/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-AnnotationAnnotations-001",
+    "dir": "New-Feature-AnnotationAnnotations-001",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DAnnotationAnnotations-2D001",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DAnnotationAnnotations-2D001",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates annotation of an annotation.  Adapted from an example in the Mapping to RDF Graphs document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-AnnotationAnnotations-001/premise.ofn",
+      "premise_rdfxml": "New-Feature-AnnotationAnnotations-001/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-AsymmetricProperty-001",
+    "dir": "New-Feature-AsymmetricProperty-001",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DAsymmetricProperty-2D001",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DAsymmetricProperty-2D001",
+    "types": [
+      "InconsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "InconsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "EL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates use of an asymmetric object property axiom to cause a trivial inconsistency based on the example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-AsymmetricProperty-001/premise.ofn",
+      "premise_rdfxml": "New-Feature-AsymmetricProperty-001/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-AxiomAnnotations-001",
+    "dir": "New-Feature-AxiomAnnotations-001",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DAxiomAnnotations-2D001",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DAxiomAnnotations-2D001",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates axiom annotation based on an example in the Mapping to RDF Graphs document.  The axiom being annotated here generates a main triple when mapped to RDF.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-AxiomAnnotations-001/premise.ofn",
+      "premise_rdfxml": "New-Feature-AxiomAnnotations-001/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-DisjointDataProperties-001",
+    "dir": "New-Feature-DisjointDataProperties-001",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DDisjointDataProperties-2D001",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DDisjointDataProperties-2D001",
+    "types": [
+      "InconsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "InconsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "EL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates use of a disjoint data properties axiom to create a trivial inconsistency based on the example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-DisjointDataProperties-001/premise.ofn",
+      "premise_rdfxml": "New-Feature-DisjointDataProperties-001/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-DisjointDataProperties-002",
+    "dir": "New-Feature-DisjointDataProperties-002",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DDisjointDataProperties-2D002",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DDisjointDataProperties-2D002",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "EL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates use of a ternary disjoint data properties axiom to infer different individuals.  Adapted from test New-Feature-DisjointDataProperties-001.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-DisjointDataProperties-002/premise.ofn",
+      "premise_rdfxml": "New-Feature-DisjointDataProperties-002/premise.rdf",
+      "conclusion_fs": "New-Feature-DisjointDataProperties-002/conclusion.ofn",
+      "conclusion_rdfxml": "New-Feature-DisjointDataProperties-002/conclusion.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-DisjointObjectProperties-001",
+    "dir": "New-Feature-DisjointObjectProperties-001",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DDisjointObjectProperties-2D001",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DDisjointObjectProperties-2D001",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "EL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates use of a disjoint object properties axiom to infer that two individuals are different based on the example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-DisjointObjectProperties-001/premise.ofn",
+      "premise_rdfxml": "New-Feature-DisjointObjectProperties-001/premise.rdf",
+      "conclusion_fs": "New-Feature-DisjointObjectProperties-001/conclusion.ofn",
+      "conclusion_rdfxml": "New-Feature-DisjointObjectProperties-001/conclusion.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-DisjointObjectProperties-002",
+    "dir": "New-Feature-DisjointObjectProperties-002",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DDisjointObjectProperties-2D002",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DDisjointObjectProperties-2D002",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "EL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "A modification of test New-Feature-DisjointObjectProperties-001 to demonstrate a ternary disjoint object properties axiom.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-DisjointObjectProperties-002/premise.ofn",
+      "premise_rdfxml": "New-Feature-DisjointObjectProperties-002/premise.rdf",
+      "conclusion_fs": "New-Feature-DisjointObjectProperties-002/conclusion.ofn",
+      "conclusion_rdfxml": "New-Feature-DisjointObjectProperties-002/conclusion.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-IrreflexiveProperty-001",
+    "dir": "New-Feature-IrreflexiveProperty-001",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DIrreflexiveProperty-2D001",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DIrreflexiveProperty-2D001",
+    "types": [
+      "InconsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "InconsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "RL"
+    ],
+    "profiles_excluded": [
+      "EL",
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates use of an irreflexive object property axiom to cause a trivial inconsistency based on the example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-IrreflexiveProperty-001/premise.ofn",
+      "premise_rdfxml": "New-Feature-IrreflexiveProperty-001/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-Keys-003",
+    "dir": "New-Feature-Keys-003",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DKeys-2D003",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DKeys-2D003",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates use of a \"localized\" key axiom to merge individuals based on an example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-Keys-003/premise.ofn",
+      "premise_rdfxml": "New-Feature-Keys-003/premise.rdf",
+      "conclusion_fs": "New-Feature-Keys-003/conclusion.ofn",
+      "conclusion_rdfxml": "New-Feature-Keys-003/conclusion.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-Keys-004",
+    "dir": "New-Feature-Keys-004",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DKeys-2D004",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DKeys-2D004",
+    "types": [
+      "ConsistencyTest",
+      "NegativeEntailmentTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest",
+      "NegativeEntailmentTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates that use of a \"localized\" key axiom only merges individuals that are instances of the given class expression.  Based on an example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-Keys-004/premise.ofn",
+      "premise_rdfxml": "New-Feature-Keys-004/premise.rdf",
+      "nonconclusion_fs": "New-Feature-Keys-004/nonconclusion.ofn",
+      "nonconclusion_rdfxml": "New-Feature-Keys-004/nonconclusion.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-Keys-005",
+    "dir": "New-Feature-Keys-005",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DKeys-2D005",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DKeys-2D005",
+    "types": [
+      "ConsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates that a key axiom does not make all properties used in it functional. Based on an example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-Keys-005/premise.ofn",
+      "premise_rdfxml": "New-Feature-Keys-005/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-Keys-006",
+    "dir": "New-Feature-Keys-006",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DKeys-2D006",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DKeys-2D006",
+    "types": [
+      "InconsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "InconsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates that a key axiom does not make all properties used in it functional, but these properties may be made functional with other axioms. Based on an example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-Keys-006/premise.ofn",
+      "premise_rdfxml": "New-Feature-Keys-006/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-NegativeDataPropertyAssertion-001",
+    "dir": "New-Feature-NegativeDataPropertyAssertion-001",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DNegativeDataPropertyAssertion-2D001",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DNegativeDataPropertyAssertion-2D001",
+    "types": [
+      "InconsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "InconsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates use of a negative data property assertion to create a trivial inconsistency based on an example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-NegativeDataPropertyAssertion-001/premise.ofn",
+      "premise_rdfxml": "New-Feature-NegativeDataPropertyAssertion-001/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-NegativeObjectPropertyAssertion-001",
+    "dir": "New-Feature-NegativeObjectPropertyAssertion-001",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DNegativeObjectPropertyAssertion-2D001",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DNegativeObjectPropertyAssertion-2D001",
+    "types": [
+      "InconsistencyTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "InconsistencyTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates use of a negative object property assertion to create a trivial inconsistency based on an example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-NegativeObjectPropertyAssertion-001/premise.ofn",
+      "premise_rdfxml": "New-Feature-NegativeObjectPropertyAssertion-001/premise.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-ObjectPropertyChain-001",
+    "dir": "New-Feature-ObjectPropertyChain-001",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DObjectPropertyChain-2D001",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DObjectPropertyChain-2D001",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "RL"
+    ],
+    "profiles_excluded": [
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates an object property chain in a subproperty axiom based on the example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-ObjectPropertyChain-001/premise.ofn",
+      "premise_rdfxml": "New-Feature-ObjectPropertyChain-001/premise.rdf",
+      "conclusion_fs": "New-Feature-ObjectPropertyChain-001/conclusion.ofn",
+      "conclusion_rdfxml": "New-Feature-ObjectPropertyChain-001/conclusion.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-ObjectQCR-002",
+    "dir": "New-Feature-ObjectQCR-002",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DObjectQCR-2D002",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DObjectQCR-2D002",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "RL"
+    ],
+    "profiles_excluded": [
+      "EL",
+      "QL"
+    ],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Demonstrates a qualified maximum cardinality object property restriction adapted from example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-ObjectQCR-002/premise.ofn",
+      "premise_rdfxml": "New-Feature-ObjectQCR-002/premise.rdf",
+      "conclusion_fs": "New-Feature-ObjectQCR-002/conclusion.ofn",
+      "conclusion_rdfxml": "New-Feature-ObjectQCR-002/conclusion.rdf"
+    },
+    "imports": []
+  },
+  {
+    "id": "New-Feature-ReflexiveProperty-001",
+    "dir": "New-Feature-ReflexiveProperty-001",
+    "test_iri": "http://owl.semanticweb.org/id/New-2DFeature-2DReflexiveProperty-2D001",
+    "wiki_page": "http://owl.semanticweb.org/page/New-2DFeature-2DReflexiveProperty-2D001",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest",
+      "ProfileIdentificationTest"
+    ],
+    "semantic_types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "semantics": [
+      "DIRECT",
+      "RDF-BASED"
+    ],
+    "semantics_not_applicable": [],
+    "profiles": [
+      "EL",
+      "QL",
+      "RL"
+    ],
+    "profiles_excluded": [],
+    "species": [
+      "DL",
+      "FULL"
+    ],
+    "species_excluded": [],
+    "status": "approved",
+    "normative_syntax": [
+      "FUNCTIONAL",
+      "RDFXML"
+    ],
+    "description": "Uses a reflexive object property axiom to infer a property value based on the example in the Structural Specification and Functional-Style Syntax document.",
+    "alternative_semantics_test": [],
+    "in_profile_RL_export": true,
+    "source_url": "https://www.w3.org/2009/11/owl-test/all.rdf",
+    "files": {
+      "premise_fs": "New-Feature-ReflexiveProperty-001/premise.ofn",
+      "premise_rdfxml": "New-Feature-ReflexiveProperty-001/premise.rdf",
+      "conclusion_fs": "New-Feature-ReflexiveProperty-001/conclusion.ofn",
+      "conclusion_rdfxml": "New-Feature-ReflexiveProperty-001/conclusion.rdf"
+    },
+    "imports": []
+  }
+]

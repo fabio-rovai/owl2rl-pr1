@@ -53,7 +53,7 @@ Xsd.lean gives a concrete datatype map, Dxsd. It contains xsd:integer, xsd:nonNe
 
 ## The full development
 
-The Direct Semantics tables and the rules are all fields in Lean. The docstring of each field is the exact cell text from w3c-pinned, and its check.py passes on both modules: 62 of 62 for Direct Semantics Tables 1 and 3 to 10, and 78 of 78 for Profiles Tables 4 to 9. The second gate makes sure that each rule field names the rule it states.
+The Direct Semantics tables and the rules are all fields in Lean. The docstring of each field is the exact cell text from the pinned W3C pages in `w3c/`, and `w3c/check.py` passes on both modules: 62 of 62 for Direct Semantics Tables 1 and 3 to 10, and 78 of 78 for Profiles Tables 4 to 9. The second gate makes sure that each rule field names the rule it states.
 
 We use one syntax for all of OWL 2. We carve out OWL 2 RL with three decidable sort checks for subclass, superclass and equivalence positions. The profile itself restricts where constructs can be used. The semantics and the mapping are defined once for the entire language, so separate RL types would mean three copies of each, which is not what we want.
 
@@ -402,15 +402,15 @@ The full development is listed above. The fragment:
 | `OwlRlPr1/Fragment/Pins.lean` | One axiom pin per fragment theorem |
 | `AxiomAudit.lean` | Walks every constant, module and pin of the library |
 | `PinGate.lean` | Each pinned rule field carries its table label and states its rule |
-| `scripts/gates.sh` | `lake clean`, `lake build`, and the two w3c-pinned checks |
+| `scripts/gates.sh` | `lake clean`, `lake build`, and the two `w3c/check.py` checks |
 
 ## Build and gates
 
 ```
 export PATH="$HOME/.elan/bin:$PATH"
 lake clean && lake build
-python3 ~/projects/w3c-pinned/check.py --doc ds --lean --module OwlRlPr1.Full.Pinned.DirectSemantics --project .
-python3 ~/projects/w3c-pinned/check.py --doc profiles --lean --module OwlRlPr1.Full.Pinned.Rules --project .
+python3 w3c/check.py --doc ds --lean --module OwlRlPr1.Full.Pinned.DirectSemantics --project .
+python3 w3c/check.py --doc profiles --lean --module OwlRlPr1.Full.Pinned.Rules --project .
 ```
 
 We have a lake build with three gates: the axiom pins, the audit and the rule-name gate. We broke each of them on purpose; the build failed every time, and then we reverted.

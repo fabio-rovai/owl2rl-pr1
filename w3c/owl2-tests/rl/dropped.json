@@ -1,0 +1,656 @@
+[
+  {
+    "id": "chain2trans1",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "functionality-clash",
+    "types": [
+      "InconsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "fs"
+      ]
+    }
+  },
+  {
+    "id": "New-Feature-ObjectPropertyChain-BJP-002",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "fs"
+      ],
+      "conclusion": [
+        "fs"
+      ]
+    }
+  },
+  {
+    "id": "New-Feature-ObjectPropertyChain-BJP-003",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "New-Feature-ObjectPropertyChain-BJP-004",
+    "types": [
+      "ConsistencyTest",
+      "NegativeEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "nonconclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "owl2-rl-anonymous-individual",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "owl2-rl-rules-fp-differentFrom",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "owl2-rl-rules-ifp-differentFrom",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "owl2-rl-valid-oneof",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "owl2-rl-valid-rightside-allvaluesfrom",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "Plus and Minus Zero are Distinct",
+    "types": [
+      "InconsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "fs"
+      ]
+    }
+  },
+  {
+    "id": "string-integer-clash",
+    "types": [
+      "InconsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "fs"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-AnnotationProperty-003",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-AnnotationProperty-004",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I4.6-003",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I4.6-004",
+    "types": [
+      "ConsistencyTest",
+      "NegativeEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "nonconclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I4.6-005",
+    "types": [
+      "ConsistencyTest",
+      "NegativeEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "nonconclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I4.6-005-Direct",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I5.26-001",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I5.26-002",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I5.26-005",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I5.26-010",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I5.5-005",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I5.8-006",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I5.8-007",
+    "types": [
+      "ConsistencyTest",
+      "NegativeEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "nonconclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I5.8-008",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I5.8-009",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-I5.8-011",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-Nothing-001",
+    "types": [
+      "InconsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-backwardCompatibleWith-002",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-description-logic-101",
+    "types": [
+      "InconsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-description-logic-103",
+    "types": [
+      "InconsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-description-logic-104",
+    "types": [
+      "InconsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-differentFrom-001",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-disjointWith-003",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-disjointWith-004",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-disjointWith-005",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-disjointWith-006",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-disjointWith-007",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-disjointWith-008",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-disjointWith-009",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-equivalentClass-002",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-equivalentClass-003",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-equivalentClass-008",
+    "types": [
+      "ConsistencyTest",
+      "NegativeEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "nonconclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-equivalentClass-008-Direct",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-equivalentProperty-002",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-equivalentProperty-003",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-imports-011",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-miscellaneous-303",
+    "types": [
+      "ConsistencyTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ]
+    }
+  },
+  {
+    "id": "WebOnt-sameAs-001",
+    "types": [
+      "ConsistencyTest",
+      "PositiveEntailmentTest"
+    ],
+    "available": {
+      "premise": [
+        "rdfxml"
+      ],
+      "conclusion": [
+        "rdfxml"
+      ]
+    }
+  }
+]
