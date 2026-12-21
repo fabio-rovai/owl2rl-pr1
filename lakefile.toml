@@ -16,3 +16,7 @@ name = "AxiomAudit"
 
 [[lean_lib]]
 name = "PinGate"
+
+[[lean_exe]]
+name = "pr1-cert"
+root = "Pr1Cert"
