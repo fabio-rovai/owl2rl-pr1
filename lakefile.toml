@@ -2,6 +2,12 @@ name = "owl2rl-pr1"
 version = "0.1.0"
 defaultTargets = ["OwlRlPr1", "AxiomAudit", "PinGate"]
 
+[[require]]
+name = "oocert"
+git = "https://github.com/fabio-rovai/open-ontologies"
+rev = "fa0a10f2f8bdbd0d1d1b0f8863907576abe2a24c"
+subDir = "lean"
+
 [[lean_lib]]
 name = "OwlRlPr1"
 
@@ -10,3 +16,7 @@ name = "AxiomAudit"
 
 [[lean_lib]]
 name = "PinGate"
+
+[[lean_exe]]
+name = "pr1-cert"
+root = "Pr1Cert"

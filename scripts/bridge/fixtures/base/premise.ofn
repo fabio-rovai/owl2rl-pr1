@@ -1,0 +1,13 @@
+Prefix(:=<http://example.org/>)
+Ontology(
+Declaration(Class(:A))
+Declaration(Class(:B))
+Declaration(Class(:C))
+Declaration(ObjectProperty(:r))
+Declaration(NamedIndividual(:a))
+Declaration(NamedIndividual(:b))
+SubClassOf(:A :B)
+SubClassOf(ObjectIntersectionOf(:A :B) :C)
+ClassAssertion(:A :a)
+ObjectPropertyAssertion(:r :a :b)
+)

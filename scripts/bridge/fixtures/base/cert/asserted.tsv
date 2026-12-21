@@ -1,0 +1,17 @@
+<http://example.org/a>	<http://example.org/r>	<http://example.org/b>
+<http://example.org/a>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://example.org/A>
+_:e827bcb807d63fecc3d38becc9e591a7	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	<http://example.org/C>
+_:e827bcb807d63fecc3d38becc9e591a7	<http://www.w3.org/2002/07/owl#intersectionOf>	_:a6cfa64c888400d4d7378b27eb7ed955
+_:a6cfa64c888400d4d7378b27eb7ed955	<http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>	_:a71aeceed5318115da341b17e8b87131
+_:a6cfa64c888400d4d7378b27eb7ed955	<http://www.w3.org/1999/02/22-rdf-syntax-ns#first>	<http://example.org/A>
+_:a71aeceed5318115da341b17e8b87131	<http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#nil>
+_:a71aeceed5318115da341b17e8b87131	<http://www.w3.org/1999/02/22-rdf-syntax-ns#first>	<http://example.org/B>
+_:e827bcb807d63fecc3d38becc9e591a7	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/2002/07/owl#Class>
+<http://example.org/A>	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	<http://example.org/B>
+<http://example.org/b>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/2002/07/owl#NamedIndividual>
+<http://example.org/a>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/2002/07/owl#NamedIndividual>
+<http://example.org/r>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/2002/07/owl#ObjectProperty>
+<http://example.org/C>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/2002/07/owl#Class>
+<http://example.org/B>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/2002/07/owl#Class>
+<http://example.org/A>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/2002/07/owl#Class>
+_:c77c11041ad886df5176cbec2bd3ebd7	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/2002/07/owl#Ontology>

@@ -1,0 +1,11 @@
+Prefix(:=<http://example.org/>)
+Ontology(
+Declaration(Class(:C))
+Declaration(ObjectProperty(:p))
+ClassAssertion(ObjectMaxCardinality(1 :p :C) :x)
+ObjectPropertyAssertion(:p :x :a)
+ObjectPropertyAssertion(:p :x :b)
+ClassAssertion(:C :a)
+ClassAssertion(:C :b)
+DifferentIndividuals(:a :b)
+)

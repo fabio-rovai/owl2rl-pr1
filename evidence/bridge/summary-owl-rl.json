@@ -1,0 +1,150 @@
+{
+ "agrees_with_w3c": 74,
+ "checks": 101,
+ "completed_by_saturation": 62,
+ "contradicts_w3c": 0,
+ "hypotheses_route": {
+  "O1Hyp": 72,
+  "PR1CorrectedHyp": 2
+ },
+ "oo_answer_vs_w3c": {
+  "ConsistencyTest:consistent": 66,
+  "InconsistencyTest:consistent": 2,
+  "InconsistencyTest:inconsistent": 12,
+  "NegativeEntailmentTest:not-entailed": 2,
+  "PositiveEntailmentTest:entailed": 10,
+  "PositiveEntailmentTest:not-entailed": 8
+ },
+ "oo_profile": "owl-rl",
+ "oo_runs": 81,
+ "oo_version": "open-ontologies v2.2.0 (fa0a10f2)",
+ "pr1_cert_commit": "ebe77cb",
+ "pr1_queries": {
+  "by_side": {
+   "oo-derived": {
+    "certified-entailed": 18
+   },
+   "oo-not-derived": {
+    "certified-not-entailed": 67,
+    "refused": 4
+   }
+  },
+  "check_total_ms": 2834.4,
+  "checks": 89,
+  "oo_said_no_closure_says_yes": 3,
+  "refusals_by_check": {
+   "hypothesis O1.InRL: RLGrammar": 1,
+   "noCheck (engine closure, completed)": 3
+  }
+ },
+ "refusals_by_check": {
+  "consCheck (engine closure, completed)": 2,
+  "hypothesis O1.InRL: RLGrammar": 4,
+  "hypothesis O1.InRL: Typing": 4,
+  "hypothesis O2.RepairedO2 (repairs (c) and (d))": 12,
+  "noCheck (engine closure, completed)": 4,
+  "structural: asserted graph = RDF(O1)": 1
+ },
+ "repros": {
+  "repro:cls-maxqc3": {
+   "detail": "a false-headed rule fires: [eq-diff1]",
+   "engine_failing_rules": [
+    "eq-ref",
+    "cls-thing",
+    "cls-nothing1",
+    "cls-maxqc3",
+    "scm-cls",
+    "scm-op",
+    "prp-ap",
+    "dt-type1"
+   ],
+   "expected": "certified-inconsistent",
+   "failed_check": "consCheck (engine closure, completed)",
+   "not_derived": null,
+   "oo_answer": "consistent",
+   "verdict": "refused"
+  },
+  "repro:prp-fp": {
+   "detail": "a false-headed rule fires: [eq-diff1]",
+   "engine_failing_rules": [
+    "eq-ref",
+    "prp-fp",
+    "cls-thing",
+    "cls-nothing1",
+    "scm-op",
+    "prp-ap",
+    "dt-type1"
+   ],
+   "expected": "certified-inconsistent",
+   "failed_check": "consCheck (engine closure, completed)",
+   "not_derived": null,
+   "oo_answer": "consistent",
+   "verdict": "refused"
+  },
+  "repro:prp-key": {
+   "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
+   "engine_failing_rules": [
+    "eq-ref",
+    "cls-thing",
+    "cls-nothing1",
+    "scm-cls",
+    "scm-op",
+    "prp-ap",
+    "dt-type1",
+    "prp-key"
+   ],
+   "expected": "certified-entailed",
+   "failed_check": "noCheck (engine closure, completed)",
+   "not_derived": [
+    "<http://example.org/a> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/b> ."
+   ],
+   "oo_answer": "not-entailed",
+   "verdict": "refused"
+  },
+  "repro:prp-spo2": {
+   "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
+   "engine_failing_rules": [
+    "eq-ref",
+    "cls-thing",
+    "cls-nothing1",
+    "scm-op",
+    "prp-ap",
+    "dt-type1",
+    "prp-spo2"
+   ],
+   "expected": "certified-entailed",
+   "failed_check": "noCheck (engine closure, completed)",
+   "not_derived": [
+    "<http://example.org/a> <http://example.org/t> <http://example.org/c> ."
+   ],
+   "oo_answer": "not-entailed",
+   "verdict": "refused"
+  }
+ },
+ "tests": 41,
+ "timing_ms": {
+  "check_max": 65.3,
+  "check_total": 3292.9,
+  "oo_total": 1248.2
+ },
+ "verdicts": {
+  "certified-consistent": 60,
+  "certified-inconsistent": 12,
+  "certified-not-entailed": 2,
+  "refused": 27
+ },
+ "verdicts_by_source": {
+  "oo-ofn-reader": {
+   "certified-consistent": 30,
+   "certified-inconsistent": 6,
+   "certified-not-entailed": 1,
+   "refused": 14
+  },
+  "w3c-rdfxml": {
+   "certified-consistent": 30,
+   "certified-inconsistent": 6,
+   "certified-not-entailed": 1,
+   "refused": 13
+  }
+ }
+}
