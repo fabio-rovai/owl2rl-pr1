@@ -510,6 +510,26 @@ xsd:integer ) }) on the semantics of this development. -/
 theorem ds1_false_nonempty : ¬ DEntails Dbar O1e O2e ∧ DEntails D9 O1e O2e :=
   ⟨not_dentails_Dbar, DEntails.of_inconsistent O1e_inconsistent9 _⟩
 
+/-- DS1's extension hypotheses for D = `D0` and D' = `D8`: NDT of `D0` is
+empty, so they hold vacuously, in the shape of `D9_extends_Dbar`. -/
+theorem D8_extends_D0 :
+    ∃ e : D0.Val → D8.Val, Function.Injective e ∧
+      (∀ DT, D0.ndt DT = true → D8.ndt DT = true) ∧
+      ∀ DT, D0.ndt DT = true →
+        (∀ v, D0.vs DT v ↔ D8.vs DT (e v)) ∧ (∀ w, D8.vs DT w → ∃ v, w = e v) ∧
+        (∀ LV, (D0.ls DT LV).map e = D8.ls DT LV) ∧ ∀ F v, D0.nfs DT F v = D8.nfs DT F (e v) :=
+  ⟨fun v => (show Empty from v).elim, fun v => (show Empty from v).elim,
+   fun DT h => absurd h (by simp [D0]), fun DT h => absurd h (by simp [D0])⟩
+
+/-- DS1's hypothesis on the datatypes the two ontologies mention: each is
+rdfs:Literal, defined in the respective ontology, or in NDT; here for every
+datatype map, since O1e mentions only `:foo`, which it defines, and
+rdfs:Literal, and O2e mentions none. -/
+theorem ds1_mentioned :
+    (∀ DT ∈ O1e.datatypes, DT = V.rdfsLiteral ∨ DT ∈ O1e.definedDatatypes) ∧
+    O2e.datatypes = [] := by
+  decide
+
 /-! ## The same witness and the guarded variant of repair (a)
 
 O1e has no individuals, so it meets `PR1RepairedGuardedHyp` too, and

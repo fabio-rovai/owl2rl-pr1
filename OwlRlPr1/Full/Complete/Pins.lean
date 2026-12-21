@@ -1469,3 +1469,11 @@ other two pin files.
 /-- info: 'OwlRlPr1.Full.Complete.rdf_mem_of_axiom' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.rdf_mem_of_axiom
+
+/-- info: 'OwlRlPr1.Full.Complete.D8_extends_D0' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.D8_extends_D0
+
+/-- info: 'OwlRlPr1.Full.Complete.ds1_mentioned' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.ds1_mentioned
