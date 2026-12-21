@@ -602,7 +602,8 @@ theorem list_choice {α β : Type} (P : α → β → Prop) :
     | zero => exact hb
     | succ i => exact hbs i (by simpa using hi) (by simpa using hi')
 
-theorem sat_hasKey {CE : ClassExpr} {ops : List OPE} {dps : List IRI} {k : Nat}
+theorem sat_hasKey (h19 : ∀ n, 1 ≤ n → (Rules.prpKey n).Holds K.M) {CE : ClassExpr}
+    {ops : List OPE} {dps : List IRI} {k : Nat}
     (h : K.AxOK (.hasKey CE ops dps) k) : K.J.sat (.hasKey CE ops dps) := by
   have hrl := h.rl; have hwf := h.wf; have hG := h.holds
   simp only [Axiom.isRL] at hrl
@@ -653,7 +654,7 @@ theorem sat_hasKey {CE : ClassExpr} {ops : List OPE} {dps : List IRI} {k : Nat}
         obtain ⟨w, hw₁, hw₂⟩ := hdps P hP
         obtain ⟨lt, v, rfl, hL, hv, hlt⟩ := K.dp_cases (hgd P hP) hw₁
         exact ⟨.lit lt, hlt, (K.dp_lit_iff (hgd P hP) hL hv m).1 hw₂⟩)
-  refine K.q_eq.2 (Or.inr (prpKey_ap K.t5 (zs := zs.map K.val) (by simp [hzl]) hk hL hxT hyT ?_))
+  refine K.q_eq.2 (Or.inr (prpKey_ap h19 (zs := zs.map K.val) (by simp [hzl]) hk hL hxT hyT ?_))
   intro i hi
   simp only [List.getElem_map]
   have hi' : i < (mapIdx OPE.toRDF [0, k] 0 ops ++ dps.map (fun P => (Node.iri P, ([] : Graph)))).length := by
@@ -721,7 +722,8 @@ theorem sat_subObjectPropertyChainOf {ch : List OPE} {P : OPE} {k : Nat}
 /-! ## All axioms -/
 
 theorem sat_axiom {ax : Axiom} {k : Nat} (h : K.AxOK ax k)
-    (hdd : ∀ DT DR, ax = .datatypeDefinition DT DR → K.J.sat ax) : K.J.sat ax := by
+    (hdd : ∀ DT DR, ax = .datatypeDefinition DT DR → K.J.sat ax)
+    (hhk : ∀ CE ops dps, ax = .hasKey CE ops dps → K.J.sat ax) : K.J.sat ax := by
   cases ax with
   | declaration _ => trivial
   | subClassOf => exact K.sat_subClassOf h
@@ -749,7 +751,7 @@ theorem sat_axiom {ax : Axiom} {k : Nat} (h : K.AxOK ax k)
   | dataPropertyRange => exact K.sat_dataPropertyRange h
   | functionalDataProperty => exact K.sat_functionalDataProperty h
   | datatypeDefinition DT DR => exact hdd DT DR rfl
-  | hasKey => exact K.sat_hasKey h
+  | hasKey CE ops dps => exact hhk CE ops dps rfl
   | sameIndividual => exact K.sat_sameIndividual h
   | differentIndividuals => exact K.sat_differentIndividuals h
   | classAssertion => exact K.sat_classAssertion h
