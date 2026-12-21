@@ -18,7 +18,7 @@
  "oo_profile": "owl-rl-ext",
  "oo_runs": 81,
  "oo_version": "open-ontologies v2.2.0 (fa0a10f2)",
- "pr1_cert_commit": "ebe77cb",
+ "pr1_cert_commit": "202c3e2",
  "pr1_queries": {
   "by_side": {
    "oo-derived": {
@@ -29,7 +29,7 @@
     "refused": 4
    }
   },
-  "check_total_ms": 2949.4,
+  "check_total_ms": 2259.4,
   "checks": 89,
   "oo_said_no_closure_says_yes": 3,
   "refusals_by_check": {
@@ -123,9 +123,9 @@
  },
  "tests": 41,
  "timing_ms": {
-  "check_max": 65.0,
-  "check_total": 3365.8,
-  "oo_total": 1223.3
+  "check_max": 28.8,
+  "check_total": 2535.0,
+  "oo_total": 961.0
  },
  "verdicts": {
   "certified-consistent": 60,

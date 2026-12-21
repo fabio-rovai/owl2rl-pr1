@@ -3,7 +3,7 @@
   {
    "added_by_saturation": 113,
    "asserted": 5,
-   "check_wall_ms": 31.4,
+   "check_wall_ms": 23.5,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 118,
    "derivations": 0,
@@ -28,17 +28,17 @@
    "test": "DisjointClasses-001",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
+    "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "verdict_ms": 1
    },
-   "total_ms": 3,
+   "total_ms": 1,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 126,
    "asserted": 13,
-   "check_wall_ms": 32.9,
+   "check_wall_ms": 25.6,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 139,
    "derivations": 0,
@@ -63,9 +63,9 @@
    "test": "DisjointClasses-003",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 0,
+    "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
    "total_ms": 3,
    "verdict": "certified-not-entailed"
@@ -73,7 +73,7 @@
   {
    "added_by_saturation": 126,
    "asserted": 13,
-   "check_wall_ms": 30.8,
+   "check_wall_ms": 25.8,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 139,
    "derivations": 0,
@@ -98,17 +98,17 @@
    "test": "DisjointClasses-003",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
+    "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
     "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 114,
    "asserted": 7,
-   "check_wall_ms": 35.4,
+   "check_wall_ms": 25.0,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 121,
    "derivations": 0,
@@ -134,15 +134,15 @@
    "timings": {
     "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 103,
    "asserted": 2,
-   "check_wall_ms": 31.7,
+   "check_wall_ms": 24.6,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 105,
    "derivations": 0,
@@ -168,6 +168,40 @@
    "timings": {
     "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
+    "verdict_ms": 1
+   },
+   "total_ms": 1,
+   "verdict": "certified-not-entailed"
+  },
+  {
+   "added_by_saturation": 118,
+   "asserted": 10,
+   "check_wall_ms": 25.5,
+   "closure": "engine closure completed by untrusted saturation",
+   "closure_size": 128,
+   "derivations": 0,
+   "engine_failing_rules": [
+    "eq-ref",
+    "cls-thing",
+    "cls-nothing1",
+    "prp-ap",
+    "dt-type1"
+   ],
+   "engine_incomplete": "not closed under eq-ref: missing _:xOwlRlPr1.Full.BNode.gen [0] <http://www.w3.org/2002/07/owl#sameAs> _:xOwlRlPr1.Full.BNode.gen [0] .",
+   "expected": null,
+   "form": "SameIndividual",
+   "hypotheses": "PR1CorrectedHyp",
+   "kind": "PR1Query",
+   "oo_answer": "not-entailed",
+   "query": "SameIndividual(<http://example.org/a> <http://example.org/b>)",
+   "rdf_o1": 10,
+   "rdf_o2": 2,
+   "side": "oo-not-derived",
+   "test": "FS2RDF-different-individuals-3-annotation-ar",
+   "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
+   "timings": {
+    "parse_ms": 0,
+    "structural_and_hypotheses_ms": 0,
     "verdict_ms": 2
    },
    "total_ms": 2,
@@ -176,41 +210,7 @@
   {
    "added_by_saturation": 118,
    "asserted": 10,
-   "check_wall_ms": 31.4,
-   "closure": "engine closure completed by untrusted saturation",
-   "closure_size": 128,
-   "derivations": 0,
-   "engine_failing_rules": [
-    "eq-ref",
-    "cls-thing",
-    "cls-nothing1",
-    "prp-ap",
-    "dt-type1"
-   ],
-   "engine_incomplete": "not closed under eq-ref: missing _:xOwlRlPr1.Full.BNode.gen [0] <http://www.w3.org/2002/07/owl#sameAs> _:xOwlRlPr1.Full.BNode.gen [0] .",
-   "expected": null,
-   "form": "SameIndividual",
-   "hypotheses": "PR1CorrectedHyp",
-   "kind": "PR1Query",
-   "oo_answer": "not-entailed",
-   "query": "SameIndividual(<http://example.org/a> <http://example.org/b>)",
-   "rdf_o1": 10,
-   "rdf_o2": 2,
-   "side": "oo-not-derived",
-   "test": "FS2RDF-different-individuals-3-annotation-ar",
-   "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
-   "timings": {
-    "parse_ms": 0,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
-   },
-   "total_ms": 3,
-   "verdict": "certified-not-entailed"
-  },
-  {
-   "added_by_saturation": 118,
-   "asserted": 10,
-   "check_wall_ms": 31.7,
+   "check_wall_ms": 25.5,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 128,
    "derivations": 0,
@@ -238,13 +238,13 @@
     "structural_and_hypotheses_ms": 0,
     "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 118,
    "asserted": 10,
-   "check_wall_ms": 31.4,
+   "check_wall_ms": 26.6,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 128,
    "derivations": 0,
@@ -270,15 +270,15 @@
    "timings": {
     "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 112,
    "asserted": 9,
-   "check_wall_ms": 45.6,
+   "check_wall_ms": 25.6,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 121,
    "derivations": 0,
@@ -304,15 +304,15 @@
    "timings": {
     "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 4
+    "verdict_ms": 2
    },
-   "total_ms": 5,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 112,
    "asserted": 9,
-   "check_wall_ms": 33.3,
+   "check_wall_ms": 25.3,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 121,
    "derivations": 0,
@@ -338,7 +338,7 @@
    "timings": {
     "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
    "total_ms": 3,
    "verdict": "certified-not-entailed"
@@ -346,7 +346,7 @@
   {
    "added_by_saturation": 112,
    "asserted": 9,
-   "check_wall_ms": 34.5,
+   "check_wall_ms": 25.3,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 121,
    "derivations": 0,
@@ -370,16 +370,16 @@
    "test": "FS2RDF-different-individuals-3-ar",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 0,
-    "structural_and_hypotheses_ms": 1,
+    "parse_ms": 1,
+    "structural_and_hypotheses_ms": 0,
     "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "asserted": 5,
-   "check_wall_ms": 28.4,
+   "check_wall_ms": 23.8,
    "derivations": 16,
    "expected": null,
    "form": "SameIndividual",
@@ -387,121 +387,6 @@
    "kind": "PR1Query",
    "oo_answer": "entailed",
    "query": "SameIndividual(<http://example.org/a> <http://example.org/c>)",
-   "rdf_o1": 5,
-   "rdf_o2": 2,
-   "side": "oo-derived",
-   "test": "FS2RDF-no-builtin-prefixes-ar",
-   "theorem": "OwlRlPr1.Bridge.entailed_tab",
-   "timings": {
-    "parse_ms": 0,
-    "structural_and_hypotheses_ms": 1,
-    "verdict_ms": 0
-   },
-   "total_ms": 1,
-   "verdict": "certified-entailed"
-  },
-  {
-   "asserted": 5,
-   "check_wall_ms": 29.1,
-   "derivations": 16,
-   "expected": null,
-   "form": "SameIndividual",
-   "hypotheses": "PR1CorrectedHyp",
-   "kind": "PR1Query",
-   "oo_answer": "entailed",
-   "query": "SameIndividual(<http://example.org/a> <http://example.org/d>)",
-   "rdf_o1": 5,
-   "rdf_o2": 2,
-   "side": "oo-derived",
-   "test": "FS2RDF-no-builtin-prefixes-ar",
-   "theorem": "OwlRlPr1.Bridge.entailed_tab",
-   "timings": {
-    "parse_ms": 0,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 1
-   },
-   "total_ms": 1,
-   "verdict": "certified-entailed"
-  },
-  {
-   "asserted": 5,
-   "check_wall_ms": 28.2,
-   "derivations": 16,
-   "expected": null,
-   "form": "SameIndividual",
-   "hypotheses": "PR1CorrectedHyp",
-   "kind": "PR1Query",
-   "oo_answer": "entailed",
-   "query": "SameIndividual(<http://example.org/a> <http://example.org/e>)",
-   "rdf_o1": 5,
-   "rdf_o2": 2,
-   "side": "oo-derived",
-   "test": "FS2RDF-no-builtin-prefixes-ar",
-   "theorem": "OwlRlPr1.Bridge.entailed_tab",
-   "timings": {
-    "parse_ms": 0,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 1
-   },
-   "total_ms": 1,
-   "verdict": "certified-entailed"
-  },
-  {
-   "asserted": 5,
-   "check_wall_ms": 28.3,
-   "derivations": 16,
-   "expected": null,
-   "form": "SameIndividual",
-   "hypotheses": "PR1CorrectedHyp",
-   "kind": "PR1Query",
-   "oo_answer": "entailed",
-   "query": "SameIndividual(<http://example.org/b> <http://example.org/a>)",
-   "rdf_o1": 5,
-   "rdf_o2": 2,
-   "side": "oo-derived",
-   "test": "FS2RDF-no-builtin-prefixes-ar",
-   "theorem": "OwlRlPr1.Bridge.entailed_tab",
-   "timings": {
-    "parse_ms": 1,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 0
-   },
-   "total_ms": 1,
-   "verdict": "certified-entailed"
-  },
-  {
-   "asserted": 5,
-   "check_wall_ms": 28.4,
-   "derivations": 16,
-   "expected": null,
-   "form": "SameIndividual",
-   "hypotheses": "PR1CorrectedHyp",
-   "kind": "PR1Query",
-   "oo_answer": "entailed",
-   "query": "SameIndividual(<http://example.org/b> <http://example.org/d>)",
-   "rdf_o1": 5,
-   "rdf_o2": 2,
-   "side": "oo-derived",
-   "test": "FS2RDF-no-builtin-prefixes-ar",
-   "theorem": "OwlRlPr1.Bridge.entailed_tab",
-   "timings": {
-    "parse_ms": 1,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 0
-   },
-   "total_ms": 1,
-   "verdict": "certified-entailed"
-  },
-  {
-   "asserted": 5,
-   "check_wall_ms": 28.6,
-   "derivations": 16,
-   "expected": null,
-   "form": "SameIndividual",
-   "hypotheses": "PR1CorrectedHyp",
-   "kind": "PR1Query",
-   "oo_answer": "entailed",
-   "query": "SameIndividual(<http://example.org/b> <http://example.org/e>)",
    "rdf_o1": 5,
    "rdf_o2": 2,
    "side": "oo-derived",
@@ -517,7 +402,122 @@
   },
   {
    "asserted": 5,
-   "check_wall_ms": 30.1,
+   "check_wall_ms": 23.0,
+   "derivations": 16,
+   "expected": null,
+   "form": "SameIndividual",
+   "hypotheses": "PR1CorrectedHyp",
+   "kind": "PR1Query",
+   "oo_answer": "entailed",
+   "query": "SameIndividual(<http://example.org/a> <http://example.org/d>)",
+   "rdf_o1": 5,
+   "rdf_o2": 2,
+   "side": "oo-derived",
+   "test": "FS2RDF-no-builtin-prefixes-ar",
+   "theorem": "OwlRlPr1.Bridge.entailed_tab",
+   "timings": {
+    "parse_ms": 0,
+    "structural_and_hypotheses_ms": 0,
+    "verdict_ms": 0
+   },
+   "total_ms": 0,
+   "verdict": "certified-entailed"
+  },
+  {
+   "asserted": 5,
+   "check_wall_ms": 23.2,
+   "derivations": 16,
+   "expected": null,
+   "form": "SameIndividual",
+   "hypotheses": "PR1CorrectedHyp",
+   "kind": "PR1Query",
+   "oo_answer": "entailed",
+   "query": "SameIndividual(<http://example.org/a> <http://example.org/e>)",
+   "rdf_o1": 5,
+   "rdf_o2": 2,
+   "side": "oo-derived",
+   "test": "FS2RDF-no-builtin-prefixes-ar",
+   "theorem": "OwlRlPr1.Bridge.entailed_tab",
+   "timings": {
+    "parse_ms": 0,
+    "structural_and_hypotheses_ms": 1,
+    "verdict_ms": 0
+   },
+   "total_ms": 1,
+   "verdict": "certified-entailed"
+  },
+  {
+   "asserted": 5,
+   "check_wall_ms": 23.2,
+   "derivations": 16,
+   "expected": null,
+   "form": "SameIndividual",
+   "hypotheses": "PR1CorrectedHyp",
+   "kind": "PR1Query",
+   "oo_answer": "entailed",
+   "query": "SameIndividual(<http://example.org/b> <http://example.org/a>)",
+   "rdf_o1": 5,
+   "rdf_o2": 2,
+   "side": "oo-derived",
+   "test": "FS2RDF-no-builtin-prefixes-ar",
+   "theorem": "OwlRlPr1.Bridge.entailed_tab",
+   "timings": {
+    "parse_ms": 0,
+    "structural_and_hypotheses_ms": 0,
+    "verdict_ms": 0
+   },
+   "total_ms": 0,
+   "verdict": "certified-entailed"
+  },
+  {
+   "asserted": 5,
+   "check_wall_ms": 22.9,
+   "derivations": 16,
+   "expected": null,
+   "form": "SameIndividual",
+   "hypotheses": "PR1CorrectedHyp",
+   "kind": "PR1Query",
+   "oo_answer": "entailed",
+   "query": "SameIndividual(<http://example.org/b> <http://example.org/d>)",
+   "rdf_o1": 5,
+   "rdf_o2": 2,
+   "side": "oo-derived",
+   "test": "FS2RDF-no-builtin-prefixes-ar",
+   "theorem": "OwlRlPr1.Bridge.entailed_tab",
+   "timings": {
+    "parse_ms": 0,
+    "structural_and_hypotheses_ms": 0,
+    "verdict_ms": 0
+   },
+   "total_ms": 0,
+   "verdict": "certified-entailed"
+  },
+  {
+   "asserted": 5,
+   "check_wall_ms": 22.6,
+   "derivations": 16,
+   "expected": null,
+   "form": "SameIndividual",
+   "hypotheses": "PR1CorrectedHyp",
+   "kind": "PR1Query",
+   "oo_answer": "entailed",
+   "query": "SameIndividual(<http://example.org/b> <http://example.org/e>)",
+   "rdf_o1": 5,
+   "rdf_o2": 2,
+   "side": "oo-derived",
+   "test": "FS2RDF-no-builtin-prefixes-ar",
+   "theorem": "OwlRlPr1.Bridge.entailed_tab",
+   "timings": {
+    "parse_ms": 1,
+    "structural_and_hypotheses_ms": 0,
+    "verdict_ms": 0
+   },
+   "total_ms": 1,
+   "verdict": "certified-entailed"
+  },
+  {
+   "asserted": 5,
+   "check_wall_ms": 25.0,
    "derivations": 16,
    "expected": null,
    "form": "SameIndividual",
@@ -540,7 +540,7 @@
   },
   {
    "asserted": 5,
-   "check_wall_ms": 30.8,
+   "check_wall_ms": 24.4,
    "derivations": 16,
    "expected": null,
    "form": "SameIndividual",
@@ -548,6 +548,29 @@
    "kind": "PR1Query",
    "oo_answer": "entailed",
    "query": "SameIndividual(<http://example.org/c> <http://example.org/b>)",
+   "rdf_o1": 5,
+   "rdf_o2": 2,
+   "side": "oo-derived",
+   "test": "FS2RDF-no-builtin-prefixes-ar",
+   "theorem": "OwlRlPr1.Bridge.entailed_tab",
+   "timings": {
+    "parse_ms": 1,
+    "structural_and_hypotheses_ms": 0,
+    "verdict_ms": 0
+   },
+   "total_ms": 1,
+   "verdict": "certified-entailed"
+  },
+  {
+   "asserted": 5,
+   "check_wall_ms": 23.8,
+   "derivations": 16,
+   "expected": null,
+   "form": "SameIndividual",
+   "hypotheses": "PR1CorrectedHyp",
+   "kind": "PR1Query",
+   "oo_answer": "entailed",
+   "query": "SameIndividual(<http://example.org/c> <http://example.org/e>)",
    "rdf_o1": 5,
    "rdf_o2": 2,
    "side": "oo-derived",
@@ -563,30 +586,7 @@
   },
   {
    "asserted": 5,
-   "check_wall_ms": 41.5,
-   "derivations": 16,
-   "expected": null,
-   "form": "SameIndividual",
-   "hypotheses": "PR1CorrectedHyp",
-   "kind": "PR1Query",
-   "oo_answer": "entailed",
-   "query": "SameIndividual(<http://example.org/c> <http://example.org/e>)",
-   "rdf_o1": 5,
-   "rdf_o2": 2,
-   "side": "oo-derived",
-   "test": "FS2RDF-no-builtin-prefixes-ar",
-   "theorem": "OwlRlPr1.Bridge.entailed_tab",
-   "timings": {
-    "parse_ms": 0,
-    "structural_and_hypotheses_ms": 1,
-    "verdict_ms": 0
-   },
-   "total_ms": 1,
-   "verdict": "certified-entailed"
-  },
-  {
-   "asserted": 5,
-   "check_wall_ms": 30.0,
+   "check_wall_ms": 24.7,
    "derivations": 16,
    "expected": null,
    "form": "SameIndividual",
@@ -609,7 +609,7 @@
   },
   {
    "asserted": 5,
-   "check_wall_ms": 29.2,
+   "check_wall_ms": 24.0,
    "derivations": 16,
    "expected": null,
    "form": "SameIndividual",
@@ -632,7 +632,7 @@
   },
   {
    "asserted": 5,
-   "check_wall_ms": 28.3,
+   "check_wall_ms": 24.6,
    "derivations": 16,
    "expected": null,
    "form": "SameIndividual",
@@ -648,14 +648,14 @@
    "timings": {
     "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 1
+    "verdict_ms": 0
    },
-   "total_ms": 1,
+   "total_ms": 0,
    "verdict": "certified-entailed"
   },
   {
    "asserted": 7,
-   "check_wall_ms": 29.3,
+   "check_wall_ms": 23.4,
    "derivations": 3,
    "expected": null,
    "form": "SameIndividual",
@@ -669,16 +669,16 @@
    "test": "FS2RDF-same-individual-2-annotation-ar",
    "theorem": "OwlRlPr1.Bridge.entailed_tab",
    "timings": {
-    "parse_ms": 1,
+    "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
     "verdict_ms": 0
    },
-   "total_ms": 1,
+   "total_ms": 0,
    "verdict": "certified-entailed"
   },
   {
    "asserted": 2,
-   "check_wall_ms": 28.3,
+   "check_wall_ms": 23.5,
    "derivations": 1,
    "expected": null,
    "form": "SameIndividual",
@@ -696,12 +696,12 @@
     "structural_and_hypotheses_ms": 0,
     "verdict_ms": 0
    },
-   "total_ms": 1,
+   "total_ms": 0,
    "verdict": "certified-entailed"
   },
   {
    "asserted": 13,
-   "check_wall_ms": 28.4,
+   "check_wall_ms": 25.3,
    "derivations": 12,
    "expected": null,
    "form": "SameIndividual",
@@ -724,7 +724,7 @@
   },
   {
    "asserted": 13,
-   "check_wall_ms": 28.6,
+   "check_wall_ms": 23.4,
    "derivations": 12,
    "expected": null,
    "form": "SameIndividual",
@@ -732,6 +732,29 @@
    "kind": "PR1Query",
    "oo_answer": "entailed",
    "query": "SameIndividual(<http://example.org/b> <http://example.org/a>)",
+   "rdf_o1": 13,
+   "rdf_o2": 2,
+   "side": "oo-derived",
+   "test": "FS2RDF-same-individual-3-annotation-ar",
+   "theorem": "OwlRlPr1.Bridge.entailed_tab",
+   "timings": {
+    "parse_ms": 0,
+    "structural_and_hypotheses_ms": 1,
+    "verdict_ms": 0
+   },
+   "total_ms": 1,
+   "verdict": "certified-entailed"
+  },
+  {
+   "asserted": 13,
+   "check_wall_ms": 25.6,
+   "derivations": 12,
+   "expected": null,
+   "form": "SameIndividual",
+   "hypotheses": "PR1CorrectedHyp",
+   "kind": "PR1Query",
+   "oo_answer": "entailed",
+   "query": "SameIndividual(<http://example.org/c> <http://example.org/a>)",
    "rdf_o1": 13,
    "rdf_o2": 2,
    "side": "oo-derived",
@@ -747,30 +770,7 @@
   },
   {
    "asserted": 13,
-   "check_wall_ms": 31.8,
-   "derivations": 12,
-   "expected": null,
-   "form": "SameIndividual",
-   "hypotheses": "PR1CorrectedHyp",
-   "kind": "PR1Query",
-   "oo_answer": "entailed",
-   "query": "SameIndividual(<http://example.org/c> <http://example.org/a>)",
-   "rdf_o1": 13,
-   "rdf_o2": 2,
-   "side": "oo-derived",
-   "test": "FS2RDF-same-individual-3-annotation-ar",
-   "theorem": "OwlRlPr1.Bridge.entailed_tab",
-   "timings": {
-    "parse_ms": 1,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 0
-   },
-   "total_ms": 1,
-   "verdict": "certified-entailed"
-  },
-  {
-   "asserted": 13,
-   "check_wall_ms": 40.4,
+   "check_wall_ms": 24.8,
    "derivations": 12,
    "expected": null,
    "form": "SameIndividual",
@@ -794,7 +794,7 @@
   {
    "added_by_saturation": 130,
    "asserted": 15,
-   "check_wall_ms": 33.1,
+   "check_wall_ms": 26.0,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 145,
    "derivations": 0,
@@ -820,16 +820,16 @@
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
     "parse_ms": 0,
-    "structural_and_hypotheses_ms": 1,
+    "structural_and_hypotheses_ms": 0,
     "verdict_ms": 3
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 130,
    "asserted": 15,
-   "check_wall_ms": 32.4,
+   "check_wall_ms": 26.2,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 145,
    "derivations": 0,
@@ -856,15 +856,15 @@
    "timings": {
     "parse_ms": 0,
     "structural_and_hypotheses_ms": 1,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 130,
    "asserted": 15,
-   "check_wall_ms": 32.4,
+   "check_wall_ms": 26.8,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 145,
    "derivations": 0,
@@ -889,17 +889,17 @@
    "test": "New-Feature-DisjointDataProperties-002",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "parse_ms": 0,
+    "structural_and_hypotheses_ms": 1,
+    "verdict_ms": 2
    },
-   "total_ms": 5,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 113,
    "asserted": 6,
-   "check_wall_ms": 30.9,
+   "check_wall_ms": 25.3,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 119,
    "derivations": 0,
@@ -924,17 +924,17 @@
    "test": "New-Feature-DisjointObjectProperties-001",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
+    "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
     "verdict_ms": 2
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 113,
    "asserted": 6,
-   "check_wall_ms": 35.1,
+   "check_wall_ms": 25.0,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 119,
    "derivations": 0,
@@ -959,17 +959,17 @@
    "test": "New-Feature-DisjointObjectProperties-001",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 0,
+    "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 1
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 113,
    "asserted": 6,
-   "check_wall_ms": 39.0,
+   "check_wall_ms": 24.9,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 119,
    "derivations": 0,
@@ -996,15 +996,15 @@
    "timings": {
     "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "verdict_ms": 1
    },
-   "total_ms": 4,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 113,
    "asserted": 6,
-   "check_wall_ms": 36.2,
+   "check_wall_ms": 25.0,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 119,
    "derivations": 0,
@@ -1031,15 +1031,15 @@
    "timings": {
     "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "verdict_ms": 1
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 113,
    "asserted": 6,
-   "check_wall_ms": 45.4,
+   "check_wall_ms": 25.7,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 119,
    "derivations": 0,
@@ -1064,17 +1064,17 @@
    "test": "New-Feature-DisjointObjectProperties-001",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
+    "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 113,
    "asserted": 6,
-   "check_wall_ms": 30.4,
+   "check_wall_ms": 24.4,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 119,
    "derivations": 0,
@@ -1109,7 +1109,7 @@
   {
    "added_by_saturation": 113,
    "asserted": 6,
-   "check_wall_ms": 32.3,
+   "check_wall_ms": 24.9,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 119,
    "derivations": 0,
@@ -1134,17 +1134,17 @@
    "test": "New-Feature-DisjointObjectProperties-001",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 0,
+    "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "verdict_ms": 1
    },
-   "total_ms": 2,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 113,
    "asserted": 6,
-   "check_wall_ms": 31.4,
+   "check_wall_ms": 25.1,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 119,
    "derivations": 0,
@@ -1169,9 +1169,9 @@
    "test": "New-Feature-DisjointObjectProperties-001",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 0,
+    "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "verdict_ms": 1
    },
    "total_ms": 2,
    "verdict": "certified-not-entailed"
@@ -1179,7 +1179,7 @@
   {
    "added_by_saturation": 113,
    "asserted": 6,
-   "check_wall_ms": 31.2,
+   "check_wall_ms": 24.8,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 119,
    "derivations": 0,
@@ -1204,17 +1204,17 @@
    "test": "New-Feature-DisjointObjectProperties-001",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
+    "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
     "verdict_ms": 2
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 113,
    "asserted": 6,
-   "check_wall_ms": 31.9,
+   "check_wall_ms": 25.0,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 119,
    "derivations": 0,
@@ -1239,17 +1239,17 @@
    "test": "New-Feature-DisjointObjectProperties-001",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "parse_ms": 0,
+    "structural_and_hypotheses_ms": 1,
+    "verdict_ms": 1
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 113,
    "asserted": 6,
-   "check_wall_ms": 34.2,
+   "check_wall_ms": 25.2,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 119,
    "derivations": 0,
@@ -1274,17 +1274,17 @@
    "test": "New-Feature-DisjointObjectProperties-001",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
+    "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
     "verdict_ms": 2
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 113,
    "asserted": 6,
-   "check_wall_ms": 34.4,
+   "check_wall_ms": 24.4,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 119,
    "derivations": 0,
@@ -1309,9 +1309,9 @@
    "test": "New-Feature-DisjointObjectProperties-001",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
+    "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "verdict_ms": 1
    },
    "total_ms": 3,
    "verdict": "certified-not-entailed"
@@ -1319,7 +1319,7 @@
   {
    "added_by_saturation": 125,
    "asserted": 15,
-   "check_wall_ms": 32.2,
+   "check_wall_ms": 27.7,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 140,
    "derivations": 0,
@@ -1346,15 +1346,15 @@
    "timings": {
     "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 125,
    "asserted": 15,
-   "check_wall_ms": 32.2,
+   "check_wall_ms": 26.0,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 140,
    "derivations": 0,
@@ -1381,15 +1381,15 @@
    "timings": {
     "parse_ms": 0,
     "structural_and_hypotheses_ms": 1,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 125,
    "asserted": 15,
-   "check_wall_ms": 32.1,
+   "check_wall_ms": 27.8,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 140,
    "derivations": 0,
@@ -1414,9 +1414,9 @@
    "test": "New-Feature-DisjointObjectProperties-002",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 0,
+    "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
    "total_ms": 4,
    "verdict": "certified-not-entailed"
@@ -1424,7 +1424,7 @@
   {
    "added_by_saturation": 125,
    "asserted": 15,
-   "check_wall_ms": 32.5,
+   "check_wall_ms": 26.2,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 140,
    "derivations": 0,
@@ -1451,15 +1451,15 @@
    "timings": {
     "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 125,
    "asserted": 15,
-   "check_wall_ms": 32.2,
+   "check_wall_ms": 26.7,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 140,
    "derivations": 0,
@@ -1488,13 +1488,13 @@
     "structural_and_hypotheses_ms": 0,
     "verdict_ms": 3
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 125,
    "asserted": 15,
-   "check_wall_ms": 32.0,
+   "check_wall_ms": 25.7,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 140,
    "derivations": 0,
@@ -1519,17 +1519,17 @@
    "test": "New-Feature-DisjointObjectProperties-002",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 0,
+    "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 125,
    "asserted": 15,
-   "check_wall_ms": 32.8,
+   "check_wall_ms": 25.4,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 140,
    "derivations": 0,
@@ -1554,17 +1554,17 @@
    "test": "New-Feature-DisjointObjectProperties-002",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "parse_ms": 0,
+    "structural_and_hypotheses_ms": 1,
+    "verdict_ms": 2
    },
-   "total_ms": 5,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 125,
    "asserted": 15,
-   "check_wall_ms": 32.3,
+   "check_wall_ms": 25.6,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 140,
    "derivations": 0,
@@ -1589,17 +1589,17 @@
    "test": "New-Feature-DisjointObjectProperties-002",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
+    "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
     "verdict_ms": 3
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 125,
    "asserted": 15,
-   "check_wall_ms": 32.2,
+   "check_wall_ms": 26.8,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 140,
    "derivations": 0,
@@ -1625,16 +1625,16 @@
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
     "parse_ms": 0,
-    "structural_and_hypotheses_ms": 1,
-    "verdict_ms": 3
+    "structural_and_hypotheses_ms": 0,
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 125,
    "asserted": 15,
-   "check_wall_ms": 33.1,
+   "check_wall_ms": 26.2,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 140,
    "derivations": 0,
@@ -1661,15 +1661,15 @@
    "timings": {
     "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 125,
    "asserted": 15,
-   "check_wall_ms": 33.1,
+   "check_wall_ms": 26.0,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 140,
    "derivations": 0,
@@ -1696,15 +1696,15 @@
    "timings": {
     "parse_ms": 0,
     "structural_and_hypotheses_ms": 1,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 125,
    "asserted": 15,
-   "check_wall_ms": 35.0,
+   "check_wall_ms": 26.3,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 140,
    "derivations": 0,
@@ -1729,17 +1729,17 @@
    "test": "New-Feature-DisjointObjectProperties-002",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 0,
-    "structural_and_hypotheses_ms": 1,
-    "verdict_ms": 3
+    "parse_ms": 1,
+    "structural_and_hypotheses_ms": 0,
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 133,
    "asserted": 11,
-   "check_wall_ms": 33.5,
+   "check_wall_ms": 25.1,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 144,
    "derivations": 0,
@@ -1766,15 +1766,15 @@
    "test": "New-Feature-Keys-003",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "parse_ms": 0,
+    "structural_and_hypotheses_ms": 1,
+    "verdict_ms": 1
    },
-   "total_ms": 4,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
-   "check_wall_ms": 42.6,
+   "check_wall_ms": 27.0,
    "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
    "engine_closure": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
    "engine_failing_rules": [
@@ -1798,13 +1798,13 @@
    "query": "SameIndividual(<http://example.org/Peter> <http://example.org/Peter_Griffin>)",
    "side": "oo-not-derived",
    "test": "New-Feature-Keys-003",
-   "total_ms": 5,
+   "total_ms": 2,
    "verdict": "refused"
   },
   {
    "added_by_saturation": 133,
    "asserted": 11,
-   "check_wall_ms": 46.9,
+   "check_wall_ms": 26.1,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 144,
    "derivations": 0,
@@ -1831,17 +1831,17 @@
    "test": "New-Feature-Keys-003",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
+    "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 4
+    "verdict_ms": 2
    },
-   "total_ms": 5,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 133,
    "asserted": 11,
-   "check_wall_ms": 38.6,
+   "check_wall_ms": 25.4,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 144,
    "derivations": 0,
@@ -1869,8 +1869,8 @@
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
     "parse_ms": 0,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "structural_and_hypotheses_ms": 1,
+    "verdict_ms": 1
    },
    "total_ms": 3,
    "verdict": "certified-not-entailed"
@@ -1878,7 +1878,7 @@
   {
    "added_by_saturation": 133,
    "asserted": 11,
-   "check_wall_ms": 50.5,
+   "check_wall_ms": 25.9,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 144,
    "derivations": 0,
@@ -1905,15 +1905,15 @@
    "test": "New-Feature-Keys-004",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 4
+    "parse_ms": 0,
+    "structural_and_hypotheses_ms": 1,
+    "verdict_ms": 1
    },
-   "total_ms": 5,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
-   "check_wall_ms": 32.6,
+   "check_wall_ms": 25.7,
    "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
    "engine_closure": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
    "engine_failing_rules": [
@@ -1943,7 +1943,7 @@
   {
    "added_by_saturation": 133,
    "asserted": 11,
-   "check_wall_ms": 33.5,
+   "check_wall_ms": 24.7,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 144,
    "derivations": 0,
@@ -1971,16 +1971,16 @@
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
     "parse_ms": 0,
-    "structural_and_hypotheses_ms": 1,
+    "structural_and_hypotheses_ms": 0,
     "verdict_ms": 2
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 133,
    "asserted": 11,
-   "check_wall_ms": 41.2,
+   "check_wall_ms": 25.9,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 144,
    "derivations": 0,
@@ -2008,16 +2008,16 @@
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
     "parse_ms": 0,
-    "structural_and_hypotheses_ms": 1,
-    "verdict_ms": 3
+    "structural_and_hypotheses_ms": 0,
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 122,
    "asserted": 11,
-   "check_wall_ms": 33.1,
+   "check_wall_ms": 25.6,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 133,
    "derivations": 0,
@@ -2045,15 +2045,15 @@
    "timings": {
     "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 122,
    "asserted": 11,
-   "check_wall_ms": 33.2,
+   "check_wall_ms": 31.2,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 133,
    "derivations": 0,
@@ -2083,13 +2083,13 @@
     "structural_and_hypotheses_ms": 1,
     "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 122,
    "asserted": 11,
-   "check_wall_ms": 31.0,
+   "check_wall_ms": 26.7,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 133,
    "derivations": 0,
@@ -2117,15 +2117,15 @@
    "timings": {
     "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 122,
    "asserted": 11,
-   "check_wall_ms": 31.1,
+   "check_wall_ms": 25.8,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 133,
    "derivations": 0,
@@ -2151,8 +2151,8 @@
    "test": "New-Feature-ObjectPropertyChain-001",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 0,
-    "structural_and_hypotheses_ms": 1,
+    "parse_ms": 1,
+    "structural_and_hypotheses_ms": 0,
     "verdict_ms": 2
    },
    "total_ms": 3,
@@ -2161,7 +2161,7 @@
   {
    "added_by_saturation": 122,
    "asserted": 11,
-   "check_wall_ms": 32.3,
+   "check_wall_ms": 25.6,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 133,
    "derivations": 0,
@@ -2189,7 +2189,7 @@
    "timings": {
     "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
    "total_ms": 3,
    "verdict": "certified-not-entailed"
@@ -2197,7 +2197,7 @@
   {
    "added_by_saturation": 122,
    "asserted": 11,
-   "check_wall_ms": 31.9,
+   "check_wall_ms": 25.5,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 133,
    "derivations": 0,
@@ -2225,13 +2225,13 @@
    "timings": {
     "parse_ms": 0,
     "structural_and_hypotheses_ms": 1,
-    "verdict_ms": 2
+    "verdict_ms": 1
    },
    "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
-   "check_wall_ms": 33.1,
+   "check_wall_ms": 27.1,
    "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
    "engine_closure": "not closed under eq-ref: missing <http://example.org/Lois> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Lois> .",
    "engine_failing_rules": [
@@ -2254,13 +2254,13 @@
    "query": "Declaration(ObjectProperty(<http://example.org/hasAunt>)) ObjectPropertyAssertion(<http://example.org/hasAunt> <http://example.org/Stewie> <http://example.org/Carol>)",
    "side": "oo-not-derived",
    "test": "New-Feature-ObjectPropertyChain-001",
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "refused"
   },
   {
    "added_by_saturation": 122,
    "asserted": 11,
-   "check_wall_ms": 32.1,
+   "check_wall_ms": 25.4,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 133,
    "derivations": 0,
@@ -2288,15 +2288,15 @@
    "timings": {
     "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 122,
    "asserted": 11,
-   "check_wall_ms": 35.8,
+   "check_wall_ms": 26.2,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 133,
    "derivations": 0,
@@ -2322,17 +2322,17 @@
    "test": "New-Feature-ObjectPropertyChain-001",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 0,
+    "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 122,
    "asserted": 11,
-   "check_wall_ms": 34.8,
+   "check_wall_ms": 27.4,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 133,
    "derivations": 0,
@@ -2360,15 +2360,15 @@
    "timings": {
     "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 122,
    "asserted": 11,
-   "check_wall_ms": 31.1,
+   "check_wall_ms": 25.4,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 133,
    "derivations": 0,
@@ -2396,7 +2396,7 @@
    "timings": {
     "parse_ms": 0,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 2
    },
    "total_ms": 3,
    "verdict": "certified-not-entailed"
@@ -2404,7 +2404,7 @@
   {
    "added_by_saturation": 122,
    "asserted": 11,
-   "check_wall_ms": 34.7,
+   "check_wall_ms": 25.3,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 133,
    "derivations": 0,
@@ -2434,13 +2434,13 @@
     "structural_and_hypotheses_ms": 1,
     "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 135,
    "asserted": 12,
-   "check_wall_ms": 30.4,
+   "check_wall_ms": 27.9,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 147,
    "derivations": 0,
@@ -2467,17 +2467,17 @@
    "test": "New-Feature-ObjectQCR-002",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 1,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "parse_ms": 0,
+    "structural_and_hypotheses_ms": 1,
+    "verdict_ms": 1
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 135,
    "asserted": 12,
-   "check_wall_ms": 31.1,
+   "check_wall_ms": 26.6,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 147,
    "derivations": 0,
@@ -2505,16 +2505,16 @@
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
     "parse_ms": 0,
-    "structural_and_hypotheses_ms": 1,
+    "structural_and_hypotheses_ms": 0,
     "verdict_ms": 2
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 135,
    "asserted": 12,
-   "check_wall_ms": 31.1,
+   "check_wall_ms": 26.1,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 147,
    "derivations": 0,
@@ -2543,7 +2543,7 @@
    "timings": {
     "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "verdict_ms": 1
    },
    "total_ms": 3,
    "verdict": "certified-not-entailed"
@@ -2551,7 +2551,7 @@
   {
    "added_by_saturation": 135,
    "asserted": 12,
-   "check_wall_ms": 39.1,
+   "check_wall_ms": 25.6,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 147,
    "derivations": 0,
@@ -2580,15 +2580,15 @@
    "timings": {
     "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 3
+    "verdict_ms": 1
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 135,
    "asserted": 12,
-   "check_wall_ms": 33.2,
+   "check_wall_ms": 25.0,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 147,
    "derivations": 0,
@@ -2616,16 +2616,16 @@
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
     "parse_ms": 0,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "structural_and_hypotheses_ms": 1,
+    "verdict_ms": 1
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 135,
    "asserted": 12,
-   "check_wall_ms": 31.3,
+   "check_wall_ms": 24.9,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 147,
    "derivations": 0,
@@ -2656,13 +2656,13 @@
     "structural_and_hypotheses_ms": 0,
     "verdict_ms": 2
    },
-   "total_ms": 4,
+   "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 135,
    "asserted": 12,
-   "check_wall_ms": 32.5,
+   "check_wall_ms": 24.9,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 147,
    "derivations": 0,
@@ -2691,7 +2691,7 @@
    "timings": {
     "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "verdict_ms": 1
    },
    "total_ms": 3,
    "verdict": "certified-not-entailed"
@@ -2699,7 +2699,7 @@
   {
    "added_by_saturation": 135,
    "asserted": 12,
-   "check_wall_ms": 30.3,
+   "check_wall_ms": 25.2,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 147,
    "derivations": 0,
@@ -2727,16 +2727,16 @@
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
     "parse_ms": 0,
-    "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "structural_and_hypotheses_ms": 1,
+    "verdict_ms": 1
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 135,
    "asserted": 12,
-   "check_wall_ms": 31.8,
+   "check_wall_ms": 27.5,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 147,
    "derivations": 0,
@@ -2773,7 +2773,7 @@
   {
    "added_by_saturation": 135,
    "asserted": 12,
-   "check_wall_ms": 30.4,
+   "check_wall_ms": 24.9,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 147,
    "derivations": 0,
@@ -2800,17 +2800,17 @@
    "test": "New-Feature-ObjectQCR-002",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 0,
+    "parse_ms": 1,
     "structural_and_hypotheses_ms": 0,
-    "verdict_ms": 2
+    "verdict_ms": 1
    },
-   "total_ms": 3,
+   "total_ms": 2,
    "verdict": "certified-not-entailed"
   },
   {
    "added_by_saturation": 135,
    "asserted": 12,
-   "check_wall_ms": 32.7,
+   "check_wall_ms": 25.0,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 147,
    "derivations": 0,
@@ -2847,7 +2847,7 @@
   {
    "added_by_saturation": 135,
    "asserted": 12,
-   "check_wall_ms": 30.6,
+   "check_wall_ms": 24.9,
    "closure": "engine closure completed by untrusted saturation",
    "closure_size": 147,
    "derivations": 0,
@@ -2874,15 +2874,15 @@
    "test": "New-Feature-ObjectQCR-002",
    "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
    "timings": {
-    "parse_ms": 0,
-    "structural_and_hypotheses_ms": 1,
+    "parse_ms": 1,
+    "structural_and_hypotheses_ms": 0,
     "verdict_ms": 2
    },
    "total_ms": 3,
    "verdict": "certified-not-entailed"
   },
   {
-   "check_wall_ms": 31.5,
+   "check_wall_ms": 23.3,
    "detail": "decided false; the guarded variant fails too, at O1.InRL: RLGrammar",
    "expected": null,
    "failed_check": "hypothesis O1.InRL: RLGrammar",
@@ -2892,7 +2892,7 @@
    "query": "Declaration(ObjectProperty(<http://example.org/knows>)) ObjectPropertyAssertion(<http://example.org/knows> <http://example.org/Peter> <http://example.org/Peter>)",
    "side": "oo-not-derived",
    "test": "New-Feature-ReflexiveProperty-001",
-   "total_ms": 1,
+   "total_ms": 0,
    "verdict": "refused"
   }
  ],
@@ -2903,7 +2903,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.4,
+    "oo_ms": 11.7,
     "refutation": false,
     "triples_loaded": 5
    },
@@ -2911,7 +2911,7 @@
     {
      "added_by_saturation": 113,
      "asserted": 5,
-     "check_wall_ms": 31.0,
+     "check_wall_ms": 28.3,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 118,
      "derivations": 0,
@@ -2934,69 +2934,69 @@
      "timings": {
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
-     },
-     "total_ms": 2,
-     "verdict": "certified-consistent"
-    },
-    {
-     "check_wall_ms": 28.2,
-     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
-     "expected": "certified-entailed",
-     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
-     "kind": "PositiveEntailmentTest",
-     "oo_answer": "entailed",
-     "total_ms": 1,
-     "verdict": "refused"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "DisjointClasses-001"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 13.2,
-    "refutation": false,
-    "triples_loaded": 5
-   },
-   "runs": [
-    {
-     "added_by_saturation": 113,
-     "asserted": 5,
-     "check_wall_ms": 30.7,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 118,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-cls",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 5,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
       "verdict_ms": 1
      },
      "total_ms": 2,
      "verdict": "certified-consistent"
     },
     {
-     "check_wall_ms": 36.1,
+     "check_wall_ms": 23.1,
+     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
+     "expected": "certified-entailed",
+     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
+     "kind": "PositiveEntailmentTest",
+     "oo_answer": "entailed",
+     "total_ms": 1,
+     "verdict": "refused"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "DisjointClasses-001"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.3,
+    "refutation": false,
+    "triples_loaded": 5
+   },
+   "runs": [
+    {
+     "added_by_saturation": 113,
+     "asserted": 5,
+     "check_wall_ms": 24.7,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 118,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-cls",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 5,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 1,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 1
+     },
+     "total_ms": 2,
+     "verdict": "certified-consistent"
+    },
+    {
+     "check_wall_ms": 23.3,
      "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
      "expected": "certified-entailed",
      "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
@@ -3015,14 +3015,14 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 1,
-    "oo_ms": 20.5,
+    "oo_ms": 11.1,
     "refutation": true,
     "triples_loaded": 6
    },
    "runs": [
     {
      "asserted": 6,
-     "check_wall_ms": 33.0,
+     "check_wall_ms": 23.1,
      "derivations": 0,
      "expected": "certified-inconsistent",
      "hypotheses": "O1Hyp",
@@ -3050,14 +3050,14 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 1,
-    "oo_ms": 14.6,
+    "oo_ms": 11.6,
     "refutation": true,
     "triples_loaded": 6
    },
    "runs": [
     {
      "asserted": 6,
-     "check_wall_ms": 31.4,
+     "check_wall_ms": 23.5,
      "derivations": 0,
      "expected": "certified-inconsistent",
      "hypotheses": "O1Hyp",
@@ -3085,7 +3085,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.6,
+    "oo_ms": 14.0,
     "refutation": false,
     "triples_loaded": 13
    },
@@ -3093,63 +3093,7 @@
     {
      "added_by_saturation": 126,
      "asserted": 13,
-     "check_wall_ms": 31.1,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 139,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-cls",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 13,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
-     },
-     "total_ms": 3,
-     "verdict": "certified-consistent"
-    },
-    {
-     "check_wall_ms": 28.2,
-     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
-     "expected": "certified-entailed",
-     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
-     "kind": "PositiveEntailmentTest",
-     "oo_answer": "entailed",
-     "total_ms": 0,
-     "verdict": "refused"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "DisjointClasses-003"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 12.9,
-    "refutation": false,
-    "triples_loaded": 13
-   },
-   "runs": [
-    {
-     "added_by_saturation": 126,
-     "asserted": 13,
-     "check_wall_ms": 32.1,
+     "check_wall_ms": 25.5,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 139,
      "derivations": 0,
@@ -3172,13 +3116,69 @@
      "timings": {
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
+      "verdict_ms": 2
      },
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     },
     {
-     "check_wall_ms": 28.8,
+     "check_wall_ms": 24.5,
+     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
+     "expected": "certified-entailed",
+     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
+     "kind": "PositiveEntailmentTest",
+     "oo_answer": "entailed",
+     "total_ms": 1,
+     "verdict": "refused"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "DisjointClasses-003"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.9,
+    "refutation": false,
+    "triples_loaded": 13
+   },
+   "runs": [
+    {
+     "added_by_saturation": 126,
+     "asserted": 13,
+     "check_wall_ms": 27.2,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 139,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-cls",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 13,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 2
+     },
+     "total_ms": 2,
+     "verdict": "certified-consistent"
+    },
+    {
+     "check_wall_ms": 25.0,
      "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
      "expected": "certified-entailed",
      "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
@@ -3197,7 +3197,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.5,
+    "oo_ms": 12.1,
     "refutation": false,
     "triples_loaded": 7
    },
@@ -3205,52 +3205,7 @@
     {
      "added_by_saturation": 114,
      "asserted": 7,
-     "check_wall_ms": 30.8,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 121,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing _:xOwlRlPr1.Full.BNode.axiomNode 0 0 <http://www.w3.org/2002/07/owl#sameAs> _:xOwlRlPr1.Full.BNode.axiomNode 0 0 .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 7,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
-     },
-     "total_ms": 3,
-     "verdict": "certified-consistent"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "FS2RDF-different-individuals-2-annotation-ar"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 17.0,
-    "refutation": false,
-    "triples_loaded": 7
-   },
-   "runs": [
-    {
-     "added_by_saturation": 114,
-     "asserted": 7,
-     "check_wall_ms": 42.1,
+     "check_wall_ms": 26.0,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 121,
      "derivations": 0,
@@ -3272,9 +3227,54 @@
      "timings": {
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
+      "verdict_ms": 2
      },
-     "total_ms": 3,
+     "total_ms": 2,
+     "verdict": "certified-consistent"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "FS2RDF-different-individuals-2-annotation-ar"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.4,
+    "refutation": false,
+    "triples_loaded": 7
+   },
+   "runs": [
+    {
+     "added_by_saturation": 114,
+     "asserted": 7,
+     "check_wall_ms": 25.8,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 121,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing _:xOwlRlPr1.Full.BNode.axiomNode 0 0 <http://www.w3.org/2002/07/owl#sameAs> _:xOwlRlPr1.Full.BNode.axiomNode 0 0 .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 7,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 1,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 1
+     },
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -3287,7 +3287,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 14.7,
+    "oo_ms": 10.8,
     "refutation": false,
     "triples_loaded": 2
    },
@@ -3295,7 +3295,7 @@
     {
      "added_by_saturation": 103,
      "asserted": 2,
-     "check_wall_ms": 30.3,
+     "check_wall_ms": 26.0,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 105,
      "derivations": 0,
@@ -3317,9 +3317,9 @@
      "timings": {
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
+      "verdict_ms": 1
      },
-     "total_ms": 2,
+     "total_ms": 1,
      "verdict": "certified-consistent"
     }
    ],
@@ -3332,7 +3332,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.2,
+    "oo_ms": 11.4,
     "refutation": false,
     "triples_loaded": 2
    },
@@ -3340,7 +3340,7 @@
     {
      "added_by_saturation": 103,
      "asserted": 2,
-     "check_wall_ms": 31.1,
+     "check_wall_ms": 24.5,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 105,
      "derivations": 0,
@@ -3362,7 +3362,7 @@
      "timings": {
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
+      "verdict_ms": 1
      },
      "total_ms": 2,
      "verdict": "certified-consistent"
@@ -3377,7 +3377,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 14.4,
+    "oo_ms": 11.2,
     "refutation": false,
     "triples_loaded": 10
    },
@@ -3385,7 +3385,7 @@
     {
      "added_by_saturation": 118,
      "asserted": 10,
-     "check_wall_ms": 34.7,
+     "check_wall_ms": 26.3,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 128,
      "derivations": 0,
@@ -3406,10 +3406,10 @@
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
       "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
-      "verdict_ms": 2
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 3
      },
-     "total_ms": 4,
+     "total_ms": 3,
      "verdict": "certified-consistent"
     }
    ],
@@ -3430,7 +3430,7 @@
     {
      "added_by_saturation": 118,
      "asserted": 10,
-     "check_wall_ms": 32.3,
+     "check_wall_ms": 25.9,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 128,
      "derivations": 0,
@@ -3450,11 +3450,11 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 1,
+      "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
+      "verdict_ms": 2
      },
-     "total_ms": 4,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -3467,7 +3467,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.3,
+    "oo_ms": 11.1,
     "refutation": false,
     "triples_loaded": 9
    },
@@ -3475,7 +3475,7 @@
     {
      "added_by_saturation": 112,
      "asserted": 9,
-     "check_wall_ms": 33.3,
+     "check_wall_ms": 25.3,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 121,
      "derivations": 0,
@@ -3495,11 +3495,11 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 0,
+      "parse_ms": 1,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
+      "verdict_ms": 2
      },
-     "total_ms": 4,
+     "total_ms": 3,
      "verdict": "certified-consistent"
     }
    ],
@@ -3512,7 +3512,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 14.2,
+    "oo_ms": 11.2,
     "refutation": false,
     "triples_loaded": 9
    },
@@ -3520,7 +3520,7 @@
     {
      "added_by_saturation": 112,
      "asserted": 9,
-     "check_wall_ms": 31.0,
+     "check_wall_ms": 27.7,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 121,
      "derivations": 0,
@@ -3542,9 +3542,9 @@
      "timings": {
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
+      "verdict_ms": 2
      },
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -3557,7 +3557,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.3,
+    "oo_ms": 10.9,
     "refutation": false,
     "triples_loaded": 9
    },
@@ -3565,7 +3565,7 @@
     {
      "added_by_saturation": 122,
      "asserted": 9,
-     "check_wall_ms": 30.0,
+     "check_wall_ms": 26.2,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 131,
      "derivations": 0,
@@ -3587,10 +3587,10 @@
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
       "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
+      "structural_and_hypotheses_ms": 0,
       "verdict_ms": 1
      },
-     "total_ms": 3,
+     "total_ms": 1,
      "verdict": "certified-consistent"
     }
    ],
@@ -3603,7 +3603,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 15.8,
+    "oo_ms": 12.3,
     "refutation": false,
     "triples_loaded": 9
    },
@@ -3611,7 +3611,7 @@
     {
      "added_by_saturation": 122,
      "asserted": 9,
-     "check_wall_ms": 30.1,
+     "check_wall_ms": 24.9,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 131,
      "derivations": 0,
@@ -3632,11 +3632,11 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 1,
+      "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
       "verdict_ms": 2
      },
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -3649,7 +3649,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.3,
+    "oo_ms": 11.1,
     "refutation": false,
     "triples_loaded": 4
    },
@@ -3657,7 +3657,7 @@
     {
      "added_by_saturation": 111,
      "asserted": 4,
-     "check_wall_ms": 31.6,
+     "check_wall_ms": 24.3,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 115,
      "derivations": 0,
@@ -3678,61 +3678,15 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 1,
+      "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
       "verdict_ms": 1
      },
-     "total_ms": 2,
+     "total_ms": 1,
      "verdict": "certified-consistent"
     }
    ],
    "source": "w3c-rdfxml",
-   "test": "FS2RDF-disjoint-classes-2-ar"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 13.4,
-    "refutation": false,
-    "triples_loaded": 4
-   },
-   "runs": [
-    {
-     "added_by_saturation": 111,
-     "asserted": 4,
-     "check_wall_ms": 29.8,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 115,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-cls",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/a> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/a> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 4,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 1
-     },
-     "total_ms": 2,
-     "verdict": "certified-consistent"
-    }
-   ],
-   "source": "oo-ofn-reader",
    "test": "FS2RDF-disjoint-classes-2-ar"
   },
   {
@@ -3743,13 +3697,59 @@
     "oo_exit": 0,
     "oo_ms": 13.2,
     "refutation": false,
+    "triples_loaded": 4
+   },
+   "runs": [
+    {
+     "added_by_saturation": 111,
+     "asserted": 4,
+     "check_wall_ms": 24.5,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 115,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-cls",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/a> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/a> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 4,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 2
+     },
+     "total_ms": 2,
+     "verdict": "certified-consistent"
+    }
+   ],
+   "source": "oo-ofn-reader",
+   "test": "FS2RDF-disjoint-classes-2-ar"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.2,
+    "refutation": false,
     "triples_loaded": 13
    },
    "runs": [
     {
      "added_by_saturation": 130,
      "asserted": 13,
-     "check_wall_ms": 31.1,
+     "check_wall_ms": 25.3,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 143,
      "derivations": 0,
@@ -3771,10 +3771,10 @@
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
       "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
+      "structural_and_hypotheses_ms": 0,
       "verdict_ms": 2
      },
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -3787,7 +3787,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 17.2,
+    "oo_ms": 11.5,
     "refutation": false,
     "triples_loaded": 13
    },
@@ -3795,7 +3795,7 @@
     {
      "added_by_saturation": 130,
      "asserted": 13,
-     "check_wall_ms": 31.8,
+     "check_wall_ms": 25.2,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 143,
      "derivations": 0,
@@ -3816,11 +3816,11 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 1,
+      "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
+      "verdict_ms": 2
      },
-     "total_ms": 4,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -3833,7 +3833,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 15.6,
+    "oo_ms": 11.1,
     "refutation": false,
     "triples_loaded": 12
    },
@@ -3841,7 +3841,7 @@
     {
      "added_by_saturation": 124,
      "asserted": 12,
-     "check_wall_ms": 39.5,
+     "check_wall_ms": 25.2,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 136,
      "derivations": 0,
@@ -3864,9 +3864,9 @@
      "timings": {
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
+      "verdict_ms": 2
      },
-     "total_ms": 4,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -3879,7 +3879,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 18.2,
+    "oo_ms": 13.2,
     "refutation": false,
     "triples_loaded": 12
    },
@@ -3887,7 +3887,7 @@
     {
      "added_by_saturation": 124,
      "asserted": 12,
-     "check_wall_ms": 32.8,
+     "check_wall_ms": 25.2,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 136,
      "derivations": 0,
@@ -3910,9 +3910,9 @@
      "timings": {
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
+      "verdict_ms": 2
      },
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -3925,19 +3925,19 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 14.7,
+    "oo_ms": 11.1,
     "refutation": false,
     "triples_loaded": 18
    },
    "runs": [
     {
-     "check_wall_ms": 30.6,
+     "check_wall_ms": 23.2,
      "detail": "decided false; the guarded variant fails too, at O1.InRL: Typing",
      "expected": "certified-consistent",
      "failed_check": "hypothesis O1.InRL: Typing",
      "kind": "ConsistencyTest",
      "oo_answer": "consistent",
-     "total_ms": 1,
+     "total_ms": 0,
      "verdict": "refused"
     }
    ],
@@ -3950,13 +3950,13 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.8,
+    "oo_ms": 11.8,
     "refutation": false,
     "triples_loaded": 18
    },
    "runs": [
     {
-     "check_wall_ms": 28.4,
+     "check_wall_ms": 24.7,
      "detail": "decided false; the guarded variant fails too, at O1.InRL: Typing",
      "expected": "certified-consistent",
      "failed_check": "hypothesis O1.InRL: Typing",
@@ -3977,7 +3977,7 @@
     "inferred": 2,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.4,
+    "oo_ms": 11.5,
     "refutation": false,
     "triples_loaded": 9
    },
@@ -3985,7 +3985,7 @@
     {
      "added_by_saturation": 122,
      "asserted": 9,
-     "check_wall_ms": 30.3,
+     "check_wall_ms": 24.4,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 133,
      "derivations": 2,
@@ -4027,7 +4027,7 @@
     "inferred": 2,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 15.6,
+    "oo_ms": 10.8,
     "refutation": false,
     "triples_loaded": 9
    },
@@ -4035,7 +4035,7 @@
     {
      "added_by_saturation": 122,
      "asserted": 9,
-     "check_wall_ms": 30.0,
+     "check_wall_ms": 24.8,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 133,
      "derivations": 2,
@@ -4060,9 +4060,9 @@
      "timings": {
       "parse_ms": 1,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
+      "verdict_ms": 1
      },
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -4077,7 +4077,7 @@
     "inferred": 2,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.0,
+    "oo_ms": 14.1,
     "refutation": false,
     "triples_loaded": 4
    },
@@ -4085,57 +4085,7 @@
     {
      "added_by_saturation": 111,
      "asserted": 4,
-     "check_wall_ms": 31.6,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 117,
-     "derivations": 2,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-cls",
-      "scm-sco",
-      "scm-eqc2",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/a> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/a> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 4,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
-     },
-     "total_ms": 3,
-     "verdict": "certified-consistent"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "FS2RDF-equivalent-classes-2-ar"
-  },
-  {
-   "oo": {
-    "by_rule": {
-     "scm-eqc1": 2
-    },
-    "inferred": 2,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 13.7,
-    "refutation": false,
-    "triples_loaded": 4
-   },
-   "runs": [
-    {
-     "added_by_saturation": 111,
-     "asserted": 4,
-     "check_wall_ms": 29.8,
+     "check_wall_ms": 24.4,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 117,
      "derivations": 2,
@@ -4160,42 +4110,64 @@
      "timings": {
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
+      "verdict_ms": 1
      },
-     "total_ms": 2,
-     "verdict": "certified-consistent"
-    }
-   ],
-   "source": "oo-ofn-reader",
-   "test": "FS2RDF-equivalent-classes-2-ar"
-  },
-  {
-   "oo": {
-    "by_rule": {
-     "rdfs11": 2,
-     "scm-eqc1": 4
-    },
-    "inferred": 6,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 13.4,
-    "refutation": false,
-    "triples_loaded": 13
-   },
-   "runs": [
-    {
-     "check_wall_ms": 28.3,
-     "detail": "decided false; the guarded variant fails too, at O1.InRL: Typing",
-     "expected": "certified-consistent",
-     "failed_check": "hypothesis O1.InRL: Typing",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
      "total_ms": 1,
-     "verdict": "refused"
+     "verdict": "certified-consistent"
     }
    ],
    "source": "w3c-rdfxml",
-   "test": "FS2RDF-equivalent-classes-3-annotation-ar"
+   "test": "FS2RDF-equivalent-classes-2-ar"
+  },
+  {
+   "oo": {
+    "by_rule": {
+     "scm-eqc1": 2
+    },
+    "inferred": 2,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.8,
+    "refutation": false,
+    "triples_loaded": 4
+   },
+   "runs": [
+    {
+     "added_by_saturation": 111,
+     "asserted": 4,
+     "check_wall_ms": 24.4,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 117,
+     "derivations": 2,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-cls",
+      "scm-sco",
+      "scm-eqc2",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/a> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/a> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 4,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 1
+     },
+     "total_ms": 1,
+     "verdict": "certified-consistent"
+    }
+   ],
+   "source": "oo-ofn-reader",
+   "test": "FS2RDF-equivalent-classes-2-ar"
   },
   {
    "oo": {
@@ -4206,13 +4178,13 @@
     "inferred": 6,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 14.2,
+    "oo_ms": 11.3,
     "refutation": false,
     "triples_loaded": 13
    },
    "runs": [
     {
-     "check_wall_ms": 28.6,
+     "check_wall_ms": 23.4,
      "detail": "decided false; the guarded variant fails too, at O1.InRL: Typing",
      "expected": "certified-consistent",
      "failed_check": "hypothesis O1.InRL: Typing",
@@ -4222,6 +4194,34 @@
      "verdict": "refused"
     }
    ],
+   "source": "w3c-rdfxml",
+   "test": "FS2RDF-equivalent-classes-3-annotation-ar"
+  },
+  {
+   "oo": {
+    "by_rule": {
+     "rdfs11": 2,
+     "scm-eqc1": 4
+    },
+    "inferred": 6,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 12.0,
+    "refutation": false,
+    "triples_loaded": 13
+   },
+   "runs": [
+    {
+     "check_wall_ms": 22.9,
+     "detail": "decided false; the guarded variant fails too, at O1.InRL: Typing",
+     "expected": "certified-consistent",
+     "failed_check": "hypothesis O1.InRL: Typing",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "total_ms": 1,
+     "verdict": "refused"
+    }
+   ],
    "source": "oo-ofn-reader",
    "test": "FS2RDF-equivalent-classes-3-annotation-ar"
   },
@@ -4234,7 +4234,7 @@
     "inferred": 6,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 15.2,
+    "oo_ms": 12.0,
     "refutation": false,
     "triples_loaded": 6
    },
@@ -4242,7 +4242,7 @@
     {
      "added_by_saturation": 119,
      "asserted": 6,
-     "check_wall_ms": 38.7,
+     "check_wall_ms": 26.2,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 131,
      "derivations": 6,
@@ -4265,11 +4265,11 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 1,
+      "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
+      "verdict_ms": 1
      },
-     "total_ms": 4,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -4285,7 +4285,7 @@
     "inferred": 6,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 16.9,
+    "oo_ms": 13.8,
     "refutation": false,
     "triples_loaded": 6
    },
@@ -4293,7 +4293,7 @@
     {
      "added_by_saturation": 119,
      "asserted": 6,
-     "check_wall_ms": 30.7,
+     "check_wall_ms": 24.7,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 131,
      "derivations": 6,
@@ -4337,7 +4337,7 @@
     "inferred": 16,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.8,
+    "oo_ms": 11.9,
     "refutation": false,
     "triples_loaded": 5
    },
@@ -4345,7 +4345,7 @@
     {
      "added_by_saturation": 105,
      "asserted": 5,
-     "check_wall_ms": 32.4,
+     "check_wall_ms": 27.2,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 126,
      "derivations": 16,
@@ -4370,9 +4370,9 @@
      "timings": {
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 4
+      "verdict_ms": 3
      },
-     "total_ms": 4,
+     "total_ms": 3,
      "verdict": "certified-consistent"
     }
    ],
@@ -4389,7 +4389,7 @@
     "inferred": 16,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.4,
+    "oo_ms": 11.7,
     "refutation": false,
     "triples_loaded": 5
    },
@@ -4397,7 +4397,7 @@
     {
      "added_by_saturation": 105,
      "asserted": 5,
-     "check_wall_ms": 31.2,
+     "check_wall_ms": 27.5,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 126,
      "derivations": 16,
@@ -4420,11 +4420,11 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
-      "verdict_ms": 3
+      "parse_ms": 1,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 2
      },
-     "total_ms": 4,
+     "total_ms": 3,
      "verdict": "certified-consistent"
     }
    ],
@@ -4440,7 +4440,7 @@
     "inferred": 6,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.8,
+    "oo_ms": 12.0,
     "refutation": false,
     "triples_loaded": 14
    },
@@ -4448,7 +4448,7 @@
     {
      "added_by_saturation": 127,
      "asserted": 14,
-     "check_wall_ms": 30.7,
+     "check_wall_ms": 26.9,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 147,
      "derivations": 6,
@@ -4471,11 +4471,11 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 1,
+      "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
       "verdict_ms": 2
      },
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -4491,7 +4491,7 @@
     "inferred": 6,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.1,
+    "oo_ms": 11.2,
     "refutation": false,
     "triples_loaded": 14
    },
@@ -4499,7 +4499,7 @@
     {
      "added_by_saturation": 127,
      "asserted": 14,
-     "check_wall_ms": 30.4,
+     "check_wall_ms": 25.1,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 147,
      "derivations": 6,
@@ -4526,7 +4526,7 @@
       "structural_and_hypotheses_ms": 0,
       "verdict_ms": 2
      },
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -4539,7 +4539,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 14.9,
+    "oo_ms": 11.4,
     "refutation": false,
     "triples_loaded": 14
    },
@@ -4547,7 +4547,53 @@
     {
      "added_by_saturation": 129,
      "asserted": 14,
-     "check_wall_ms": 31.4,
+     "check_wall_ms": 25.5,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 143,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-op",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing _:xOwlRlPr1.Full.BNode.axiomNode 3 0 <http://www.w3.org/2002/07/owl#sameAs> _:xOwlRlPr1.Full.BNode.axiomNode 3 0 .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 14,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 1,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 2
+     },
+     "total_ms": 3,
+     "verdict": "certified-consistent"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "FS2RDF-propertychain-2-annotated-ar"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 10.9,
+    "refutation": false,
+    "triples_loaded": 14
+   },
+   "runs": [
+    {
+     "added_by_saturation": 129,
+     "asserted": 14,
+     "check_wall_ms": 26.4,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 143,
      "derivations": 0,
@@ -4570,55 +4616,9 @@
      "timings": {
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
-     },
-     "total_ms": 3,
-     "verdict": "certified-consistent"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "FS2RDF-propertychain-2-annotated-ar"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 13.5,
-    "refutation": false,
-    "triples_loaded": 14
-   },
-   "runs": [
-    {
-     "added_by_saturation": 129,
-     "asserted": 14,
-     "check_wall_ms": 33.9,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 143,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-op",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing _:xOwlRlPr1.Full.BNode.axiomNode 3 0 <http://www.w3.org/2002/07/owl#sameAs> _:xOwlRlPr1.Full.BNode.axiomNode 3 0 .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 14,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
       "verdict_ms": 2
      },
-     "total_ms": 4,
+     "total_ms": 3,
      "verdict": "certified-consistent"
     }
    ],
@@ -4631,7 +4631,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.4,
+    "oo_ms": 12.3,
     "refutation": false,
     "triples_loaded": 9
    },
@@ -4639,7 +4639,7 @@
     {
      "added_by_saturation": 118,
      "asserted": 9,
-     "check_wall_ms": 31.8,
+     "check_wall_ms": 27.0,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 127,
      "derivations": 0,
@@ -4664,7 +4664,7 @@
       "structural_and_hypotheses_ms": 0,
       "verdict_ms": 2
      },
-     "total_ms": 4,
+     "total_ms": 3,
      "verdict": "certified-consistent"
     }
    ],
@@ -4677,7 +4677,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 14.3,
+    "oo_ms": 14.0,
     "refutation": false,
     "triples_loaded": 9
    },
@@ -4685,7 +4685,7 @@
     {
      "added_by_saturation": 118,
      "asserted": 9,
-     "check_wall_ms": 37.4,
+     "check_wall_ms": 25.1,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 127,
      "derivations": 0,
@@ -4707,10 +4707,10 @@
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
       "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
-      "verdict_ms": 3
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 2
      },
-     "total_ms": 4,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -4726,7 +4726,7 @@
     "inferred": 3,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 17.3,
+    "oo_ms": 11.1,
     "refutation": false,
     "triples_loaded": 7
    },
@@ -4734,7 +4734,7 @@
     {
      "added_by_saturation": 113,
      "asserted": 7,
-     "check_wall_ms": 30.9,
+     "check_wall_ms": 25.0,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 123,
      "derivations": 3,
@@ -4757,11 +4757,11 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 1,
+      "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
       "verdict_ms": 2
      },
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -4777,7 +4777,7 @@
     "inferred": 3,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 19.0,
+    "oo_ms": 11.1,
     "refutation": false,
     "triples_loaded": 7
    },
@@ -4785,7 +4785,7 @@
     {
      "added_by_saturation": 113,
      "asserted": 7,
-     "check_wall_ms": 31.0,
+     "check_wall_ms": 25.1,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 123,
      "derivations": 3,
@@ -4812,7 +4812,7 @@
       "structural_and_hypotheses_ms": 0,
       "verdict_ms": 2
      },
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -4827,7 +4827,7 @@
     "inferred": 1,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.8,
+    "oo_ms": 11.4,
     "refutation": false,
     "triples_loaded": 2
    },
@@ -4835,7 +4835,57 @@
     {
      "added_by_saturation": 102,
      "asserted": 2,
-     "check_wall_ms": 29.8,
+     "check_wall_ms": 24.0,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 105,
+     "derivations": 1,
+     "engine_failing_rules": [
+      "eq-ref",
+      "eq-trans",
+      "eq-rep-s",
+      "eq-rep-o",
+      "cls-thing",
+      "cls-nothing1",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/a> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/a> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 2,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 1
+     },
+     "total_ms": 1,
+     "verdict": "certified-consistent"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "FS2RDF-same-individual-2-ar"
+  },
+  {
+   "oo": {
+    "by_rule": {
+     "eq-sym": 1
+    },
+    "inferred": 1,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.1,
+    "refutation": false,
+    "triples_loaded": 2
+   },
+   "runs": [
+    {
+     "added_by_saturation": 102,
+     "asserted": 2,
+     "check_wall_ms": 25.6,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 105,
      "derivations": 1,
@@ -4861,56 +4911,6 @@
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
       "verdict_ms": 2
-     },
-     "total_ms": 2,
-     "verdict": "certified-consistent"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "FS2RDF-same-individual-2-ar"
-  },
-  {
-   "oo": {
-    "by_rule": {
-     "eq-sym": 1
-    },
-    "inferred": 1,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 13.0,
-    "refutation": false,
-    "triples_loaded": 2
-   },
-   "runs": [
-    {
-     "added_by_saturation": 102,
-     "asserted": 2,
-     "check_wall_ms": 30.0,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 105,
-     "derivations": 1,
-     "engine_failing_rules": [
-      "eq-ref",
-      "eq-trans",
-      "eq-rep-s",
-      "eq-rep-o",
-      "cls-thing",
-      "cls-nothing1",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/a> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/a> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 2,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
-      "verdict_ms": 1
      },
      "total_ms": 2,
      "verdict": "certified-consistent"
@@ -4929,7 +4929,7 @@
     "inferred": 12,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.6,
+    "oo_ms": 11.8,
     "refutation": false,
     "triples_loaded": 13
    },
@@ -4937,7 +4937,7 @@
     {
      "added_by_saturation": 115,
      "asserted": 13,
-     "check_wall_ms": 31.1,
+     "check_wall_ms": 25.7,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 140,
      "derivations": 12,
@@ -4960,11 +4960,11 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 1,
+      "verdict_ms": 2
      },
-     "total_ms": 4,
+     "total_ms": 3,
      "verdict": "certified-consistent"
     }
    ],
@@ -4981,7 +4981,7 @@
     "inferred": 12,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 16.9,
+    "oo_ms": 11.1,
     "refutation": false,
     "triples_loaded": 13
    },
@@ -4989,7 +4989,7 @@
     {
      "added_by_saturation": 115,
      "asserted": 13,
-     "check_wall_ms": 33.2,
+     "check_wall_ms": 25.5,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 140,
      "derivations": 12,
@@ -5012,9 +5012,9 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 0,
+      "parse_ms": 1,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
+      "verdict_ms": 2
      },
      "total_ms": 3,
      "verdict": "certified-consistent"
@@ -5029,7 +5029,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 14.4,
+    "oo_ms": 11.1,
     "refutation": false,
     "triples_loaded": 9
    },
@@ -5037,7 +5037,7 @@
     {
      "added_by_saturation": 123,
      "asserted": 9,
-     "check_wall_ms": 34.4,
+     "check_wall_ms": 25.1,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 132,
      "derivations": 0,
@@ -5059,9 +5059,9 @@
      "timings": {
       "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
+      "verdict_ms": 2
      },
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -5074,7 +5074,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.8,
+    "oo_ms": 11.3,
     "refutation": false,
     "triples_loaded": 9
    },
@@ -5082,7 +5082,7 @@
     {
      "added_by_saturation": 123,
      "asserted": 9,
-     "check_wall_ms": 30.6,
+     "check_wall_ms": 26.5,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 132,
      "derivations": 0,
@@ -5102,11 +5102,11 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 1,
+      "verdict_ms": 1
      },
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -5119,14 +5119,14 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 1,
-    "oo_ms": 14.5,
+    "oo_ms": 11.0,
     "refutation": true,
     "triples_loaded": 5
    },
    "runs": [
     {
      "asserted": 5,
-     "check_wall_ms": 28.2,
+     "check_wall_ms": 22.3,
      "derivations": 0,
      "expected": "certified-inconsistent",
      "hypotheses": "O1Hyp",
@@ -5137,9 +5137,9 @@
      "refute_rule": "prp-asyp",
      "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
      "timings": {
-      "parse_ms": 0,
+      "parse_ms": 1,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 1
+      "verdict_ms": 0
      },
      "total_ms": 1,
      "verdict": "certified-inconsistent"
@@ -5154,14 +5154,14 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 1,
-    "oo_ms": 13.7,
+    "oo_ms": 10.6,
     "refutation": true,
     "triples_loaded": 5
    },
    "runs": [
     {
      "asserted": 5,
-     "check_wall_ms": 28.4,
+     "check_wall_ms": 22.3,
      "derivations": 0,
      "expected": "certified-inconsistent",
      "hypotheses": "O1Hyp",
@@ -5172,8 +5172,8 @@
      "refute_rule": "prp-asyp",
      "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
      "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
+      "parse_ms": 1,
+      "structural_and_hypotheses_ms": 0,
       "verdict_ms": 0
      },
      "total_ms": 1,
@@ -5182,646 +5182,6 @@
    ],
    "source": "oo-ofn-reader",
    "test": "New-Feature-AsymmetricProperty-001"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 13.6,
-    "refutation": false,
-    "triples_loaded": 9
-   },
-   "runs": [
-    {
-     "added_by_saturation": 121,
-     "asserted": 9,
-     "check_wall_ms": 30.8,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 130,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-cls",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing _:xOwlRlPr1.Full.BNode.axiomNode 2 0 <http://www.w3.org/2002/07/owl#sameAs> _:xOwlRlPr1.Full.BNode.axiomNode 2 0 .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 9,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 1
-     },
-     "total_ms": 3,
-     "verdict": "certified-consistent"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "New-Feature-AxiomAnnotations-001"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 13.4,
-    "refutation": false,
-    "triples_loaded": 9
-   },
-   "runs": [
-    {
-     "added_by_saturation": 121,
-     "asserted": 9,
-     "check_wall_ms": 30.1,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 130,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-cls",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing _:xOwlRlPr1.Full.BNode.axiomNode 2 0 <http://www.w3.org/2002/07/owl#sameAs> _:xOwlRlPr1.Full.BNode.axiomNode 2 0 .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 9,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
-     },
-     "total_ms": 3,
-     "verdict": "certified-consistent"
-    }
-   ],
-   "source": "oo-ofn-reader",
-   "test": "New-Feature-AxiomAnnotations-001"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 1,
-    "oo_ms": 13.8,
-    "refutation": true,
-    "triples_loaded": 6
-   },
-   "runs": [
-    {
-     "asserted": 6,
-     "check_wall_ms": 28.9,
-     "derivations": 0,
-     "expected": "certified-inconsistent",
-     "hypotheses": "O1Hyp",
-     "kind": "InconsistencyTest",
-     "oo_answer": "inconsistent",
-     "rdf_o1": 6,
-     "rdf_o2": 0,
-     "refute_rule": "prp-pdw",
-     "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
-      "verdict_ms": 0
-     },
-     "total_ms": 1,
-     "verdict": "certified-inconsistent"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "New-Feature-DisjointDataProperties-001"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 1,
-    "oo_ms": 13.8,
-    "refutation": true,
-    "triples_loaded": 6
-   },
-   "runs": [
-    {
-     "asserted": 6,
-     "check_wall_ms": 30.5,
-     "derivations": 0,
-     "expected": "certified-inconsistent",
-     "hypotheses": "O1Hyp",
-     "kind": "InconsistencyTest",
-     "oo_answer": "inconsistent",
-     "rdf_o1": 6,
-     "rdf_o2": 0,
-     "refute_rule": "prp-pdw",
-     "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
-      "verdict_ms": 0
-     },
-     "total_ms": 1,
-     "verdict": "certified-inconsistent"
-    }
-   ],
-   "source": "oo-ofn-reader",
-   "test": "New-Feature-DisjointDataProperties-001"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 15.6,
-    "refutation": false,
-    "triples_loaded": 15
-   },
-   "runs": [
-    {
-     "added_by_saturation": 130,
-     "asserted": 15,
-     "check_wall_ms": 40.9,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 145,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-dp",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Petre> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Petre> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 15,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
-      "verdict_ms": 4
-     },
-     "total_ms": 5,
-     "verdict": "certified-consistent"
-    },
-    {
-     "check_wall_ms": 31.1,
-     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
-     "expected": "certified-entailed",
-     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
-     "kind": "PositiveEntailmentTest",
-     "oo_answer": "entailed",
-     "total_ms": 1,
-     "verdict": "refused"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "New-Feature-DisjointDataProperties-002"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 13.6,
-    "refutation": false,
-    "triples_loaded": 15
-   },
-   "runs": [
-    {
-     "added_by_saturation": 130,
-     "asserted": 15,
-     "check_wall_ms": 32.2,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 145,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-dp",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Petre> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Petre> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 15,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
-     },
-     "total_ms": 4,
-     "verdict": "certified-consistent"
-    },
-    {
-     "check_wall_ms": 28.6,
-     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
-     "expected": "certified-entailed",
-     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
-     "kind": "PositiveEntailmentTest",
-     "oo_answer": "entailed",
-     "total_ms": 1,
-     "verdict": "refused"
-    }
-   ],
-   "source": "oo-ofn-reader",
-   "test": "New-Feature-DisjointDataProperties-002"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 16.7,
-    "refutation": false,
-    "triples_loaded": 6
-   },
-   "runs": [
-    {
-     "added_by_saturation": 113,
-     "asserted": 6,
-     "check_wall_ms": 30.4,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 119,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-op",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 6,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
-     },
-     "total_ms": 3,
-     "verdict": "certified-consistent"
-    },
-    {
-     "check_wall_ms": 29.9,
-     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
-     "expected": "certified-entailed",
-     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
-     "kind": "PositiveEntailmentTest",
-     "oo_answer": "not-entailed",
-     "total_ms": 0,
-     "verdict": "refused"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "New-Feature-DisjointObjectProperties-001"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 24.5,
-    "refutation": false,
-    "triples_loaded": 6
-   },
-   "runs": [
-    {
-     "added_by_saturation": 113,
-     "asserted": 6,
-     "check_wall_ms": 58.0,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 119,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-op",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 6,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
-      "verdict_ms": 3
-     },
-     "total_ms": 4,
-     "verdict": "certified-consistent"
-    },
-    {
-     "check_wall_ms": 30.9,
-     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
-     "expected": "certified-entailed",
-     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
-     "kind": "PositiveEntailmentTest",
-     "oo_answer": "not-entailed",
-     "total_ms": 1,
-     "verdict": "refused"
-    }
-   ],
-   "source": "oo-ofn-reader",
-   "test": "New-Feature-DisjointObjectProperties-001"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 16.1,
-    "refutation": false,
-    "triples_loaded": 15
-   },
-   "runs": [
-    {
-     "added_by_saturation": 125,
-     "asserted": 15,
-     "check_wall_ms": 40.8,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 140,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-op",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 15,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
-      "verdict_ms": 4
-     },
-     "total_ms": 5,
-     "verdict": "certified-consistent"
-    },
-    {
-     "check_wall_ms": 31.2,
-     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
-     "expected": "certified-entailed",
-     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
-     "kind": "PositiveEntailmentTest",
-     "oo_answer": "entailed",
-     "total_ms": 1,
-     "verdict": "refused"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "New-Feature-DisjointObjectProperties-002"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 14.9,
-    "refutation": false,
-    "triples_loaded": 15
-   },
-   "runs": [
-    {
-     "added_by_saturation": 125,
-     "asserted": 15,
-     "check_wall_ms": 32.7,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 140,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-op",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 15,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
-     },
-     "total_ms": 4,
-     "verdict": "certified-consistent"
-    },
-    {
-     "check_wall_ms": 28.8,
-     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
-     "expected": "certified-entailed",
-     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
-     "kind": "PositiveEntailmentTest",
-     "oo_answer": "entailed",
-     "total_ms": 1,
-     "verdict": "refused"
-    }
-   ],
-   "source": "oo-ofn-reader",
-   "test": "New-Feature-DisjointObjectProperties-002"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 1,
-    "oo_ms": 13.8,
-    "refutation": true,
-    "triples_loaded": 4
-   },
-   "runs": [
-    {
-     "asserted": 4,
-     "check_wall_ms": 29.5,
-     "derivations": 0,
-     "expected": "certified-inconsistent",
-     "hypotheses": "O1Hyp",
-     "kind": "InconsistencyTest",
-     "oo_answer": "inconsistent",
-     "rdf_o1": 4,
-     "rdf_o2": 0,
-     "refute_rule": "prp-irp",
-     "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
-      "verdict_ms": 0
-     },
-     "total_ms": 1,
-     "verdict": "certified-inconsistent"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "New-Feature-IrreflexiveProperty-001"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 1,
-    "oo_ms": 15.4,
-    "refutation": true,
-    "triples_loaded": 4
-   },
-   "runs": [
-    {
-     "asserted": 4,
-     "check_wall_ms": 31.1,
-     "derivations": 0,
-     "expected": "certified-inconsistent",
-     "hypotheses": "O1Hyp",
-     "kind": "InconsistencyTest",
-     "oo_answer": "inconsistent",
-     "rdf_o1": 4,
-     "rdf_o2": 0,
-     "refute_rule": "prp-irp",
-     "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 0
-     },
-     "total_ms": 0,
-     "verdict": "certified-inconsistent"
-    }
-   ],
-   "source": "oo-ofn-reader",
-   "test": "New-Feature-IrreflexiveProperty-001"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 14.6,
-    "refutation": false,
-    "triples_loaded": 11
-   },
-   "runs": [
-    {
-     "added_by_saturation": 133,
-     "asserted": 11,
-     "check_wall_ms": 37.2,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 144,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-cls",
-      "scm-dp",
-      "prp-ap",
-      "dt-type1",
-      "prp-key"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 11,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
-     },
-     "total_ms": 4,
-     "verdict": "certified-consistent"
-    },
-    {
-     "check_wall_ms": 36.6,
-     "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
-     "engine_closure": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-cls",
-      "scm-dp",
-      "prp-ap",
-      "dt-type1",
-      "prp-key"
-     ],
-     "expected": "certified-entailed",
-     "failed_check": "noCheck (engine closure, completed)",
-     "kind": "PositiveEntailmentTest",
-     "not_derived": [
-      "<http://example.org/Peter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Peter_Griffin> ."
-     ],
-     "oo_answer": "not-entailed",
-     "total_ms": 4,
-     "verdict": "refused"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "New-Feature-Keys-003"
   },
   {
    "oo": {
@@ -5831,13 +5191,581 @@
     "oo_exit": 0,
     "oo_ms": 13.3,
     "refutation": false,
+    "triples_loaded": 9
+   },
+   "runs": [
+    {
+     "added_by_saturation": 121,
+     "asserted": 9,
+     "check_wall_ms": 25.0,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 130,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-cls",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing _:xOwlRlPr1.Full.BNode.axiomNode 2 0 <http://www.w3.org/2002/07/owl#sameAs> _:xOwlRlPr1.Full.BNode.axiomNode 2 0 .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 9,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 1
+     },
+     "total_ms": 1,
+     "verdict": "certified-consistent"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "New-Feature-AxiomAnnotations-001"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.2,
+    "refutation": false,
+    "triples_loaded": 9
+   },
+   "runs": [
+    {
+     "added_by_saturation": 121,
+     "asserted": 9,
+     "check_wall_ms": 24.7,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 130,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-cls",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing _:xOwlRlPr1.Full.BNode.axiomNode 2 0 <http://www.w3.org/2002/07/owl#sameAs> _:xOwlRlPr1.Full.BNode.axiomNode 2 0 .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 9,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 1
+     },
+     "total_ms": 1,
+     "verdict": "certified-consistent"
+    }
+   ],
+   "source": "oo-ofn-reader",
+   "test": "New-Feature-AxiomAnnotations-001"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 1,
+    "oo_ms": 13.7,
+    "refutation": true,
+    "triples_loaded": 6
+   },
+   "runs": [
+    {
+     "asserted": 6,
+     "check_wall_ms": 23.2,
+     "derivations": 0,
+     "expected": "certified-inconsistent",
+     "hypotheses": "O1Hyp",
+     "kind": "InconsistencyTest",
+     "oo_answer": "inconsistent",
+     "rdf_o1": 6,
+     "rdf_o2": 0,
+     "refute_rule": "prp-pdw",
+     "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
+     "timings": {
+      "parse_ms": 1,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 0
+     },
+     "total_ms": 1,
+     "verdict": "certified-inconsistent"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "New-Feature-DisjointDataProperties-001"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 1,
+    "oo_ms": 11.3,
+    "refutation": true,
+    "triples_loaded": 6
+   },
+   "runs": [
+    {
+     "asserted": 6,
+     "check_wall_ms": 23.6,
+     "derivations": 0,
+     "expected": "certified-inconsistent",
+     "hypotheses": "O1Hyp",
+     "kind": "InconsistencyTest",
+     "oo_answer": "inconsistent",
+     "rdf_o1": 6,
+     "rdf_o2": 0,
+     "refute_rule": "prp-pdw",
+     "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 1,
+      "verdict_ms": 0
+     },
+     "total_ms": 1,
+     "verdict": "certified-inconsistent"
+    }
+   ],
+   "source": "oo-ofn-reader",
+   "test": "New-Feature-DisjointDataProperties-001"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 12.3,
+    "refutation": false,
+    "triples_loaded": 15
+   },
+   "runs": [
+    {
+     "added_by_saturation": 130,
+     "asserted": 15,
+     "check_wall_ms": 26.8,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 145,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-dp",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Petre> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Petre> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 15,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 3
+     },
+     "total_ms": 3,
+     "verdict": "certified-consistent"
+    },
+    {
+     "check_wall_ms": 23.4,
+     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
+     "expected": "certified-entailed",
+     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
+     "kind": "PositiveEntailmentTest",
+     "oo_answer": "entailed",
+     "total_ms": 0,
+     "verdict": "refused"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "New-Feature-DisjointDataProperties-002"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 12.4,
+    "refutation": false,
+    "triples_loaded": 15
+   },
+   "runs": [
+    {
+     "added_by_saturation": 130,
+     "asserted": 15,
+     "check_wall_ms": 26.3,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 145,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-dp",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Petre> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Petre> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 15,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 1,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 2
+     },
+     "total_ms": 4,
+     "verdict": "certified-consistent"
+    },
+    {
+     "check_wall_ms": 25.7,
+     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
+     "expected": "certified-entailed",
+     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
+     "kind": "PositiveEntailmentTest",
+     "oo_answer": "entailed",
+     "total_ms": 0,
+     "verdict": "refused"
+    }
+   ],
+   "source": "oo-ofn-reader",
+   "test": "New-Feature-DisjointDataProperties-002"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.7,
+    "refutation": false,
+    "triples_loaded": 6
+   },
+   "runs": [
+    {
+     "added_by_saturation": 113,
+     "asserted": 6,
+     "check_wall_ms": 24.6,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 119,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-op",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 6,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 2
+     },
+     "total_ms": 2,
+     "verdict": "certified-consistent"
+    },
+    {
+     "check_wall_ms": 25.1,
+     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
+     "expected": "certified-entailed",
+     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
+     "kind": "PositiveEntailmentTest",
+     "oo_answer": "not-entailed",
+     "total_ms": 1,
+     "verdict": "refused"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "New-Feature-DisjointObjectProperties-001"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.2,
+    "refutation": false,
+    "triples_loaded": 6
+   },
+   "runs": [
+    {
+     "added_by_saturation": 113,
+     "asserted": 6,
+     "check_wall_ms": 25.9,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 119,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-op",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 6,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 1,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 1
+     },
+     "total_ms": 2,
+     "verdict": "certified-consistent"
+    },
+    {
+     "check_wall_ms": 24.0,
+     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
+     "expected": "certified-entailed",
+     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
+     "kind": "PositiveEntailmentTest",
+     "oo_answer": "not-entailed",
+     "total_ms": 1,
+     "verdict": "refused"
+    }
+   ],
+   "source": "oo-ofn-reader",
+   "test": "New-Feature-DisjointObjectProperties-001"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.8,
+    "refutation": false,
+    "triples_loaded": 15
+   },
+   "runs": [
+    {
+     "added_by_saturation": 125,
+     "asserted": 15,
+     "check_wall_ms": 27.8,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 140,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-op",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 15,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 1,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 2
+     },
+     "total_ms": 3,
+     "verdict": "certified-consistent"
+    },
+    {
+     "check_wall_ms": 23.2,
+     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
+     "expected": "certified-entailed",
+     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
+     "kind": "PositiveEntailmentTest",
+     "oo_answer": "entailed",
+     "total_ms": 0,
+     "verdict": "refused"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "New-Feature-DisjointObjectProperties-002"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 12.3,
+    "refutation": false,
+    "triples_loaded": 15
+   },
+   "runs": [
+    {
+     "added_by_saturation": 125,
+     "asserted": 15,
+     "check_wall_ms": 27.6,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 140,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-op",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 15,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 2
+     },
+     "total_ms": 3,
+     "verdict": "certified-consistent"
+    },
+    {
+     "check_wall_ms": 26.2,
+     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
+     "expected": "certified-entailed",
+     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
+     "kind": "PositiveEntailmentTest",
+     "oo_answer": "entailed",
+     "total_ms": 1,
+     "verdict": "refused"
+    }
+   ],
+   "source": "oo-ofn-reader",
+   "test": "New-Feature-DisjointObjectProperties-002"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 1,
+    "oo_ms": 12.8,
+    "refutation": true,
+    "triples_loaded": 4
+   },
+   "runs": [
+    {
+     "asserted": 4,
+     "check_wall_ms": 25.0,
+     "derivations": 0,
+     "expected": "certified-inconsistent",
+     "hypotheses": "O1Hyp",
+     "kind": "InconsistencyTest",
+     "oo_answer": "inconsistent",
+     "rdf_o1": 4,
+     "rdf_o2": 0,
+     "refute_rule": "prp-irp",
+     "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 0
+     },
+     "total_ms": 0,
+     "verdict": "certified-inconsistent"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "New-Feature-IrreflexiveProperty-001"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 1,
+    "oo_ms": 11.9,
+    "refutation": true,
+    "triples_loaded": 4
+   },
+   "runs": [
+    {
+     "asserted": 4,
+     "check_wall_ms": 23.2,
+     "derivations": 0,
+     "expected": "certified-inconsistent",
+     "hypotheses": "O1Hyp",
+     "kind": "InconsistencyTest",
+     "oo_answer": "inconsistent",
+     "rdf_o1": 4,
+     "rdf_o2": 0,
+     "refute_rule": "prp-irp",
+     "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 0
+     },
+     "total_ms": 0,
+     "verdict": "certified-inconsistent"
+    }
+   ],
+   "source": "oo-ofn-reader",
+   "test": "New-Feature-IrreflexiveProperty-001"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.5,
+    "refutation": false,
     "triples_loaded": 11
    },
    "runs": [
     {
      "added_by_saturation": 133,
      "asserted": 11,
-     "check_wall_ms": 30.5,
+     "check_wall_ms": 28.0,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 144,
      "derivations": 0,
@@ -5862,13 +5790,85 @@
      "timings": {
       "parse_ms": 1,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
+      "verdict_ms": 1
      },
-     "total_ms": 4,
+     "total_ms": 3,
      "verdict": "certified-consistent"
     },
     {
-     "check_wall_ms": 33.2,
+     "check_wall_ms": 25.2,
+     "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
+     "engine_closure": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-cls",
+      "scm-dp",
+      "prp-ap",
+      "dt-type1",
+      "prp-key"
+     ],
+     "expected": "certified-entailed",
+     "failed_check": "noCheck (engine closure, completed)",
+     "kind": "PositiveEntailmentTest",
+     "not_derived": [
+      "<http://example.org/Peter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Peter_Griffin> ."
+     ],
+     "oo_answer": "not-entailed",
+     "total_ms": 2,
+     "verdict": "refused"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "New-Feature-Keys-003"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.1,
+    "refutation": false,
+    "triples_loaded": 11
+   },
+   "runs": [
+    {
+     "added_by_saturation": 133,
+     "asserted": 11,
+     "check_wall_ms": 25.2,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 144,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-cls",
+      "scm-dp",
+      "prp-ap",
+      "dt-type1",
+      "prp-key"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 11,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 1,
+      "verdict_ms": 1
+     },
+     "total_ms": 2,
+     "verdict": "certified-consistent"
+    },
+    {
+     "check_wall_ms": 25.0,
      "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
      "engine_closure": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
      "engine_failing_rules": [
@@ -5901,7 +5901,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 14.2,
+    "oo_ms": 12.7,
     "refutation": false,
     "triples_loaded": 11
    },
@@ -5909,7 +5909,7 @@
     {
      "added_by_saturation": 133,
      "asserted": 11,
-     "check_wall_ms": 50.4,
+     "check_wall_ms": 26.0,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 144,
      "derivations": 0,
@@ -5934,176 +5934,47 @@
      "timings": {
       "parse_ms": 1,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 4
-     },
-     "total_ms": 5,
-     "verdict": "certified-consistent"
-    },
-    {
-     "added_by_saturation": 133,
-     "asserted": 11,
-     "check_wall_ms": 65.0,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 144,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-cls",
-      "scm-dp",
-      "prp-ap",
-      "dt-type1",
-      "prp-key"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
-     "expected": "certified-not-entailed",
-     "hypotheses": "PR1CorrectedHyp",
-     "kind": "NegativeEntailmentTest",
-     "oo_answer": "not-entailed",
-     "rdf_o1": 11,
-     "rdf_o2": 2,
-     "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
-     "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 1,
-      "verdict_ms": 4
-     },
-     "total_ms": 7,
-     "verdict": "certified-not-entailed"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "New-Feature-Keys-004"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 19.7,
-    "refutation": false,
-    "triples_loaded": 11
-   },
-   "runs": [
-    {
-     "added_by_saturation": 133,
-     "asserted": 11,
-     "check_wall_ms": 41.6,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 144,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-cls",
-      "scm-dp",
-      "prp-ap",
-      "dt-type1",
-      "prp-key"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 11,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
-     },
-     "total_ms": 4,
-     "verdict": "certified-consistent"
-    },
-    {
-     "added_by_saturation": 133,
-     "asserted": 11,
-     "check_wall_ms": 37.4,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 144,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-cls",
-      "scm-dp",
-      "prp-ap",
-      "dt-type1",
-      "prp-key"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
-     "expected": "certified-not-entailed",
-     "hypotheses": "PR1CorrectedHyp",
-     "kind": "NegativeEntailmentTest",
-     "oo_answer": "not-entailed",
-     "rdf_o1": 11,
-     "rdf_o2": 2,
-     "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 1,
       "verdict_ms": 2
-     },
-     "total_ms": 4,
-     "verdict": "certified-not-entailed"
-    }
-   ],
-   "source": "oo-ofn-reader",
-   "test": "New-Feature-Keys-004"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 15.1,
-    "refutation": false,
-    "triples_loaded": 9
-   },
-   "runs": [
-    {
-     "added_by_saturation": 141,
-     "asserted": 9,
-     "check_wall_ms": 36.7,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 150,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-cls",
-      "scm-dp",
-      "prp-ap",
-      "dt-type1",
-      "prp-key"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Peter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Peter> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 9,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
      },
      "total_ms": 3,
      "verdict": "certified-consistent"
+    },
+    {
+     "added_by_saturation": 133,
+     "asserted": 11,
+     "check_wall_ms": 25.1,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 144,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-cls",
+      "scm-dp",
+      "prp-ap",
+      "dt-type1",
+      "prp-key"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
+     "expected": "certified-not-entailed",
+     "hypotheses": "PR1CorrectedHyp",
+     "kind": "NegativeEntailmentTest",
+     "oo_answer": "not-entailed",
+     "rdf_o1": 11,
+     "rdf_o2": 2,
+     "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 1,
+      "verdict_ms": 1
+     },
+     "total_ms": 3,
+     "verdict": "certified-not-entailed"
     }
    ],
    "source": "w3c-rdfxml",
-   "test": "New-Feature-Keys-005"
+   "test": "New-Feature-Keys-004"
   },
   {
    "oo": {
@@ -6111,7 +5982,88 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 17.0,
+    "oo_ms": 12.1,
+    "refutation": false,
+    "triples_loaded": 11
+   },
+   "runs": [
+    {
+     "added_by_saturation": 133,
+     "asserted": 11,
+     "check_wall_ms": 24.5,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 144,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-cls",
+      "scm-dp",
+      "prp-ap",
+      "dt-type1",
+      "prp-key"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 11,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 1,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 2
+     },
+     "total_ms": 3,
+     "verdict": "certified-consistent"
+    },
+    {
+     "added_by_saturation": 133,
+     "asserted": 11,
+     "check_wall_ms": 24.2,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 144,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-cls",
+      "scm-dp",
+      "prp-ap",
+      "dt-type1",
+      "prp-key"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/StPeter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/StPeter> .",
+     "expected": "certified-not-entailed",
+     "hypotheses": "PR1CorrectedHyp",
+     "kind": "NegativeEntailmentTest",
+     "oo_answer": "not-entailed",
+     "rdf_o1": 11,
+     "rdf_o2": 2,
+     "theorem": "OwlRlPr1.Bridge.not_entailed_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 2
+     },
+     "total_ms": 2,
+     "verdict": "certified-not-entailed"
+    }
+   ],
+   "source": "oo-ofn-reader",
+   "test": "New-Feature-Keys-004"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.0,
     "refutation": false,
     "triples_loaded": 9
    },
@@ -6119,7 +6071,7 @@
     {
      "added_by_saturation": 141,
      "asserted": 9,
-     "check_wall_ms": 48.8,
+     "check_wall_ms": 25.5,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 150,
      "derivations": 0,
@@ -6142,11 +6094,59 @@
      "rdf_o2": 0,
      "theorem": "OwlRlPr1.Bridge.consistent_tab",
      "timings": {
-      "parse_ms": 1,
+      "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 4
+      "verdict_ms": 2
      },
-     "total_ms": 5,
+     "total_ms": 2,
+     "verdict": "certified-consistent"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "New-Feature-Keys-005"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.6,
+    "refutation": false,
+    "triples_loaded": 9
+   },
+   "runs": [
+    {
+     "added_by_saturation": 141,
+     "asserted": 9,
+     "check_wall_ms": 26.8,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 150,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-cls",
+      "scm-dp",
+      "prp-ap",
+      "dt-type1",
+      "prp-key"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Peter> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Peter> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 9,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 0,
+      "structural_and_hypotheses_ms": 1,
+      "verdict_ms": 1
+     },
+     "total_ms": 2,
      "verdict": "certified-consistent"
     }
    ],
@@ -6159,13 +6159,13 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 22.4,
+    "oo_ms": 11.4,
     "refutation": false,
     "triples_loaded": 10
    },
    "runs": [
     {
-     "check_wall_ms": 64.2,
+     "check_wall_ms": 25.4,
      "detail": "a false-headed rule fires: [eq-diff1]",
      "engine_closure": "not closed under eq-ref: missing <http://example.org/hasName> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/hasName> .",
      "engine_failing_rules": [
@@ -6183,7 +6183,7 @@
      "failed_check": "consCheck (engine closure, completed)",
      "kind": "InconsistencyTest",
      "oo_answer": "consistent",
-     "total_ms": 6,
+     "total_ms": 2,
      "verdict": "refused"
     }
    ],
@@ -6196,13 +6196,13 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 24.0,
+    "oo_ms": 11.4,
     "refutation": false,
     "triples_loaded": 10
    },
    "runs": [
     {
-     "check_wall_ms": 51.1,
+     "check_wall_ms": 25.0,
      "detail": "a false-headed rule fires: [eq-diff1]",
      "engine_closure": "not closed under eq-ref: missing <http://example.org/hasName> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/hasName> .",
      "engine_failing_rules": [
@@ -6220,7 +6220,7 @@
      "failed_check": "consCheck (engine closure, completed)",
      "kind": "InconsistencyTest",
      "oo_answer": "consistent",
-     "total_ms": 6,
+     "total_ms": 2,
      "verdict": "refused"
     }
    ],
@@ -6233,14 +6233,14 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 1,
-    "oo_ms": 22.8,
+    "oo_ms": 11.5,
     "refutation": true,
     "triples_loaded": 7
    },
    "runs": [
     {
      "asserted": 7,
-     "check_wall_ms": 35.7,
+     "check_wall_ms": 23.2,
      "derivations": 0,
      "expected": "certified-inconsistent",
      "hypotheses": "O1Hyp",
@@ -6251,11 +6251,11 @@
      "refute_rule": "prp-npa2",
      "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
      "timings": {
-      "parse_ms": 0,
+      "parse_ms": 1,
       "structural_and_hypotheses_ms": 0,
       "verdict_ms": 0
      },
-     "total_ms": 0,
+     "total_ms": 1,
      "verdict": "certified-inconsistent"
     }
    ],
@@ -6268,14 +6268,14 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 1,
-    "oo_ms": 14.6,
+    "oo_ms": 11.1,
     "refutation": true,
     "triples_loaded": 7
    },
    "runs": [
     {
      "asserted": 7,
-     "check_wall_ms": 28.4,
+     "check_wall_ms": 24.4,
      "derivations": 0,
      "expected": "certified-inconsistent",
      "hypotheses": "O1Hyp",
@@ -6286,11 +6286,11 @@
      "refute_rule": "prp-npa2",
      "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
      "timings": {
-      "parse_ms": 0,
+      "parse_ms": 1,
       "structural_and_hypotheses_ms": 0,
       "verdict_ms": 0
      },
-     "total_ms": 0,
+     "total_ms": 1,
      "verdict": "certified-inconsistent"
     }
    ],
@@ -6303,14 +6303,14 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 1,
-    "oo_ms": 16.2,
+    "oo_ms": 14.4,
     "refutation": true,
     "triples_loaded": 7
    },
    "runs": [
     {
      "asserted": 7,
-     "check_wall_ms": 29.8,
+     "check_wall_ms": 24.3,
      "derivations": 0,
      "expected": "certified-inconsistent",
      "hypotheses": "O1Hyp",
@@ -6338,14 +6338,14 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 1,
-    "oo_ms": 13.4,
+    "oo_ms": 12.5,
     "refutation": true,
     "triples_loaded": 7
    },
    "runs": [
     {
      "asserted": 7,
-     "check_wall_ms": 28.8,
+     "check_wall_ms": 24.1,
      "derivations": 0,
      "expected": "certified-inconsistent",
      "hypotheses": "O1Hyp",
@@ -6356,11 +6356,11 @@
      "refute_rule": "prp-npa1",
      "theorem": "OwlRlPr1.Bridge.inconsistent_tab",
      "timings": {
-      "parse_ms": 1,
+      "parse_ms": 0,
       "structural_and_hypotheses_ms": 0,
       "verdict_ms": 0
      },
-     "total_ms": 1,
+     "total_ms": 0,
      "verdict": "certified-inconsistent"
     }
    ],
@@ -6373,7 +6373,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.7,
+    "oo_ms": 12.3,
     "refutation": false,
     "triples_loaded": 11
    },
@@ -6381,7 +6381,77 @@
     {
      "added_by_saturation": 122,
      "asserted": 11,
-     "check_wall_ms": 33.5,
+     "check_wall_ms": 25.5,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 133,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-op",
+      "prp-ap",
+      "dt-type1",
+      "prp-spo2"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Lois> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Lois> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 11,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 1,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 2
+     },
+     "total_ms": 3,
+     "verdict": "certified-consistent"
+    },
+    {
+     "check_wall_ms": 25.7,
+     "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
+     "engine_closure": "not closed under eq-ref: missing <http://example.org/Lois> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Lois> .",
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "scm-op",
+      "prp-ap",
+      "dt-type1",
+      "prp-spo2"
+     ],
+     "expected": "certified-entailed",
+     "failed_check": "noCheck (engine closure, completed)",
+     "kind": "PositiveEntailmentTest",
+     "not_derived": [
+      "<http://example.org/Stewie> <http://example.org/hasAunt> <http://example.org/Carol> ."
+     ],
+     "oo_answer": "not-entailed",
+     "total_ms": 3,
+     "verdict": "refused"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "New-Feature-ObjectPropertyChain-001"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 11.0,
+    "refutation": false,
+    "triples_loaded": 11
+   },
+   "runs": [
+    {
+     "added_by_saturation": 122,
+     "asserted": 11,
+     "check_wall_ms": 24.8,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 133,
      "derivations": 0,
@@ -6407,81 +6477,11 @@
       "structural_and_hypotheses_ms": 1,
       "verdict_ms": 2
      },
-     "total_ms": 4,
-     "verdict": "certified-consistent"
-    },
-    {
-     "check_wall_ms": 32.4,
-     "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
-     "engine_closure": "not closed under eq-ref: missing <http://example.org/Lois> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Lois> .",
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-op",
-      "prp-ap",
-      "dt-type1",
-      "prp-spo2"
-     ],
-     "expected": "certified-entailed",
-     "failed_check": "noCheck (engine closure, completed)",
-     "kind": "PositiveEntailmentTest",
-     "not_derived": [
-      "<http://example.org/Stewie> <http://example.org/hasAunt> <http://example.org/Carol> ."
-     ],
-     "oo_answer": "not-entailed",
-     "total_ms": 4,
-     "verdict": "refused"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "New-Feature-ObjectPropertyChain-001"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 13.7,
-    "refutation": false,
-    "triples_loaded": 11
-   },
-   "runs": [
-    {
-     "added_by_saturation": 122,
-     "asserted": 11,
-     "check_wall_ms": 31.0,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 133,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "scm-op",
-      "prp-ap",
-      "dt-type1",
-      "prp-spo2"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Lois> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Lois> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 11,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 0,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 3
-     },
      "total_ms": 3,
      "verdict": "certified-consistent"
     },
     {
-     "check_wall_ms": 31.8,
+     "check_wall_ms": 25.5,
      "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
      "engine_closure": "not closed under eq-ref: missing <http://example.org/Lois> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Lois> .",
      "engine_failing_rules": [
@@ -6500,7 +6500,7 @@
       "<http://example.org/Stewie> <http://example.org/hasAunt> <http://example.org/Carol> ."
      ],
      "oo_answer": "not-entailed",
-     "total_ms": 4,
+     "total_ms": 3,
      "verdict": "refused"
     }
    ],
@@ -6513,7 +6513,7 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.4,
+    "oo_ms": 12.4,
     "refutation": false,
     "triples_loaded": 12
    },
@@ -6521,7 +6521,65 @@
     {
      "added_by_saturation": 135,
      "asserted": 12,
-     "check_wall_ms": 30.3,
+     "check_wall_ms": 25.8,
+     "closure": "engine closure completed by untrusted saturation",
+     "closure_size": 147,
+     "derivations": 0,
+     "engine_failing_rules": [
+      "eq-ref",
+      "cls-thing",
+      "cls-nothing1",
+      "cls-maxqc3",
+      "scm-cls",
+      "scm-op",
+      "prp-ap",
+      "dt-type1"
+     ],
+     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
+     "expected": "certified-consistent",
+     "hypotheses": "O1Hyp",
+     "kind": "ConsistencyTest",
+     "oo_answer": "consistent",
+     "rdf_o1": 12,
+     "rdf_o2": 0,
+     "theorem": "OwlRlPr1.Bridge.consistent_tab",
+     "timings": {
+      "parse_ms": 1,
+      "structural_and_hypotheses_ms": 0,
+      "verdict_ms": 1
+     },
+     "total_ms": 2,
+     "verdict": "certified-consistent"
+    },
+    {
+     "check_wall_ms": 23.6,
+     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
+     "expected": "certified-entailed",
+     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
+     "kind": "PositiveEntailmentTest",
+     "oo_answer": "entailed",
+     "total_ms": 0,
+     "verdict": "refused"
+    }
+   ],
+   "source": "w3c-rdfxml",
+   "test": "New-Feature-ObjectQCR-002"
+  },
+  {
+   "oo": {
+    "by_rule": {},
+    "inferred": 0,
+    "ok": true,
+    "oo_exit": 0,
+    "oo_ms": 10.9,
+    "refutation": false,
+    "triples_loaded": 12
+   },
+   "runs": [
+    {
+     "added_by_saturation": 135,
+     "asserted": 12,
+     "check_wall_ms": 26.3,
      "closure": "engine closure completed by untrusted saturation",
      "closure_size": 147,
      "derivations": 0,
@@ -6552,65 +6610,7 @@
      "verdict": "certified-consistent"
     },
     {
-     "check_wall_ms": 30.2,
-     "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
-     "expected": "certified-entailed",
-     "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
-     "kind": "PositiveEntailmentTest",
-     "oo_answer": "entailed",
-     "total_ms": 1,
-     "verdict": "refused"
-    }
-   ],
-   "source": "w3c-rdfxml",
-   "test": "New-Feature-ObjectQCR-002"
-  },
-  {
-   "oo": {
-    "by_rule": {},
-    "inferred": 0,
-    "ok": true,
-    "oo_exit": 0,
-    "oo_ms": 13.2,
-    "refutation": false,
-    "triples_loaded": 12
-   },
-   "runs": [
-    {
-     "added_by_saturation": 135,
-     "asserted": 12,
-     "check_wall_ms": 30.4,
-     "closure": "engine closure completed by untrusted saturation",
-     "closure_size": 147,
-     "derivations": 0,
-     "engine_failing_rules": [
-      "eq-ref",
-      "cls-thing",
-      "cls-nothing1",
-      "cls-maxqc3",
-      "scm-cls",
-      "scm-op",
-      "prp-ap",
-      "dt-type1"
-     ],
-     "engine_incomplete": "not closed under eq-ref: missing <http://example.org/Stewie> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/Stewie> .",
-     "expected": "certified-consistent",
-     "hypotheses": "O1Hyp",
-     "kind": "ConsistencyTest",
-     "oo_answer": "consistent",
-     "rdf_o1": 12,
-     "rdf_o2": 0,
-     "theorem": "OwlRlPr1.Bridge.consistent_tab",
-     "timings": {
-      "parse_ms": 1,
-      "structural_and_hypotheses_ms": 0,
-      "verdict_ms": 2
-     },
-     "total_ms": 3,
-     "verdict": "certified-consistent"
-    },
-    {
-     "check_wall_ms": 29.0,
+     "check_wall_ms": 23.7,
      "detail": "decided false; the guarded variant fails too, at O1.DeclaresIndividuals (repair (a), guarded variant)",
      "expected": "certified-entailed",
      "failed_check": "hypothesis O2.RepairedO2 (repairs (c) and (d))",
@@ -6629,23 +6629,23 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 15.8,
+    "oo_ms": 11.5,
     "refutation": false,
     "triples_loaded": 4
    },
    "runs": [
     {
-     "check_wall_ms": 36.5,
+     "check_wall_ms": 24.7,
      "detail": "decided false; the guarded variant fails too, at O1.InRL: RLGrammar",
      "expected": "certified-consistent",
      "failed_check": "hypothesis O1.InRL: RLGrammar",
      "kind": "ConsistencyTest",
      "oo_answer": "consistent",
-     "total_ms": 0,
+     "total_ms": 1,
      "verdict": "refused"
     },
     {
-     "check_wall_ms": 29.2,
+     "check_wall_ms": 23.4,
      "detail": "decided false; the guarded variant fails too, at O1.InRL: RLGrammar",
      "expected": "certified-entailed",
      "failed_check": "hypothesis O1.InRL: RLGrammar",
@@ -6664,13 +6664,13 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.7,
+    "oo_ms": 10.8,
     "refutation": false,
     "triples_loaded": 4
    },
    "runs": [
     {
-     "check_wall_ms": 28.2,
+     "check_wall_ms": 23.1,
      "detail": "decided false; the guarded variant fails too, at O1.InRL: RLGrammar",
      "expected": "certified-consistent",
      "failed_check": "hypothesis O1.InRL: RLGrammar",
@@ -6680,13 +6680,13 @@
      "verdict": "refused"
     },
     {
-     "check_wall_ms": 27.7,
+     "check_wall_ms": 23.5,
      "detail": "decided false; the guarded variant fails too, at O1.InRL: RLGrammar",
      "expected": "certified-entailed",
      "failed_check": "hypothesis O1.InRL: RLGrammar",
      "kind": "PositiveEntailmentTest",
      "oo_answer": "not-entailed",
-     "total_ms": 1,
+     "total_ms": 0,
      "verdict": "refused"
     }
    ],
@@ -6721,13 +6721,13 @@
     "inferred": 806,
     "ok": true,
     "oo_exit": 1,
-    "oo_ms": 21.2,
+    "oo_ms": 17.9,
     "refutation": true,
     "triples_loaded": 322
    },
    "runs": [
     {
-     "check_wall_ms": 37.1,
+     "check_wall_ms": 28.8,
      "detail": "1 asserted triples are not in RDF(O1) (1 without blank nodes), 1 triples of RDF(O1) are not asserted (1 without blank nodes)",
      "expected": null,
      "failed_check": "structural: asserted graph = RDF(O1)",
@@ -6739,7 +6739,7 @@
       "<http://example.org/ofn#i> <http://example.org/ofn#name> \"Ian \\\"the \\\\ quoted\\\"\"@en-gb"
      ],
      "oo_answer": "inconsistent",
-     "total_ms": 9,
+     "total_ms": 6,
      "verdict": "refused"
     }
    ],
@@ -6754,13 +6754,13 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.4,
+    "oo_ms": 13.6,
     "refutation": false,
     "triples_loaded": 13
    },
    "runs": [
     {
-     "check_wall_ms": 31.7,
+     "check_wall_ms": 26.2,
      "detail": "a false-headed rule fires: [eq-diff1]",
      "engine_closure": "not closed under eq-ref: missing <http://example.org/a> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/a> .",
      "engine_failing_rules": [
@@ -6777,7 +6777,7 @@
      "failed_check": "consCheck (engine closure, completed)",
      "kind": "InconsistencyTest",
      "oo_answer": "consistent",
-     "total_ms": 4,
+     "total_ms": 2,
      "verdict": "refused"
     }
    ],
@@ -6790,13 +6790,13 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.3,
+    "oo_ms": 12.0,
     "refutation": false,
     "triples_loaded": 6
    },
    "runs": [
     {
-     "check_wall_ms": 30.6,
+     "check_wall_ms": 27.2,
      "detail": "a false-headed rule fires: [eq-diff1]",
      "engine_closure": "not closed under eq-ref: missing <http://example.org/a> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/a> .",
      "engine_failing_rules": [
@@ -6812,7 +6812,7 @@
      "failed_check": "consCheck (engine closure, completed)",
      "kind": "InconsistencyTest",
      "oo_answer": "consistent",
-     "total_ms": 3,
+     "total_ms": 2,
      "verdict": "refused"
     }
    ],
@@ -6825,13 +6825,13 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.0,
+    "oo_ms": 11.2,
     "refutation": false,
     "triples_loaded": 10
    },
    "runs": [
     {
-     "check_wall_ms": 31.3,
+     "check_wall_ms": 24.2,
      "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
      "engine_closure": "not closed under eq-ref: missing <http://example.org/b> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/b> .",
      "engine_failing_rules": [
@@ -6864,13 +6864,13 @@
     "inferred": 0,
     "ok": true,
     "oo_exit": 0,
-    "oo_ms": 13.4,
+    "oo_ms": 10.1,
     "refutation": false,
     "triples_loaded": 11
    },
    "runs": [
     {
-     "check_wall_ms": 32.5,
+     "check_wall_ms": 24.5,
      "detail": "the closure contains every ground triple of RDF(O2), but the certificate does not derive RDF(O2)",
      "engine_closure": "not closed under eq-ref: missing <http://example.org/b> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/b> .",
      "engine_failing_rules": [
@@ -6917,7 +6917,7 @@
   "oo_profile": "owl-rl-ext",
   "oo_runs": 81,
   "oo_version": "open-ontologies v2.2.0 (fa0a10f2)",
-  "pr1_cert_commit": "ebe77cb",
+  "pr1_cert_commit": "202c3e2",
   "pr1_queries": {
    "by_side": {
     "oo-derived": {
@@ -6928,7 +6928,7 @@
      "refused": 4
     }
    },
-   "check_total_ms": 2949.4,
+   "check_total_ms": 2259.4,
    "checks": 89,
    "oo_said_no_closure_says_yes": 3,
    "refusals_by_check": {
@@ -7022,9 +7022,9 @@
   },
   "tests": 41,
   "timing_ms": {
-   "check_max": 65.0,
-   "check_total": 3365.8,
-   "oo_total": 1223.3
+   "check_max": 28.8,
+   "check_total": 2535.0,
+   "oo_total": 961.0
   },
   "verdicts": {
    "certified-consistent": 60,
