@@ -1,6 +1,7 @@
 import OwlRlPr1.Full.Complete.Theorem
 import OwlRlPr1.Full.Complete.Finding
 import OwlRlPr1.Full.Complete.NonVacuity
+import OwlRlPr1.Full.Complete.Guarded
 
 /-!
 # Axiom pins for the completeness development
@@ -693,6 +694,96 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.safe_O1e
 
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.NI_resp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.NI_resp
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.foex_of_assertions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.foex_of_assertions
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.jg_model' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.jg_model
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.keep_nmJ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.keep_nmJ
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.key_nm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.key_nm
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.nmJ_q' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.nmJ_q
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.ok_of_mem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.ok_of_mem
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.reinterp_Jg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.reinterp_Jg
+
+/-- info: 'OwlRlPr1.Full.Complete.Ctx.sat_hasKey_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.Ctx.sat_hasKey_lift
+
+/-- info: 'OwlRlPr1.Full.Complete.GuardedNV.k_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.GuardedNV.k_complete
+
+/-- info: 'OwlRlPr1.Full.Complete.GuardedNV.k_dentails' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.GuardedNV.k_dentails
+
+/-- info: 'OwlRlPr1.Full.Complete.GuardedNV.k_fresh' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.GuardedNV.k_fresh
+
+/-- info: 'OwlRlPr1.Full.Complete.GuardedNV.k_hyp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.GuardedNV.k_hyp
+
+/-- info: 'OwlRlPr1.Full.Complete.GuardedNV.k_not_anonFree' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.GuardedNV.k_not_anonFree
+
+/-- info: 'OwlRlPr1.Full.Complete.GuardedNV.k_overMap' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.GuardedNV.k_overMap
+
+/-- info: 'OwlRlPr1.Full.Complete.complete_guarded_gen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.complete_guarded_gen
+
+/-- info: 'OwlRlPr1.Full.Complete.dtAll_of' does not depend on any axioms -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.dtAll_of
+
+/-- info: 'OwlRlPr1.Full.Complete.pr1RepairedGuardedXY_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.pr1RepairedGuardedXY_complete
+
+/-- info: 'OwlRlPr1.Full.Complete.pr1RepairedGuarded_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.pr1RepairedGuarded_complete
+
+/-- info: 'OwlRlPr1.Full.Complete.pr1RepairedGuarded_complete_of_noDatatypeDefinition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.pr1RepairedGuarded_complete_of_noDatatypeDefinition
+
+/-- info: 'OwlRlPr1.Full.Complete.prpKeyNamed_ap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.prpKeyNamed_ap
+
+/-- info: 'OwlRlPr1.Full.Complete.rules47K_of' does not depend on any axioms -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.rules47K_of
+
 /-- info: 'OwlRlPr1.Full.Complete.Ctx.clsN_iff' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.Ctx.clsN_iff
@@ -880,6 +971,198 @@ other two pin files.
 /-- info: 'OwlRlPr1.Full.Complete.Ctx.val_lit' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.Ctx.val_lit
+
+/-- info: 'OwlRlPr1.Full.Complete.atLeast_congr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.atLeast_congr
+
+/-- info: 'OwlRlPr1.Full.Complete.atLeast_inl' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.atLeast_inl
+
+/-- info: 'OwlRlPr1.Full.Complete.atMost_congr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.atMost_congr
+
+/-- info: 'OwlRlPr1.Full.Complete.atMost_inl' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.atMost_inl
+
+/-- info: 'OwlRlPr1.Full.Complete.chain_inr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.chain_inr
+
+/-- info: 'OwlRlPr1.Full.Complete.chain_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.chain_lift
+
+/-- info: 'OwlRlPr1.Full.Complete.exactly_congr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.exactly_congr
+
+/-- info: 'OwlRlPr1.Full.Complete.exactly_inl' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.exactly_inl
+
+/-- info: 'OwlRlPr1.Full.Complete.extAll_inl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.extAll_inl
+
+/-- info: 'OwlRlPr1.Full.Complete.extAny_inl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.extAny_inl
+
+/-- info: 'OwlRlPr1.Full.Complete.ext_inl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.ext_inl
+
+/-- info: 'OwlRlPr1.Full.Complete.isSubAll_mem' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.isSubAll_mem
+
+/-- info: 'OwlRlPr1.Full.Complete.isSuperAll_mem' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.isSuperAll_mem
+
+/-- info: 'OwlRlPr1.Full.Complete.lefts_of' does not depend on any axioms -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lefts_of
+
+/-- info: 'OwlRlPr1.Full.Complete.liftInd_named_not' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.liftInd_named_not
+
+/-- info: 'OwlRlPr1.Full.Complete.liftInd_named_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.liftInd_named_of
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_cls_inl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_cls_inl
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_cls_inr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_cls_inr
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_dpRel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_dpRel
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_dp_cases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_dp_cases
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_dp_inl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_dp_inl
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_dp_inr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_dp_inr
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_dr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_dr
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_drAll' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_drAll
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_drAny' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_drAny
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_dt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_dt
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_ind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_ind
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_lit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_lit
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_named_inl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_named_inl
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_ope_cases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_ope_cases
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_ope_inl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_ope_inl
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_ope_inr_l' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_ope_inr_l
+
+/-- info: 'OwlRlPr1.Full.Complete.lift_ope_inr_r' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.lift_ope_inr_r
+
+/-- info: 'OwlRlPr1.Full.Complete.nodup_map_inl' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.nodup_map_inl
+
+/-- info: 'OwlRlPr1.Full.Complete.ok_append' does not depend on any axioms -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.ok_append
+
+/-- info: 'OwlRlPr1.Full.Complete.ok_dp' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.ok_dp
+
+/-- info: 'OwlRlPr1.Full.Complete.ok_dp'' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.ok_dp'
+
+/-- info: 'OwlRlPr1.Full.Complete.ok_dpUses' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.ok_dpUses
+
+/-- info: 'OwlRlPr1.Full.Complete.ok_flatMap_op' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.ok_flatMap_op
+
+/-- info: 'OwlRlPr1.Full.Complete.ok_inds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.ok_inds
+
+/-- info: 'OwlRlPr1.Full.Complete.ok_op' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.ok_op
+
+/-- info: 'OwlRlPr1.Full.Complete.sat_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.sat_lift
+
+/-- info: 'OwlRlPr1.Full.Complete.subAll_inr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.subAll_inr
+
+/-- info: 'OwlRlPr1.Full.Complete.subAny_inr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.subAny_inr
+
+/-- info: 'OwlRlPr1.Full.Complete.sub_inr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.sub_inr
+
+/-- info: 'OwlRlPr1.Full.Complete.unlift_pr1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.unlift_pr1
+
+/-- info: 'OwlRlPr1.Full.Complete.usesL_mem' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.usesL_mem
+
+/-- info: 'OwlRlPr1.Full.Complete.wfAll_mem' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.wfAll_mem
 
 /-- info: 'OwlRlPr1.Full.Complete.Axiom.litIn_toRDF' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
