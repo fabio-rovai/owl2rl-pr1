@@ -1,0 +1,9 @@
+Prefix(:=<http://example.org/>)
+Ontology(
+Declaration(ObjectProperty(:r))
+Declaration(ObjectProperty(:s))
+Declaration(ObjectProperty(:t))
+SubObjectPropertyOf(ObjectPropertyChain(:r :s) :t)
+ObjectPropertyAssertion(:r :a :b)
+ObjectPropertyAssertion(:s :b :c)
+)

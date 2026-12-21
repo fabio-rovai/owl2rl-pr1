@@ -553,7 +553,8 @@ def check (a : Args) : CM (List (String × Json)) := do
     dump C
     if noCheck tab G1 G2 C then
       return common ++ [("verdict", Json.str "certified-not-entailed"),
-        ("theorem", Json.str "OwlRlPr1.Bridge.not_entailed_tab")] ++ closureJ (C.length != C0.length) C ++
+        ("theorem", Json.str "OwlRlPr1.Bridge.not_entailed_tab"),
+        ("hypotheses", Json.str "PR1CorrectedHyp")] ++ closureJ (C.length != C0.length) C ++
         [("timings", ← timing)]
     let I := Idx.build C
     let fired := firedBot I ((walkBound C).getD 1)
@@ -581,7 +582,8 @@ def check (a : Args) : CM (List (String × Json)) := do
     dump C
     if consCheck tab G1 C then
       return common ++ [("verdict", Json.str "certified-consistent"),
-        ("theorem", Json.str "OwlRlPr1.Bridge.consistent_tab")] ++ closureJ (C.length != C0.length) C ++
+        ("theorem", Json.str "OwlRlPr1.Bridge.consistent_tab"),
+        ("hypotheses", Json.str "O1Hyp")] ++ closureJ (C.length != C0.length) C ++
         [("timings", ← timing)]
     let fired := firedBot (Idx.build C) ((walkBound C).getD 1)
     let why := if !fired.isEmpty then s!"a false-headed rule fires: {fired.map RuleName.label}"

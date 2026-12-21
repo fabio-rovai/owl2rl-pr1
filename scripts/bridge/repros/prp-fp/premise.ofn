@@ -1,0 +1,8 @@
+Prefix(:=<http://example.org/>)
+Ontology(
+Declaration(ObjectProperty(:p))
+FunctionalObjectProperty(:p)
+ObjectPropertyAssertion(:p :x :a)
+ObjectPropertyAssertion(:p :x :b)
+DifferentIndividuals(:a :b)
+)

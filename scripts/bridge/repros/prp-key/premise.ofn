@@ -1,0 +1,10 @@
+Prefix(:=<http://example.org/>)
+Ontology(
+Declaration(Class(:C))
+Declaration(ObjectProperty(:r))
+HasKey(:C (:r) ())
+ClassAssertion(:C :a)
+ClassAssertion(:C :b)
+ObjectPropertyAssertion(:r :a :v)
+ObjectPropertyAssertion(:r :b :v)
+)
