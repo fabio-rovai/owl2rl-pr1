@@ -35,6 +35,8 @@ PR1CorrectedHyp adds three conditions to PR1RepairedHyp. The first one is repair
 
 Witnesses.lean checks that no counterexample depends on the gaps. Every witness ontology meets Structural Spec §5. The datatype maps of Finding 8 meet the §2.1 requirement. Finding 8 still holds, with both gaps closed. PR1 is still false for a datatype map that meets the §2.1 requirement.
 
+Xsd.lean gives a concrete datatype map, Dxsd. It contains xsd:integer, xsd:nonNegativeInteger and xsd:string. The lexical maps of XML Schema 1.1 are included in this map. The map meets CoincidesNNI. In Dxsd, `"5"` and `"6"` have distinct values and `"1"^^xsd:string` has a value. So, for a map that meets the §2.1 requirement, Finding 4 and the PROF-2 port hold.
+
 | Theorem | Statement |
 |---|---|
 | `pr1Corrected` | `PR1Corrected D rd` for every `D` and `rd`: completeness from `Complete.pr1Repaired2_complete`, soundness from `Sound.pr1_sound` |
@@ -45,6 +47,9 @@ Witnesses.lean checks that no counterexample depends on the gaps. Every witness 
 | `Witnesses.finding8_maps_coincide` | `D8`, `D9` and `Dbar` meet `CoincidesNNI`, since none contains xsd:nonNegativeInteger |
 | `Witnesses.finding8_survives_gaps`, `finding8_nonempty_survives_gaps` | the Finding 8 witnesses meet `PR1SoundHyp`; the Direct entailment holds and the first-order one fails |
 | `Witnesses.pr1_original_false_closed` | `¬ PR1Original Sound.Gap.Dnni rd`, with `CoincidesNNI Dnni` and a witness that meets `ReservedOK` |
+| `Xsd.Dxsd_coincides`, `Dxsd_separates` | `Dxsd` meets `CoincidesNNI` and `SeparatesCards` |
+| `Xsd.Dxsd_side_conditions` | `"5"` and `"6"` of xsd:integer have the values 5 and 6, and `"1"^^xsd:string` has a value |
+| `Xsd.prof1_Dxsd`, `pr1_fails_Dxsd`, `pr1_original_false_Dxsd` | Finding 4, the PROF-2 port and `¬ PR1Original Dxsd rd` for `Dxsd` |
 
 ## The full development
 
@@ -91,7 +96,8 @@ We use one syntax for all of OWL 2. We carve out OWL 2 RL with three decidable s
 | `OwlRlPr1/Full/Complete/Pins.lean` | 1467 | 362 axiom pins |
 | `OwlRlPr1/Full/Corrected/Theorem.lean` | 102 | `PR1CorrectedHyp`, `pr1Corrected`, `pr1CorrectedData`, `pr1CorrectedGuarded`, `pr1Corrected_nonvacuous` |
 | `OwlRlPr1/Full/Corrected/Witnesses.lean` | 84 | every counterexample meets Structural Spec §5 and the §2.1 requirement |
-| `OwlRlPr1/Full/Corrected/Pins.lean` | 46 | 9 axiom pins |
+| `OwlRlPr1/Full/Corrected/Xsd.lean` | 194 | `Dxsd`, a datatype map with xsd:integer, xsd:nonNegativeInteger and xsd:string, and the findings for it |
+| `OwlRlPr1/Full/Corrected/Pins.lean` | 83 | 18 axiom pins |
 
 ## The statements
 
@@ -365,7 +371,7 @@ The six equality rules are eq-ref, eq-sym, eq-trans, eq-rep-s, eq-rep-p and eq-r
 
 ## What is not proved
 
-We have done the proof in both directions of PR1Corrected, and of its two variants. PR1Repaired itself is false. Finding 8 refutes it, and so do Gaps A and B. We have not proved Finding 9 in Lean. We have also not proved the witness that shows the guards are not complete without declarations. We have not modelled imports. Every statement assumes there are no imports. Apart from xsd:nonNegativeInteger, which Gap B needs, we have not formalised the XSD value spaces. Therefore, every result holds for any datatype map that has the stated fields and meets the stated conditions.
+We have done the proof in both directions of PR1Corrected, and of its two variants. PR1Repaired itself is false. Finding 8 refutes it, and so do Gaps A and B. We have not proved Finding 9 in Lean. We have also not proved the witness that shows the guards are not complete without declarations. We have not modelled imports. Every statement assumes there are no imports. We have formalised the XSD value spaces only for xsd:nonNegativeInteger, which Gap B needs. We have also formalised the XSD value spaces for xsd:integer and xsd:string in Dxsd. We haven't formalised the facets. Therefore, every result holds for any datatype map that has the stated fields and meets the stated conditions.
 
 ## Prior art
 
