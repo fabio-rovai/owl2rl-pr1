@@ -266,8 +266,10 @@ space are called data values." Direct Semantics §2.1: "For each datatype DT
 ∈ NDT, the interpretation function ⋅ DT assigns to DT a set (DT)DT called the
 value space of DT." `D8` is therefore a datatype map, but the failure does
 not depend on its empty value space. In `D9`, `:foo` has the value space
-{true} and the lexical form "t", and a second datatype `:bar` has the value
-space {false} and the lexical form "f". O1e still makes (:foo)DT =
+{true} and an empty lexical space, as Structural Spec §9.4 says of a
+datatype defined by a datatype definition ("have empty lexical spaces and
+therefore they MUST NOT occur in literals"), and a second datatype `:bar`
+has the value space {false} and the lexical form "f". O1e still makes (:foo)DT =
 (rdfs:Literal)DT = ΔD, and ΔD contains false, so O1e is inconsistent with
 respect to `D9` and the rules still miss it. `Dbar` has `:bar` only, with a
 single data value; `D9` extends it by sending that value to false and adding
@@ -276,14 +278,14 @@ single data value; `D9` extends it by sending that value to false and adding
 
 def bar : IRI := .user "bar"
 
-/-- Two datatypes with disjoint nonempty value spaces: `:foo` with {true},
-`:bar` with {false}, each with one lexical form. -/
+/-- Two datatypes with disjoint nonempty value spaces: `:foo` with {true}
+and no lexical form (Structural Spec §9.4), `:bar` with {false} and the
+lexical form "f". -/
 def D9 : DatatypeMap where
   Val := Bool
   ndt := fun DT => DT == foo || DT == bar
   vs := fun DT v => (DT = foo ∧ v = true) ∨ (DT = bar ∧ v = false)
-  ls := fun DT LV =>
-    if DT = foo ∧ LV = "t" then some true else if DT = bar ∧ LV = "f" then some false else none
+  ls := fun DT LV => if DT = bar ∧ LV = "f" then some false else none
   nfs := fun _ _ _ => false
   fs := fun _ _ _ _ => False
   ndt_literal := by decide
@@ -291,16 +293,12 @@ def D9 : DatatypeMap where
     intro DT LV v h
     split at h
     · rename_i h'; rw [h'.1]; decide
-    · split at h
-      · rename_i h'; rw [h'.1]; decide
-      · exact nomatch h
+    · exact nomatch h
   ls_vs := by
     intro DT LV v h
     split at h
-    · rename_i h'; cases h; exact Or.inl ⟨h'.1, rfl⟩
-    · split at h
-      · rename_i h'; cases h; exact Or.inr ⟨h'.1, rfl⟩
-      · exact nomatch h
+    · rename_i h'; cases h; exact Or.inr ⟨h'.1, rfl⟩
+    · exact nomatch h
   nfs_ndt := fun _ _ _ h => nomatch h
   fs_vs := fun _ _ _ _ h => nomatch h
   val_vs := fun v => by
@@ -332,24 +330,28 @@ def Dbar : DatatypeMap where
   fs_vs := fun _ _ _ _ h => nomatch h
   val_vs := fun _ => ⟨bar, by decide, rfl⟩
 
-/-- Every datatype of `D9` has a nonempty value space and a nonempty lexical
-space, and the two value spaces are disjoint. -/
+/-- Every datatype of `D9` has a nonempty value space, the two value spaces
+are disjoint, `:foo` has an empty lexical space (Structural Spec §9.4) and
+`:bar` a nonempty one. -/
 theorem D9_nonempty :
-    (∀ DT, D9.ndt DT = true → (∃ v, D9.vs DT v) ∧ ∃ LV v, D9.ls DT LV = some v) ∧
+    (∀ DT, D9.ndt DT = true → ∃ v, D9.vs DT v) ∧
     ∀ v, ¬ (D9.vs foo v ∧ D9.vs bar v) := by
   refine ⟨fun DT h => ?_, fun v ⟨h1, h2⟩ => ?_⟩
   · have h' : DT = foo ∨ DT = bar := by
       simpa [D9, Bool.or_eq_true, beq_iff_eq] using h
     rcases h' with rfl | rfl
-    · exact ⟨⟨true, Or.inl ⟨rfl, rfl⟩⟩, "t", true, by simp [D9]⟩
-    · refine ⟨⟨false, Or.inr ⟨rfl, rfl⟩⟩, "f", false, ?_⟩
-      have : bar ≠ foo := by decide
-      simp [D9, this]
+    · exact ⟨true, Or.inl ⟨rfl, rfl⟩⟩
+    · exact ⟨false, Or.inr ⟨rfl, rfl⟩⟩
   · rcases h1 with ⟨-, rfl⟩ | ⟨h, -⟩
     · rcases h2 with ⟨h, -⟩ | ⟨-, h⟩
       · exact absurd h (by decide)
       · exact Bool.noConfusion h
     · exact absurd h (by decide)
+
+/-- `:foo` has no lexical form in `D9` and `:bar` has one. -/
+theorem D9_lexical : (∀ LV, D9.ls foo LV = none) ∧ D9.ls bar "f" = some false := by
+  have h : foo ≠ bar := by decide
+  exact ⟨fun LV => by simp [D9, h], by simp [D9]⟩
 
 /-- The same for `Dbar`. -/
 theorem Dbar_nonempty :
@@ -381,8 +383,7 @@ theorem D9_extends_Dbar :
       · exact absurd h hne
       · exact ⟨(), rfl⟩
     · show Option.map (fun _ => false) (if bar = bar ∧ LV = "f" then some () else none) =
-        (if bar = foo ∧ LV = "t" then some true else if bar = bar ∧ LV = "f" then some false
-          else none)
+        (if bar = bar ∧ LV = "f" then some false else none)
       by_cases h1 : LV = "f"
       · simp [h1, hne]
       · simp [h1, hne]

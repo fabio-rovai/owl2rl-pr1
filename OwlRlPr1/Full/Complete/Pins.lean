@@ -562,13 +562,17 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.D0_ndt
 
-/-- info: 'OwlRlPr1.Full.Complete.D9_extends_Dbar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'OwlRlPr1.Full.Complete.D9_extends_Dbar' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.D9_extends_Dbar
 
-/-- info: 'OwlRlPr1.Full.Complete.D9_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'OwlRlPr1.Full.Complete.D9_nonempty' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.D9_nonempty
+
+/-- info: 'OwlRlPr1.Full.Complete.D9_lexical' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.D9_lexical
 
 /-- info: 'OwlRlPr1.Full.Complete.Dbar_nonempty' depends on axioms: [propext] -/
 #guard_msgs in
