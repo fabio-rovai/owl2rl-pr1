@@ -1,0 +1,125 @@
+import OwlRlPr1.Full.Sound.ReadBack
+
+/-!
+# The soundness direction of the repaired Theorem PR1
+
+`PR1Repaired2` is `PR1Repaired` with two more hypotheses, each forced by a
+counterexample to the soundness direction of `PR1Repaired`
+(`Sound/Counterexample.lean`):
+
+* `reserved1`: O1 uses reserved IRIs only as the built-in entities of
+  Structural Spec Table 5 (`Ontology.ReservedOK`). OWL 2 DL requires this
+  (Structural Spec §5.1-§5.6), and `Ontology.InRL` does not check it.
+* `cards`: the datatype map gives the cardinality literals
+  "0"^^xsd:nonNegativeInteger and "1"^^xsd:nonNegativeInteger different
+  values if it gives them values (`DatatypeMap.SeparatesCards`). The OWL 2
+  datatype map does, and Direct Semantics §2.1 requires a datatype map that
+  contains xsd:nonNegativeInteger to agree with it; `DatatypeMap` does not.
+
+The soundness direction holds for both readings of the premise
+(`pr1Repaired2_sound`), and likewise for the two alternative repairs
+(`pr1RepairedDataRules2_sound`, `pr1RepairedGuarded2_sound`).
+
+The proof: from a model J of O1, `Sound/Model.lean` builds a first-order
+structure; all 78 rules hold in it (`Sound/Rules.lean`), RDF(O1) holds in it
+(`Sound/Axioms.lean`), so FO(RDF(O2)) holds in it by the entailment, and J
+then satisfies O2 (`Sound/ReadBack.lean`).
+-/
+
+set_option linter.constructorNameAsVariable false
+
+namespace OwlRlPr1
+namespace Full
+
+/-- The repaired hypotheses with the two further repairs. -/
+structure PR1Repaired2Hyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop extends PR1RepairedHyp D O1 O2 where
+  reserved1 : O1.ReservedOK
+  cards : D.SeparatesCards
+
+/-- Theorem PR1, repaired twice. -/
+def PR1Repaired2 (D : DatatypeMap) (rd : Reading) : Prop :=
+  ∀ O1 O2 : Ontology, PR1Repaired2Hyp D O1 O2 → PR1Conclusion D (RLTheory D) rd O1 O2
+
+/-- `PR1RepairedDataHyp` with the two further repairs. -/
+structure PR1RepairedDataRules2Hyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop
+    extends PR1RepairedDataHyp D O1 O2 where
+  reserved1 : O1.ReservedOK
+  cards : D.SeparatesCards
+
+def PR1RepairedDataRules2 (D : DatatypeMap) (rd : Reading) : Prop :=
+  ∀ O1 O2 : Ontology, PR1RepairedDataRules2Hyp D O1 O2 → PR1Conclusion D (RLTheoryData D) rd O1 O2
+
+/-- `PR1RepairedGuardedHyp` with the two further repairs. -/
+structure PR1RepairedGuarded2Hyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop
+    extends PR1RepairedGuardedHyp D O1 O2 where
+  reserved1 : O1.ReservedOK
+  cards : D.SeparatesCards
+
+def PR1RepairedGuarded2 (D : DatatypeMap) (rd : Reading) : Prop :=
+  ∀ O1 O2 : Ontology, PR1RepairedGuarded2Hyp D O1 O2 → PR1Conclusion D (RLTheoryGuarded D) rd O1 O2
+
+namespace Sound
+
+/-- The common argument: a rule set that holds in the structure built from
+every model of O1 is sound for O1 and O2. -/
+theorem sound_of {D : DatatypeMap} {Rs : Theory} (rd : Reading) {O1 O2 : Ontology}
+    (rl1 : O1.InRL) (map1 : O1.OverMap D) (pun1 : O1.NoPunning) (res1 : O1.ReservedOK)
+    (noAnn1 : O1.NoAnnotationPropertyAxioms) (rl2 : O2.InRL) (rep2 : O2.RepairedO2)
+    (map2 : O2.OverMap D) (keep : ∀ J : Interp D, J.Obj → Prop)
+    (keep_named : ∀ (J : Interp D) a, keep J (J.ind (.named a)))
+    (keep_anon : ∀ (J : Interp D), ∀ x ∈ O1.anons, keep J (J.ind (.anon x)))
+    (hR : ∀ (J : Interp D) (β' : BNode → E ⟨D, O1, J, keep J, keep_named J⟩)
+      (ρ : Var → E ⟨D, O1, J, keep J, keep_named J⟩),
+      ∀ φ, Rs φ → φ.sat (model ⟨D, O1, J, keep J, keep_named J⟩ β') ρ) :
+    FOEntails (Rs.add (rd.FO (RDF O1))) (FOex (RDF O2)) → DEntails D O1 O2 := by
+  intro hfo I ⟨f, hf⟩
+  let c : Ctx := ⟨D, O1, I.reinterp f, keep (I.reinterp f), keep_named (I.reinterp f)⟩
+  have hG : GHyp c :=
+    { o := ⟨pun1, res1, rl1.2.1.2.1, map1.1⟩, sat := hf, rl := rl1, noAnn := noAnn1,
+      anon := keep_anon (I.reinterp f) }
+  let ρ : Var → E c := fun _ => .junk
+  have h2 := hfo (model c (β c)) ρ (fun ψ hψ => by
+    rcases hψ with rfl | hψ
+    · exact FO_holds hG rd ρ
+    · exact hR _ (β c) ρ ψ hψ)
+  obtain ⟨β₂, hβ₂⟩ := sat_FOex.1 h2
+  exact ⟨f, readback (c := c) ⟨rl2, rep2, map2⟩ (holds2_of hβ₂)⟩
+
+/-- The soundness direction of `PR1Repaired2`, for both readings of the
+premise. -/
+theorem pr1Repaired2_sound (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology)
+    (h : PR1Repaired2Hyp D O1 O2) :
+    FOEntails ((RLTheory D).add (rd.FO (RDF O1))) (FOex (RDF O2)) → DEntails D O1 O2 :=
+  sound_of rd h.rl1 h.map1 h.pun1 h.reserved1 h.noAnn1 h.rl2 h.o2 h.map2 (fun J => J.named)
+    (fun J => J.named_ok) (fun J x hx => by rw [h.anon1] at hx; cases hx)
+    (fun _ _ ρ => models_RLTheory h.cards (fun _ h => h) ρ)
+
+/-- The soundness direction of `PR1RepairedDataRules2`: qualified data
+maximum cardinality allowed in O1, with cls-maxdqc1 and cls-maxdqc2 added. -/
+theorem pr1RepairedDataRules2_sound (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology)
+    (h : PR1RepairedDataRules2Hyp D O1 O2) :
+    FOEntails ((RLTheoryData D).add (rd.FO (RDF O1))) (FOex (RDF O2)) → DEntails D O1 O2 :=
+  sound_of rd h.rl1 h.map1 h.pun1 h.reserved1 h.noAnn1 h.rl2 h.o2 h.map2 (fun J => J.named)
+    (fun J => J.named_ok) (fun J x hx => by rw [h.anon1] at hx; cases hx)
+    (fun _ _ ρ => models_RLTheoryData h.cards (fun _ h => h) ρ)
+
+/-- The soundness direction of `PR1RepairedGuarded2`: anonymous individuals
+allowed in O1, prp-key guarded. The structure keeps every object, so it needs
+no condition on anonymous individuals. -/
+theorem pr1RepairedGuarded2_sound (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontology)
+    (h : PR1RepairedGuarded2Hyp D O1 O2) :
+    FOEntails ((RLTheoryGuarded D).add (rd.FO (RDF O1))) (FOex (RDF O2)) → DEntails D O1 O2 :=
+  sound_of rd h.rl1 h.map1 h.pun1 h.reserved1 h.noAnn1 h.rl2 h.o2 h.map2 (fun _ _ => True)
+    (fun _ _ => trivial) (fun _ _ _ => trivial)
+    (fun _ _ ρ => models_RLTheoryGuarded h.cards ρ)
+
+/-- So `PR1Repaired2` reduces to its "if" direction. -/
+theorem pr1Repaired2_iff_complete (D : DatatypeMap) (rd : Reading) :
+    PR1Repaired2 D rd ↔ ∀ O1 O2, PR1Repaired2Hyp D O1 O2 →
+      DEntails D O1 O2 → FOEntails ((RLTheory D).add (rd.FO (RDF O1))) (FOex (RDF O2)) :=
+  ⟨fun h O1 O2 hh => (h O1 O2 hh).1,
+   fun h O1 O2 hh => ⟨h O1 O2 hh, pr1Repaired2_sound D rd O1 O2 hh⟩⟩
+
+end Sound
+end Full
+end OwlRlPr1
