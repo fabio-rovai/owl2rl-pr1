@@ -21,3 +21,4 @@ import OwlRlPr1.Full.SafeModelRules
 import OwlRlPr1.Full.Port
 import OwlRlPr1.Full.Findings
 import OwlRlPr1.Full.NonVacuity
+import OwlRlPr1.Full.Pins
