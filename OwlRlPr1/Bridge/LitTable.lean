@@ -1,4 +1,4 @@
-import OwlRlPr1.Full.Complete.Statement
+import OwlRlPr1.Full.Corrected.Theorem
 
 /-!
 # A finite literal table, and the datatype maps that agree with it
@@ -19,11 +19,9 @@ that the OWL 2 datatype map agrees with it; trusting a verdict for that map
 means trusting, or formalising, that classification for the literals the
 table lists.
 
-Two conditions of the corrected statement live on the `sound` branch and are
-copied here verbatim until it merges: `ReservedIRIs` is `Ontology.ReservedOK`
-of `Full/Sound/Model.lean` and `SeparatesCards` is
-`DatatypeMap.SeparatesCards` with `cardLit` for `nnLit`. Both are restated
-under names that cannot clash with the originals.
+`separatesCards` derives `DatatypeMap.SeparatesCards` (Gap B, `Full/Sound/Model.lean`)
+from the table, so a verdict that needs it needs no further assumption on
+the map.
 -/
 
 set_option linter.constructorNameAsVariable false
@@ -32,29 +30,6 @@ namespace OwlRlPr1
 namespace Bridge
 
 open Full
-
-/-- `"n"^^xsd:nonNegativeInteger`, the cardinality literal of Table 1 (the
-`nnLit` of the `sound` branch). -/
-def cardLit (n : Nat) : Literal := ⟨toString n, V.xsdNonNegativeInteger⟩
-
-/-- The datatype map gives the cardinality literals 0 and 1 different values
-when it gives them values (`DatatypeMap.SeparatesCards` on `sound`). -/
-def SeparatesCards (D : DatatypeMap) : Prop :=
-  ∀ v, D.value (cardLit 0) = some v → D.value (cardLit 1) ≠ some v
-
-/-- Reserved IRIs identify only the built-in entities, Structural Spec
-§5.1-§5.6 (`Ontology.ReservedOK` on `sound`). -/
-def ReservedIRIs (O : Ontology) : Prop :=
-  ∀ u ∈ O.uses, u.1.isReserved = true → u ∈ builtinDecls
-
-instance (O : Ontology) : Decidable (ReservedIRIs O) := by
-  unfold ReservedIRIs; exact inferInstance
-
-/-- The hypotheses of the corrected statement as they will be on main:
-`PR1Repaired2Hyp`, reserved IRIs only as built-ins in O1, and a datatype map
-that separates the cardinality literals 0 and 1. -/
-def CorrectedHyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop :=
-  PR1Repaired2Hyp D O1 O2 ∧ ReservedIRIs O1 ∧ SeparatesCards D
 
 /-- Association-list lookup. -/
 def lookupL {α β : Type} [DecidableEq α] : List (α × β) → α → Option β
@@ -136,12 +111,12 @@ theorem vs_iff (h : tab.Agrees D) {lt : Literal} {c : Option Nat} {dt : IRI}
 /-- The table lists the cardinality literals 0 and 1 and does not give them
 the same value. -/
 def separates (tab : LitTable) : Bool :=
-  match tab.cls? (cardLit 0), tab.cls? (cardLit 1) with
+  match tab.cls? (nnLit 0), tab.cls? (nnLit 1) with
   | some (some k₀), some (some k₁) => k₀ != k₁
   | some _, some _ => true
   | _, _ => false
 
-theorem separatesCards (h : tab.Agrees D) (hs : tab.separates = true) : SeparatesCards D := by
+theorem separatesCards (h : tab.Agrees D) (hs : tab.separates = true) : D.SeparatesCards := by
   intro v h0 h1
   unfold separates at hs
   split at hs

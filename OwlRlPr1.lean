@@ -34,6 +34,9 @@ import OwlRlPr1.Full.Complete.Theorem
 import OwlRlPr1.Full.Complete.Finding
 import OwlRlPr1.Full.Complete.NonVacuity
 import OwlRlPr1.Full.Complete.Pins
+import OwlRlPr1.Full.Sound.Pins
+import OwlRlPr1.Full.Corrected.Theorem
+import OwlRlPr1.Full.Corrected.Pins
 import OwlRlPr1.Bridge.Match
 import OwlRlPr1.Bridge.LitTable
 import OwlRlPr1.Bridge.Closure
