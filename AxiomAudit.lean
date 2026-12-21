@@ -65,7 +65,7 @@ def inLibrary (env : Environment) (n : Name) : Bool :=
   -- every stated theorem has a pin
   let mut pinned : Std.HashSet String := {}
   for pf in ["OwlRlPr1/Fragment/Pins.lean", "OwlRlPr1/Full/Pins.lean",
-      "OwlRlPr1/Full/Complete/Pins.lean"] do
+      "OwlRlPr1/Full/Complete/Pins.lean", "OwlRlPr1/Bridge/Pins.lean"] do
     for l in (← IO.FS.readFile pf).splitOn "\n" do
       if l.startsWith "#print axioms " then
         pinned := pinned.insert ((l.drop 14).trimAscii.toString)
