@@ -10,13 +10,16 @@ counterexample to the soundness direction of `PR1Repaired` without it
 Recommendation does:
 
 * `reserved1`: O1 uses reserved IRIs only as the built-in entities of
-  Structural Spec Table 5 (`Ontology.ReservedOK`). OWL 2 DL requires this
-  (Structural Spec §5.1-§5.6), and `Ontology.InRL` does not check it.
+  Structural Spec Table 5 (`Ontology.ReservedOK`). This is exactly
+  Structural Spec §5.1-§5.6 (`Sound.Gap.reservedOK_iff_sec5`), which OWL 2
+  DL requires and `Ontology.InRL` does not check.
 * `cards`: the datatype map gives the cardinality literals
   "0"^^xsd:nonNegativeInteger and "1"^^xsd:nonNegativeInteger different
   values if it gives them values (`DatatypeMap.SeparatesCards`). The OWL 2
   datatype map does, and Direct Semantics §2.1 requires a datatype map that
-  contains xsd:nonNegativeInteger to agree with it; `DatatypeMap` does not.
+  contains xsd:nonNegativeInteger to agree with it; that requirement implies
+  the condition (`Sound.Gap.separates_of_coincides`), and `DatatypeMap` does
+  not impose it.
 
 The soundness direction holds for both readings of the premise
 (`pr1_sound`), and likewise for the two alternative repairs

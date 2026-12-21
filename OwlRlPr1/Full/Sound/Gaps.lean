@@ -36,8 +36,16 @@ soundness direction of `PR1Repaired` and both alternatives fails.
   map"), so this too is a gap of the formalisation and not a defect of the
   Recommendation. Repair: `DatatypeMap.SeparatesCards`.
 
-`pr1Sound_hyp_onv` shows `PR1SoundHyp` still holds of the non-vacuity
-instance, for a datatype map that meets the new condition.
+The last part shows the two new hypotheses ask for nothing beyond the
+Recommendation. `reservedOK_iff_sec5` proves `Ontology.ReservedOK` equal to
+the six reserved-vocabulary sentences of Structural Spec §5.1-§5.6, quoted
+clause by clause in `Ontology.Sec5`. `DatatypeMap.CoincidesNNI` states the
+§2.1 coincidence requirement for xsd:nonNegativeInteger, and
+`CoincidesNNI.separatesCards` proves it implies `SeparatesCards`. `Dnni` is a
+datatype map containing xsd:nonNegativeInteger that meets the requirement,
+and `pr1Sound_hyp_Dnni` gives `PR1SoundHyp` for it with both sides of the
+conclusion holding. `pr1Sound_hyp_onv` does the same for every datatype map
+that separates the cardinalities.
 -/
 
 set_option linter.constructorNameAsVariable false
@@ -379,6 +387,160 @@ theorem pr1Sound_hyp_onv (D : DatatypeMap) (hD : D.SeparatesCards) (rd : Reading
     FOEntails ((RLTheory D).add (rd.FO (RDF NonVacuity.Onv))) (FOex (RDF NonVacuity.O2nv)) :=
   ⟨⟨NonVacuity.onv_repaired_hyp D, by decide, hD⟩, NonVacuity.onv_dentails D,
     NonVacuity.onv_fo D rd⟩
+
+/-! ## The two conditions ask for nothing beyond the Recommendation -/
+
+/-- Structural Spec §5.1-§5.6 (https://www.w3.org/TR/owl2-syntax/) for one
+entity use, one clause per sentence; the reserved vocabulary is §2.4: "IRIs
+with prefixes rdf:, rdfs:, xsd:, and owl: constitute the reserved vocabulary
+of OWL 2" (`IRI.isReserved`).
+
+* §5.1: "IRIs from the reserved vocabulary other than owl:Thing and
+  owl:Nothing MUST NOT be used to identify classes in an OWL 2 DL ontology."
+* §5.2: "An IRI used to identify a datatype in an OWL 2 DL ontology MUST be
+  rdfs:Literal, or identify a datatype in the OWL 2 datatype map (see
+  Section 4), or not be in the reserved vocabulary of OWL 2 (see Section
+  2.4)."
+* §5.3: "IRIs from the reserved vocabulary other than owl:topObjectProperty
+  and owl:bottomObjectProperty MUST NOT be used to identify object
+  properties in an OWL 2 DL ontology."
+* §5.4: "IRIs from the reserved vocabulary other than owl:topDataProperty
+  and owl:bottomDataProperty MUST NOT be used to identify data properties in
+  an OWL 2 DL ontology."
+* §5.5: "IRIs from the reserved vocabulary other than the ones listed above
+  MUST NOT be used to identify annotation properties in an OWL 2 DL
+  ontology", the ones listed being `builtinAnnotationProperties`.
+* §5.6.1: "IRIs from the reserved vocabulary MUST NOT be used to identify
+  named individuals in an OWL 2 DL ontology." -/
+def Sec5Use : Use → Prop
+  | (i, .cls) => i.isReserved = true → i = V.owlThing ∨ i = V.owlNothing
+  | (i, .datatype) => i = V.rdfsLiteral ∨ i ∈ owl2DatatypeMapIRIs ∨ i.isReserved = false
+  | (i, .objectProperty) =>
+      i.isReserved = true → i = V.owlTopObjectProperty ∨ i = V.owlBottomObjectProperty
+  | (i, .dataProperty) =>
+      i.isReserved = true → i = V.owlTopDataProperty ∨ i = V.owlBottomDataProperty
+  | (i, .annotationProperty) => i.isReserved = true → i ∈ builtinAnnotationProperties
+  | (i, .individual) => i.isReserved = false
+
+/-- §5.1-§5.6 for every entity use of O. -/
+def Sec5 (O : Ontology) : Prop := ∀ u ∈ O.uses, Sec5Use u
+
+/-- For one use, "reserved only if built in" (Structural Spec Table 5) is
+exactly the §5 sentence for its entity type. -/
+theorem reservedUse_iff (u : Use) :
+    (u.1.isReserved = true → u ∈ builtinDecls) ↔ Sec5Use u := by
+  obtain ⟨i, k⟩ := u
+  cases k <;> cases hr : i.isReserved <;>
+    simp [Sec5Use, builtinDecls, hr, List.mem_map, or_comm, or_left_comm]
+
+/-- `Ontology.ReservedOK` is Structural Spec §5.1-§5.6. -/
+theorem reservedOK_iff_sec5 (O : Ontology) : O.ReservedOK ↔ Sec5 O :=
+  ⟨fun h u hu => (reservedUse_iff u).1 (h u hu), fun h u hu => (reservedUse_iff u).2 (h u hu)⟩
+
+/-- A non-empty finite-length sequence of decimal digits (#x30-#x39), read
+in base 10. -/
+def xsdDigits (ds : List Char) : Option Nat :=
+  if ds ≠ [] ∧ ds.all Char.isDigit = true then
+    some (ds.foldl (fun n c => 10 * n + (c.toNat - '0'.toNat)) 0)
+  else none
+
+/-- The lexical space and lexical mapping of xsd:nonNegativeInteger, XML
+Schema 1.1 Part 2 §3.4.20.1 (https://www.w3.org/TR/xmlschema11-2/), to which
+Structural Spec §4.1 defers ("the definitions of the value space, the
+lexical space, and the facet space are provided by XML Schema"):
+"nonNegativeInteger has a lexical representation consisting of an optional
+sign followed by a non-empty finite-length sequence of decimal digits
+(#x30-#x39). If the sign is omitted, the positive sign ('+') is assumed. If
+the sign is present, it must be "+" except for lexical forms denoting zero,
+which may be preceded by a positive ('+') or a negative ('-') sign."
+`none` means the string is not in the lexical space. -/
+def xsdNNILex (s : String) : Option Nat :=
+  match s.toList with
+  | '+' :: ds => xsdDigits ds
+  | '-' :: ds => (xsdDigits ds).bind fun n => if n = 0 then some 0 else none
+  | ds => xsdDigits ds
+
+/-- The examples of §3.4.20.1, "1, 0, 12678967543233, +100000", and the
+sign rules. -/
+theorem xsdNNILex_examples :
+    xsdNNILex "1" = some 1 ∧ xsdNNILex "0" = some 0 ∧
+    xsdNNILex "12678967543233" = some 12678967543233 ∧ xsdNNILex "+100000" = some 100000 ∧
+    xsdNNILex "-0" = some 0 ∧ xsdNNILex "-1" = none ∧ xsdNNILex "" = none ∧
+    xsdNNILex "+" = none ∧ xsdNNILex "1.0" = none := by decide
+
+/-- Direct Semantics §2.1 for xsd:nonNegativeInteger: "If, however, D
+contains a datatype DT from the OWL 2 datatype map, then NLS(DT), NFS(DT),
+(DT)DT, ( LV , DT )LS for each LV ∈ NLS(DT), and ( F , v )FS for each ( F , v
+) ∈ NFS(DT) are required to coincide with the definitions for DT in the
+OWL 2 datatype map." In the OWL 2 datatype map, (xsd:nonNegativeInteger)DT
+is "the infinite set {0,1,2,...}" (XML Schema 1.1 Part 2 §3.4.20) and
+NLS and ⋅LS are `xsdNNILex`.
+
+`Val` is an abstract type, so the values can only be required to coincide
+up to a renaming: an injective `ι` from {0,1,2,...} into `Val` that carries
+the XSD lexical mapping to ⋅LS and onto (DT)DT. NFS and ⋅FS are left out:
+facets are not formalised, and nothing here depends on them. -/
+def CoincidesNNI (D : DatatypeMap) : Prop :=
+  D.ndt V.xsdNonNegativeInteger = true →
+    ∃ ι : Nat → D.Val, (∀ m n, ι m = ι n → m = n) ∧
+      (∀ LV, D.ls V.xsdNonNegativeInteger LV = (xsdNNILex LV).map ι) ∧
+      (∀ v, D.vs V.xsdNonNegativeInteger v ↔ ∃ n, v = ι n)
+
+/-- The §2.1 requirement implies `SeparatesCards`. A map without
+xsd:nonNegativeInteger gives the two literals no value at all. -/
+theorem separates_of_coincides {D : DatatypeMap} (h : CoincidesNNI D) : D.SeparatesCards := by
+  intro v h0 h1
+  cases hn : D.ndt V.xsdNonNegativeInteger
+  · have := D.ls_ndt _ _ _ h0
+    simp only [nnLit] at this
+    rw [hn] at this; cases this
+  · obtain ⟨ι, hι, hls, -⟩ := h hn
+    have e0 : xsdNNILex (toString 0) = some 0 := by decide
+    have e1 : xsdNNILex (toString 1) = some 1 := by decide
+    have h0' : D.ls V.xsdNonNegativeInteger (toString 0) = some v := h0
+    have h1' : D.ls V.xsdNonNegativeInteger (toString 1) = some v := h1
+    rw [hls, e0] at h0'
+    rw [hls, e1] at h1'
+    simp only [Option.map_some, Option.some.injEq] at h0' h1'
+    exact absurd (hι 0 1 (h0'.trans h1'.symm)) (by decide)
+
+/-- A datatype map that contains xsd:nonNegativeInteger as the OWL 2
+datatype map defines it, with the values {0,1,2,...} themselves. -/
+def Dnni : DatatypeMap where
+  Val := Nat
+  ndt := fun i => i == V.xsdNonNegativeInteger
+  vs := fun DT _ => DT = V.xsdNonNegativeInteger
+  ls := fun DT LV => if DT = V.xsdNonNegativeInteger then xsdNNILex LV else none
+  nfs := fun _ _ _ => false
+  fs := fun _ _ _ _ => False
+  ndt_literal := by decide
+  ls_ndt := by
+    intro DT LV v h
+    by_cases hd : DT = V.xsdNonNegativeInteger
+    · simp [hd]
+    · simp [hd] at h
+  ls_vs := by
+    intro DT LV v h
+    by_cases hd : DT = V.xsdNonNegativeInteger
+    · exact hd
+    · simp [hd] at h
+  nfs_ndt := by intro _ _ _ h; cases h
+  fs_vs := by intro _ _ _ _ h; cases h
+  val_vs := fun _ => ⟨V.xsdNonNegativeInteger, by decide, rfl⟩
+
+theorem Dnni_contains : Dnni.ndt V.xsdNonNegativeInteger = true := by decide
+
+theorem Dnni_coincides : CoincidesNNI Dnni := fun _ =>
+  ⟨id, fun _ _ h => h, fun LV => by simp [Dnni], fun v => ⟨fun _ => ⟨v, rfl⟩, fun _ => rfl⟩⟩
+
+/-- `PR1SoundHyp` is not vacuous for a datatype map that contains
+xsd:nonNegativeInteger and meets §2.1 for it: the non-vacuity instance meets
+it and both sides of the conclusion hold. -/
+theorem pr1Sound_hyp_Dnni (rd : Reading) :
+    PR1SoundHyp Dnni NonVacuity.Onv NonVacuity.O2nv ∧
+    DEntails Dnni NonVacuity.Onv NonVacuity.O2nv ∧
+    FOEntails ((RLTheory Dnni).add (rd.FO (RDF NonVacuity.Onv))) (FOex (RDF NonVacuity.O2nv)) :=
+  pr1Sound_hyp_onv Dnni (separates_of_coincides Dnni_coincides) rd
 
 end Gap
 end Sound

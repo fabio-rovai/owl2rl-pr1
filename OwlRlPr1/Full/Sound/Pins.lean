@@ -759,6 +759,34 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`. A
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Sound.Gap.pr1Sound_hyp_onv
 
+/-- info: 'OwlRlPr1.Full.Sound.Gap.reservedUse_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Gap.reservedUse_iff
+
+/-- info: 'OwlRlPr1.Full.Sound.Gap.reservedOK_iff_sec5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Gap.reservedOK_iff_sec5
+
+/-- info: 'OwlRlPr1.Full.Sound.Gap.xsdNNILex_examples' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Gap.xsdNNILex_examples
+
+/-- info: 'OwlRlPr1.Full.Sound.Gap.separates_of_coincides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Gap.separates_of_coincides
+
+/-- info: 'OwlRlPr1.Full.Sound.Gap.Dnni_contains' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Gap.Dnni_contains
+
+/-- info: 'OwlRlPr1.Full.Sound.Gap.Dnni_coincides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Gap.Dnni_coincides
+
+/-- info: 'OwlRlPr1.Full.Sound.Gap.pr1Sound_hyp_Dnni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Sound.Gap.pr1Sound_hyp_Dnni
+
 
 /-! ## OwlRlPr1.Full.Sound.Good -/
 
