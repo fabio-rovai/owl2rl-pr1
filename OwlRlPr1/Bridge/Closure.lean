@@ -433,7 +433,7 @@ theorem dt_holds {tab : LitTable} {D : DatatypeMap} (hag : tab.Agrees D) {mem : 
   rcases hd with rfl | rfl | rfl | rfl
   · obtain ⟨lt, dt, v, hl, hdt', hv, hin, rfl⟩ := hr
     intro σ _ a ha
-    simp only [Head.holds, List.mem_singleton] at ha
+    simp only [List.mem_singleton] at ha
     subst ha
     apply holds_herb.2
     obtain ⟨c, hc⟩ := dtCheck_cls hdt hl
@@ -447,7 +447,7 @@ theorem dt_holds {tab : LitTable} {D : DatatypeMap} (hag : tab.Agrees D) {mem : 
       exact Or.inr ⟨rfl, (LitTable.vs_iff hag hc hnd hv).1 hvs⟩
   · obtain ⟨lt₁, lt₂, v, hl₁, hl₂, hv₁, hv₂, rfl⟩ := hr
     intro σ _ a ha
-    simp only [Head.holds, List.mem_singleton] at ha
+    simp only [List.mem_singleton] at ha
     subst ha
     apply holds_herb.2
     obtain ⟨c₁, hc₁⟩ := dtCheck_cls hdt hl₁
@@ -458,7 +458,7 @@ theorem dt_holds {tab : LitTable} {D : DatatypeMap} (hag : tab.Agrees D) {mem : 
     exact ((dtCheck_at hdt hl₁ hc₁).2 lt₂ hl₂ k₂ hc₂).1 hk
   · obtain ⟨lt₁, lt₂, v₁, v₂, hl₁, hl₂, hv₁, hv₂, hne, rfl⟩ := hr
     intro σ _ a ha
-    simp only [Head.holds, List.mem_singleton] at ha
+    simp only [List.mem_singleton] at ha
     subst ha
     apply holds_herb.2
     obtain ⟨c₁, hc₁⟩ := dtCheck_cls hdt hl₁
