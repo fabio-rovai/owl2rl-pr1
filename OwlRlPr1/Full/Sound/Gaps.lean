@@ -160,7 +160,7 @@ theorem not_direct_entailed_r (D : DatatypeMap) : ¬ DEntails D O1r O2r := by
   simp [Interp.sat, ClassExpr.ext, Interp.reinterp, Ir, a, b, C, V.owlThing] at this
 
 /-- Gap A: `PR1Repaired`, `PR1RepairedDataRules` and `PR1RepairedGuarded`
-are false for every datatype map and both readings; the "only if" direction
+are false for every datatype map and both readings; the "if" direction
 (soundness) fails. -/
 theorem gapA (D : DatatypeMap) (rd : Reading) :
     ¬ PR1Repaired D rd ∧ ¬ PR1RepairedDataRules D rd ∧ ¬ PR1RepairedGuarded D rd := by
@@ -342,8 +342,8 @@ theorem not_direct_entailed_c : ¬ DEntails D01 O1c O2c := by
   exact Ic.cls_nothing _ this
 
 /-- Gap B: for the datatype map D01, `PR1Repaired`, `PR1RepairedDataRules`
-and `PR1RepairedGuarded` are false under both readings; the "only if"
-direction fails. O1c meets the reserved-vocabulary condition too, so
+and `PR1RepairedGuarded` are false under both readings; the "if"
+direction (soundness) fails. O1c meets the reserved-vocabulary condition too, so
 Gap B is independent of Gap A. -/
 theorem gapB (rd : Reading) :
     ¬ PR1Repaired D01 rd ∧ ¬ PR1RepairedDataRules D01 rd ∧ ¬ PR1RepairedGuarded D01 rd := by

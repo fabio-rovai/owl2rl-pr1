@@ -51,7 +51,7 @@ of `Full/SafeModel.lean` satisfies R ∪ FO(RDF(O1)) without the triple of O2.
 
 Prior art for the DS1 part. Hoehndorf's `lean-semantic-web` refuted DS1
 first, as finding OWLSTRUCT-2 (public since commit 061a7181d1, 10 December
-2026; report `defects/logic/owl-structural.md`; Lean `TheoremDS1_false` in
+2026; report `audit/semweb/owl-structural.md`, now `defects/logic/owl-structural.md`; Lean `TheoremDS1_false` in
 `LeanSemanticWeb/Specs/OwlDirectSemantics/Findings.lean`), with the witness D
 = {xsd:integer}, D' = D plus `ex:dt` with string values, O1 = {
 Declaration( Datatype( ex:dt ) ), DatatypeDefinition( ex:dt xsd:integer ) },
@@ -385,8 +385,8 @@ theorem D9_extends_Dbar :
     · show Option.map (fun _ => false) (if bar = bar ∧ LV = "f" then some () else none) =
         (if bar = bar ∧ LV = "f" then some false else none)
       by_cases h1 : LV = "f"
-      · simp [h1, hne]
-      · simp [h1, hne]
+      · simp [h1]
+      · simp [h1]
 
 theorem hyp9 : PR1RepairedHyp D9 O1e O2e :=
   ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, rfl, rfl,

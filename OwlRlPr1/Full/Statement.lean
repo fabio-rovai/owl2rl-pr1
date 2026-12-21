@@ -92,7 +92,7 @@ instance : Decidable O.NoAnnotationPropertyAxioms := by
 /-- "each axiom in O2 is an assertion of the form as specified below". The
 forms are written without axiom annotations, and that is the reading here
 (the one that makes PR1 weakest: an annotated O2 assertion adds reification
-triples that no rule derives, Finding 5). -/
+triples that no rule derives, Finding 3). -/
 def OnlyPR1Assertions : Prop := ∀ a ∈ O.axioms, a.anns = [] ∧ a.ax.isPR1Assertion = true
 
 instance : Decidable O.OnlyPR1Assertions := by unfold OnlyPR1Assertions; exact inferInstance
@@ -218,7 +218,7 @@ end Ontology
   be used as an individual in O even if I is not declared as an individual
   in O").
 * Repair (d), also in `o2`: O2 has no ontology IRI, no ontology annotations
-  and no axiom annotations (Findings 4 and 5). -/
+  and no axiom annotations (Findings 2 and 3). -/
 structure PR1RepairedHyp (D : DatatypeMap) (O1 O2 : Ontology) : Prop where
   rl1 : O1.InRL
   rl2 : O2.InRL
@@ -245,8 +245,10 @@ namespace Rules
 
 /-- The missing rule for `DataMaxCardinality( 0 DPE DR )`, modelled on
 cls-maxqc1 with `owl:onDataRange` for `owl:onClass`. Name and body are the
-repair of PROF-1 in Hoehndorf's lean-semantic-web
-(`defects/logic/repairs/owl-profiles.md`, commit 061a7181d1, 10 Dec 2026). -/
+repair of PROF-1 in Hoehndorf's lean-semantic-web: named in
+`audit/semweb/owl-profiles.md` at commit 061a7181d1 and given in full in
+`audit/semweb/repairs/owl-profiles.md` at commit de3dfa264b (both 10 Dec 2026;
+now `defects/logic/repairs/owl-profiles.md`). -/
 def clsMaxdqc1 : Rule :=
   ⟨[tr (v "x") (owl "maxQualifiedCardinality") (nn 0), tr (v "x") onProperty (v "p"),
     tr (v "x") (owl "onDataRange") (v "d"), tr (v "u") rdfType (v "x"),
@@ -254,8 +256,9 @@ def clsMaxdqc1 : Rule :=
 
 /-- The missing rule for `DataMaxCardinality( 1 DPE DR )`, modelled on
 cls-maxqc3. Name and body are the repair of PROF-1 in Hoehndorf's
-lean-semantic-web (`defects/logic/repairs/owl-profiles.md`, commit
-061a7181d1, 10 Dec 2026). -/
+lean-semantic-web: specified in `audit/semweb/owl-profiles.md` at commit
+061a7181d1 and given in full in `audit/semweb/repairs/owl-profiles.md` at
+commit de3dfa264b (both 10 Dec 2026; now `defects/logic/repairs/owl-profiles.md`). -/
 def clsMaxdqc2 : Rule :=
   ⟨[tr (v "x") (owl "maxQualifiedCardinality") (nn 1), tr (v "x") onProperty (v "p"),
     tr (v "x") (owl "onDataRange") (v "d"), tr (v "u") rdfType (v "x"),
