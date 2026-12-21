@@ -997,9 +997,17 @@ other two pin files.
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.pr1Repaired2_complete_on
 
+/-- info: 'OwlRlPr1.Full.Complete.pr1Repaired2_of_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.pr1Repaired2_of_sound
+
 /-- info: 'OwlRlPr1.Full.Complete.pr1RepairedData2_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Full.Complete.pr1RepairedData2_complete
+
+/-- info: 'OwlRlPr1.Full.Complete.pr1RepairedData2_of_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Full.Complete.pr1RepairedData2_of_sound
 
 /-- info: 'OwlRlPr1.Full.Complete.pr1Repaired_complete_of_noDatatypeDefinition' depends on axioms: [propext,
  Classical.choice,

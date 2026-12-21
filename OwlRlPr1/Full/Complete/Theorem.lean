@@ -637,6 +637,20 @@ theorem pr1Repaired2_complete_on (D : DatatypeMap) (rd : Reading) (O1 O2 : Ontol
       FOEntails ((RLTheoryOn D (RDF O1 ++ RDF O2)).add (rd.FO (RDF O1))) (FOex (RDF O2)) :=
   complete_on D rd O1 O2 (CompleteHyp.of_repaired2 h)
 
+/-- `PR1Repaired2` from its soundness half: completeness is proved here. -/
+theorem pr1Repaired2_of_sound (D : DatatypeMap) (rd : Reading)
+    (hs : ∀ O1 O2 : Ontology, PR1Repaired2Hyp D O1 O2 →
+      FOEntails ((RLTheory D).add (rd.FO (RDF O1))) (FOex (RDF O2)) → DEntails D O1 O2) :
+    PR1Repaired2 D rd :=
+  fun O1 O2 h => ⟨pr1Repaired2_complete D rd O1 O2 h, hs O1 O2 h⟩
+
+/-- `PR1RepairedData2` from its soundness half. -/
+theorem pr1RepairedData2_of_sound (D : DatatypeMap) (rd : Reading)
+    (hs : ∀ O1 O2 : Ontology, PR1RepairedData2Hyp D O1 O2 →
+      FOEntails ((RLTheoryData D).add (rd.FO (RDF O1))) (FOex (RDF O2)) → DEntails D O1 O2) :
+    PR1RepairedData2 D rd :=
+  fun O1 O2 h => ⟨pr1RepairedData2_complete D rd O1 O2 h, hs O1 O2 h⟩
+
 end Complete
 end Full
 end OwlRlPr1
