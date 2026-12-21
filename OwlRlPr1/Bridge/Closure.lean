@@ -275,20 +275,20 @@ theorem list_sub {h : Term} {es : List Term} {pre post : List Atom} :
   intro a ha; simp [ha]
 
 /-- Every structural rule instance holds in an accepted graph. -/
-theorem struct_holds {C : Graph} (hI : (Idx.build C).OK) (hs : structCheck (Idx.build C) = true)
+theorem struct_holds {I : Idx} (hI : I.OK) (hs : structCheck I = true)
     (D : DatatypeMap) {nm : RuleName} {r : Rule} (hd : nm ≠ .dtType2 ∧ nm ≠ .dtEq ∧ nm ≠ .dtDiff ∧
-      nm ≠ .dtNotType) (hr : nm.Inst D r) : r.Holds (herb (Idx.build C).mem) := by
-  have hmem : ∀ t, (Idx.build C).mem t = true → t ∈ (Idx.build C).all := fun t ht => (hI t ht).1
+      nm ≠ .dtNotType) (hr : nm.Inst D r) : r.Holds (herb I.mem) := by
+  have hmem : ∀ t, I.mem t = true → t ∈ I.all := fun t ht => (hI t ht).1
   unfold structCheck at hs
   split at hs
   · simp at hs
   rename_i F hF
-  have fx : ∀ {nm r}, (nm, r) ∈ fixedRules → r.Holds (herb (Idx.build C).mem) :=
+  have fx : ∀ {nm r}, (nm, r) ∈ fixedRules → r.Holds (herb I.mem) :=
     fun hm => fixed_holds hs hI hm
   -- a list family instance: either checked, or vacuous
   have fam : ∀ {nm : RuleName} {r : Rule} {n : Nat} {h : Term} {s : String}, 1 ≤ n →
       (nm, r) ∈ schemaRules n → (∀ a ∈ LIST "L" h (idx s n), a ∈ r.body) →
-      r.Holds (herb (Idx.build C).mem) := by
+      r.Holds (herb I.mem) := by
     intro nm r n h s hn hmk hsub
     by_cases hnF : n ≤ F
     · exact schema_holds hs hI hn hnF hmk

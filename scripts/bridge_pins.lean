@@ -1,5 +1,7 @@
 import Lean
-import OwlRlPr1.Bridge.Closure
+import OwlRlPr1.Bridge.Hyp
+import OwlRlPr1.Bridge.Saturate
+import OwlRlPr1.Bridge.Finding
 
 /-!
 Prints the pin file for the theorems stated in `OwlRlPr1/Bridge/`, in the
