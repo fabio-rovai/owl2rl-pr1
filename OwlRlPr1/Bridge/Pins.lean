@@ -1,6 +1,7 @@
 import OwlRlPr1.Bridge.Hyp
 import OwlRlPr1.Bridge.Saturate
 import OwlRlPr1.Bridge.Finding
+import OwlRlPr1.Bridge.Guarded
 
 /-!
 # Axiom pins for the bridge
@@ -10,7 +11,6 @@ exact `#print axioms` footprint, written by `scripts/bridge_pins.lean`. Every
 footprint is a subset of `[propext, Classical.choice, Quot.sound]`; a
 `sorry`, a `native_decide` or a new `axiom` changes it and fails the build.
 -/
-
 
 /-- info: 'OwlRlPr1.Bridge.Finding10.Idx.ofList_ok' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
@@ -111,6 +111,14 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`; a
 /-- info: 'OwlRlPr1.Bridge.Subst.get_cons_self' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.Subst.get_cons_self
+
+/-- info: 'OwlRlPr1.Bridge.TablesK.of_guarded' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Bridge.TablesK.of_guarded
+
+/-- info: 'OwlRlPr1.Bridge.TablesK.of_tables' does not depend on any axioms -/
+#guard_msgs in
+#print axioms OwlRlPr1.Bridge.TablesK.of_tables
 
 /-- info: 'OwlRlPr1.Bridge.allTyped_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
@@ -304,6 +312,10 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`; a
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.dt_holds
 
+/-- info: 'OwlRlPr1.Bridge.entailed_guarded_tab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Bridge.entailed_guarded_tab
+
 /-- info: 'OwlRlPr1.Bridge.entailed_tab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.entailed_tab
@@ -336,6 +348,10 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`; a
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.holds_of_long_list
 
+/-- info: 'OwlRlPr1.Bridge.hypCheckGuarded_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Bridge.hypCheckGuarded_sound
+
 /-- info: 'OwlRlPr1.Bridge.hypCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.hypCheck_sound
@@ -348,9 +364,17 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`; a
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.idx_ne_nil
 
+/-- info: 'OwlRlPr1.Bridge.inconsistent_guarded_tab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Bridge.inconsistent_guarded_tab
+
 /-- info: 'OwlRlPr1.Bridge.inconsistent_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.inconsistent_sound
+
+/-- info: 'OwlRlPr1.Bridge.inconsistent_sound_guarded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Bridge.inconsistent_sound_guarded
 
 /-- info: 'OwlRlPr1.Bridge.inconsistent_tab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -436,6 +460,10 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`; a
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.not_entailed_tab
 
+/-- info: 'OwlRlPr1.Bridge.o1CheckGuarded_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Bridge.o1CheckGuarded_sound
+
 /-- info: 'OwlRlPr1.Bridge.o1Check_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.o1Check_sound
@@ -495,6 +523,10 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`; a
 /-- info: 'OwlRlPr1.Bridge.refute_fo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.refute_fo
+
+/-- info: 'OwlRlPr1.Bridge.refute_fo_guarded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Bridge.refute_fo_guarded
 
 /-- info: 'OwlRlPr1.Bridge.refute_step_sound' depends on axioms: [propext] -/
 #guard_msgs in
@@ -568,6 +600,14 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`; a
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.struct_holds
 
+/-- info: 'OwlRlPr1.Bridge.tablesK_and_graph' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Bridge.tablesK_and_graph
+
+/-- info: 'OwlRlPr1.Bridge.tablesK_of_holds' does not depend on any axioms -/
+#guard_msgs in
+#print axioms OwlRlPr1.Bridge.tablesK_of_holds
+
 /-- info: 'OwlRlPr1.Bridge.tables_and_graph' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.tables_and_graph
@@ -588,6 +628,10 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`; a
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.yes_fo
 
+/-- info: 'OwlRlPr1.Bridge.yes_fo_guarded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Bridge.yes_fo_guarded
+
 /-- info: 'OwlRlPr1.Bridge.yes_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.yes_holds
@@ -599,4 +643,8 @@ footprint is a subset of `[propext, Classical.choice, Quot.sound]`; a
 /-- info: 'OwlRlPr1.Bridge.yes_verdict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms OwlRlPr1.Bridge.yes_verdict
+
+/-- info: 'OwlRlPr1.Bridge.yes_verdict_guarded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms OwlRlPr1.Bridge.yes_verdict_guarded
 

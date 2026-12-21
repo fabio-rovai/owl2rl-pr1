@@ -72,9 +72,9 @@ theorem mem_of_contains_ofList {l : Graph} {t : Full.Triple}
     (h : (Std.HashSet.ofList l).contains t = true) : t ∈ l := by
   rw [Std.HashSet.contains_ofList] at h; exact List.contains_iff_mem.1 h
 
-/-- In a structure satisfying Tables 4 to 9 in which `G1` holds under `β`,
+/-- In a structure satisfying Tables 4 to 9 (prp-key aside) in which `G1` holds under `β`,
 every decoded conclusion holds under `β`. -/
-theorem cert_holds {D : DatatypeMap} {M : Structure} (hT : Pinned.Rules.Tables D M)
+theorem cert_holds {D : DatatypeMap} {M : Structure} (hT : TablesK D M)
     {τ : OOCert.Term → Node} (hτ : VocOK τ) {β : BNode → M.D} {G1 : Graph}
     (hG1 : M.GraphHolds β G1) {A : List OOCert.Triple} {steps : List OOCert.Step}
     (h : certCheck τ G1 A steps = true) :
@@ -89,7 +89,7 @@ theorem cert_holds {D : DatatypeMap} {M : Structure} (hT : Pinned.Rules.Tables D
   exact this st hst
 
 /-- `G2` holds under `θ` followed by `β`. -/
-theorem yes_holds {D : DatatypeMap} {M : Structure} (hT : Pinned.Rules.Tables D M)
+theorem yes_holds {D : DatatypeMap} {M : Structure} (hT : TablesK D M)
     {τ : OOCert.Term → Node} (hτ : VocOK τ) {β : BNode → M.D} {G1 G2 : Graph}
     (hG1 : M.GraphHolds β G1) {θ : BNode → Node} {A : List OOCert.Triple}
     {steps : List OOCert.Step} (h : yesCheck τ θ G1 G2 A steps = true) :
@@ -125,7 +125,7 @@ theorem yes_sk (D : DatatypeMap) {τ : OOCert.Term → Node} (hτ : VocOK τ) {G
   intro st hst M ρ hΓ
   have hT := (tables_and_graph (rd := .skolem) hΓ).1
   have hG := sat_FOsk.1 (hΓ _ (Or.inl rfl))
-  exact sat_FOsk.2 (cert_holds hT hτ hG h st hst)
+  exact sat_FOsk.2 (cert_holds (.of_tables hT) hτ hG h st hst)
 
 /-- **Yes, existential reading.** FO(G1 ++ the decoded conclusions) is
 entailed by `RLTheory D` and FO(G1): the blank nodes of the conclusions are
@@ -140,7 +140,7 @@ theorem yes_ex (D : DatatypeMap) {τ : OOCert.Term → Node} (hτ : VocOK τ) {G
   rcases List.mem_append.1 ht with ht | ht
   · exact hβ t ht
   · obtain ⟨st, hst, rfl⟩ := List.mem_map.1 ht
-    exact cert_holds hT hτ hβ h st hst _ (List.mem_singleton_self _)
+    exact cert_holds (.of_tables hT) hτ hβ h st hst _ (List.mem_singleton_self _)
 
 /-- **Yes, for G2**, under both readings of FO(G1). -/
 theorem yes_fo (D : DatatypeMap) (rd : Reading) {τ : OOCert.Term → Node} (hτ : VocOK τ)
@@ -149,7 +149,7 @@ theorem yes_fo (D : DatatypeMap) (rd : Reading) {τ : OOCert.Term → Node} (hτ
     FOEntails ((RLTheory D).add (rd.FO G1)) (FOex G2) := by
   intro M ρ hΓ
   obtain ⟨hT, β, hβ⟩ := tables_and_graph hΓ
-  exact sat_FOex.2 ⟨_, yes_holds hT hτ hβ h⟩
+  exact sat_FOex.2 ⟨_, yes_holds (.of_tables hT) hτ hβ h⟩
 
 /-- **The yes side for PR1.** An accepted certificate over `RDF(O1)` that
 covers `RDF(O2)` certifies that O1 entails O2 under the Direct Semantics, for
@@ -179,7 +179,7 @@ theorem refute_fo (D : DatatypeMap) (rd : Reading) {τ : OOCert.Term → Node} (
   obtain ⟨hT, β, hβ⟩ := tables_and_graph hΓ
   simp only [refuteCheck, Bool.and_eq_true, List.all_eq_true] at h
   obtain ⟨⟨hc, ha⟩, hA⟩ := h
-  exact refutation_sound hT (voc_nodeVal hτ M β)
+  exact refutation_sound (TablesK.of_tables hT) (voc_nodeVal hτ M β)
     (fun t ht => hβ _ (mem_of_contains_ofList (hA t ht))) hc (List.all_eq_true.2 ha)
 
 /-- The hypotheses on O1 alone that the inconsistency and consistency

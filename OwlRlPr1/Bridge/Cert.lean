@@ -18,6 +18,22 @@ namespace Bridge
 open Full Complete Rules
 variable {M : Structure} {ι : OOCert.Term → M.D}
 
+/-- Tables 4 to 9 without prp-key: what the arms use. It holds in every
+model of `RLTheory D` (`TablesK.of_tables`) and of `RLTheoryGuarded D`
+(`TablesK.of_guarded`, Bridge/Guarded.lean), because no OOCert arm is
+prp-key. -/
+structure TablesK (D : DatatypeMap) (M : Structure) : Prop where
+  t4 : Pinned.Rules.T4 M
+  t5 : T5K M
+  t6 : Pinned.Rules.T6 M
+  t7 : Pinned.Rules.T7 M
+  t8 : Pinned.Rules.T8 D M
+  t9 : Pinned.Rules.T9 M
+
+theorem TablesK.of_tables {D : DatatypeMap} {M : Structure} (h : Pinned.Rules.Tables D M) :
+    TablesK D M :=
+  ⟨h.1, T5K.of_T5 h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+
 /-- The bridge refuses a cls-int1 step whose list is `rdf:nil` (Finding 10):
 no pinned rule has a `LIST` of length 0. Every other step passes. -/
 def armOK (st : OOCert.Step) : Bool :=
@@ -83,7 +99,7 @@ theorem allTyped_sound {k : OOCert.Triple → Bool} (hk : ∀ t, k t = true → 
   | _ :: _, [], h => by simp [OOCert.allTyped] at h
 
 
-theorem step_sound {D : DatatypeMap} (hT : Pinned.Rules.Tables D M) (hv : Voc M ι)
+theorem step_sound {D : DatatypeMap} (hT : TablesK D M) (hv : Voc M ι)
     {inG derived : OOCert.Triple → Bool}
     (hg : ∀ t, inG t = true → HoldsT M ι t) (hd : ∀ t, derived t = true → HoldsT M ι t)
     {st : OOCert.Step} (hs : OOCert.checkStep inG derived st = true) (ha : armOK st = true) :
@@ -194,7 +210,7 @@ theorem step_sound {D : DatatypeMap} (hT : Pinned.Rules.Tables D M) (hv : Voc M 
 
 
 /-- `OOCert.checkAll` with the refusal guard: every conclusion holds. -/
-theorem checkAll_sound {D : DatatypeMap} (hT : Pinned.Rules.Tables D M) (hv : Voc M ι)
+theorem checkAll_sound {D : DatatypeMap} (hT : TablesK D M) (hv : Voc M ι)
     {inG : OOCert.Triple → Bool} (hg : ∀ t, inG t = true → HoldsT M ι t) :
     ∀ (steps : List OOCert.Step) (S : Std.HashSet OOCert.Triple),
       (∀ t, S.contains t = true → HoldsT M ι t) → OOCert.checkAll inG steps S = true →
@@ -219,7 +235,7 @@ theorem checkAll_sound {D : DatatypeMap} (hT : Pinned.Rules.Tables D M) (hv : Vo
 `OOCert.checkCert G steps` accepts and no step is refused, every conclusion
 holds in every structure that satisfies Tables 4 to 9 and the asserted
 triples. -/
-theorem cert_sound {D : DatatypeMap} (hT : Pinned.Rules.Tables D M) (hv : Voc M ι)
+theorem cert_sound {D : DatatypeMap} (hT : TablesK D M) (hv : Voc M ι)
     {G : List OOCert.Triple} {steps : List OOCert.Step} (hG : ∀ t ∈ G, HoldsT M ι t)
     (h : OOCert.checkCert G steps = true) (ha : steps.all armOK = true) :
     ∀ st ∈ steps, HoldsT M ι st.conclusion :=
@@ -228,7 +244,7 @@ theorem cert_sound {D : DatatypeMap} (hT : Pinned.Rules.Tables D M) (hv : Voc M 
     steps ∅ (fun t ht => by simp at ht) h ha
 
 /-- `OOCert.checkAllL`, the list version used by `checkRefutationWith`. -/
-theorem checkAllL_sound {D : DatatypeMap} (hT : Pinned.Rules.Tables D M) (hv : Voc M ι)
+theorem checkAllL_sound {D : DatatypeMap} (hT : TablesK D M) (hv : Voc M ι)
     {inG : OOCert.Triple → Bool} (hg : ∀ t, inG t = true → HoldsT M ι t) :
     ∀ (steps : List OOCert.Step) (S : List OOCert.Triple),
       (∀ t ∈ S, HoldsT M ι t) → OOCert.checkAllL inG steps S = true →
@@ -270,22 +286,22 @@ theorem rarm_clsNothing2 (h : Pinned.Rules.T6 M) {x : OOCert.Term}
   simp only [HoldsT, hv.type, hv.nothing] at *; exact clsNothing2_ap h h1
 
 /-- prp-irp (t5_r7). -/
-theorem rarm_prpIrp (h : Pinned.Rules.T5 M) {p x : OOCert.Term}
+theorem rarm_prpIrp (h : T5K M) {p x : OOCert.Term}
     (h1 : HoldsT M ι ⟨p, OOCert.V.type, OOCert.RV.irreflexiveProperty⟩)
     (h2 : HoldsT M ι ⟨x, p, x⟩) : False := by
-  simp only [HoldsT, hv.type, hv.irreflexiveProperty] at *; exact prpIrp_ap (T5K.of_T5 h) h1 h2
+  simp only [HoldsT, hv.type, hv.irreflexiveProperty] at *; exact prpIrp_ap h h1 h2
 
 /-- prp-asyp (t5_r9). -/
-theorem rarm_prpAsyp (h : Pinned.Rules.T5 M) {p x y : OOCert.Term}
+theorem rarm_prpAsyp (h : T5K M) {p x y : OOCert.Term}
     (h1 : HoldsT M ι ⟨p, OOCert.V.type, OOCert.RV.asymmetricProperty⟩)
     (h2 : HoldsT M ι ⟨x, p, y⟩) (h3 : HoldsT M ι ⟨y, p, x⟩) : False := by
-  simp only [HoldsT, hv.type, hv.asymmetricProperty] at *; exact prpAsyp_ap (T5K.of_T5 h) h1 h2 h3
+  simp only [HoldsT, hv.type, hv.asymmetricProperty] at *; exact prpAsyp_ap h h1 h2 h3
 
 /-- prp-pdw (t5_r15). -/
-theorem rarm_prpPdw (h : Pinned.Rules.T5 M) {p1 p2 x y : OOCert.Term}
+theorem rarm_prpPdw (h : T5K M) {p1 p2 x y : OOCert.Term}
     (h1 : HoldsT M ι ⟨p1, OOCert.RV.propertyDisjointWith, p2⟩)
     (h2 : HoldsT M ι ⟨x, p1, y⟩) (h3 : HoldsT M ι ⟨x, p2, y⟩) : False := by
-  simp only [HoldsT, hv.propertyDisjointWith] at *; exact prpPdw_ap (T5K.of_T5 h) h1 h2 h3
+  simp only [HoldsT, hv.propertyDisjointWith] at *; exact prpPdw_ap h h1 h2 h3
 
 /-- eq-diff1 (t4_r8). -/
 theorem rarm_eqDiff1 (h : Pinned.Rules.T4 M) {x y : OOCert.Term}
@@ -294,20 +310,20 @@ theorem rarm_eqDiff1 (h : Pinned.Rules.T4 M) {x y : OOCert.Term}
   simp only [HoldsT, hv.sameAs, hv.differentFrom] at *; exact eqDiff1_ap h h1 h2
 
 /-- prp-npa1 (t5_r20). -/
-theorem rarm_prpNpa1 (h : Pinned.Rules.T5 M) {n i p j : OOCert.Term}
+theorem rarm_prpNpa1 (h : T5K M) {n i p j : OOCert.Term}
     (h1 : HoldsT M ι ⟨n, OOCert.RV.sourceIndividual, i⟩)
     (h2 : HoldsT M ι ⟨n, OOCert.RV.assertionProperty, p⟩)
     (h3 : HoldsT M ι ⟨n, OOCert.RV.targetIndividual, j⟩) (h4 : HoldsT M ι ⟨i, p, j⟩) : False := by
   simp only [HoldsT, hv.sourceIndividual, hv.assertionProperty, hv.targetIndividual] at *
-  exact prpNpa1_ap (T5K.of_T5 h) h1 h2 h3 h4
+  exact prpNpa1_ap h h1 h2 h3 h4
 
 /-- prp-npa2 (t5_r21). -/
-theorem rarm_prpNpa2 (h : Pinned.Rules.T5 M) {n i p j : OOCert.Term}
+theorem rarm_prpNpa2 (h : T5K M) {n i p j : OOCert.Term}
     (h1 : HoldsT M ι ⟨n, OOCert.RV.sourceIndividual, i⟩)
     (h2 : HoldsT M ι ⟨n, OOCert.RV.assertionProperty, p⟩)
     (h3 : HoldsT M ι ⟨n, OOCert.RV.targetValue, j⟩) (h4 : HoldsT M ι ⟨i, p, j⟩) : False := by
   simp only [HoldsT, hv.sourceIndividual, hv.assertionProperty, hv.targetValue] at *
-  exact prpNpa2_ap (T5K.of_T5 h) h1 h2 h3 h4
+  exact prpNpa2_ap h h1 h2 h3 h4
 
 /-- cls-maxc1 (t6_r14). -/
 theorem rarm_clsMaxc1 (h : Pinned.Rules.T6 M) {c p u v : OOCert.Term}
@@ -338,7 +354,7 @@ theorem rarm_clsMaxqc2 (h : Pinned.Rules.T6 M) {c p u v : OOCert.Term}
 
 end RArms
 
-theorem refute_step_sound {D : DatatypeMap} (hT : Pinned.Rules.Tables D M) (hv : Voc M ι)
+theorem refute_step_sound {D : DatatypeMap} (hT : TablesK D M) (hv : Voc M ι)
     {k : OOCert.Triple → Bool} (hk : ∀ t, k t = true → HoldsT M ι t)
     {rs : OOCert.RefuteStep} (hs : OOCert.checkRefuteStep k rs = true) : False := by
   obtain ⟨h4, h5, h6, h7, _, _⟩ := hT
@@ -375,7 +391,7 @@ theorem refute_step_sound {D : DatatypeMap} (hT : Pinned.Rules.Tables D M) (hv :
 /-- **OOCert's refutation checker, read through the pinned rules.** If
 `OOCert.checkRefutationFast G r` accepts and no prefix step is refused, no
 structure satisfies Tables 4 to 9 and the asserted triples. -/
-theorem refutation_sound {D : DatatypeMap} (hT : Pinned.Rules.Tables D M) (hv : Voc M ι)
+theorem refutation_sound {D : DatatypeMap} (hT : TablesK D M) (hv : Voc M ι)
     {G : List OOCert.Triple} {r : OOCert.Refutation} (hG : ∀ t ∈ G, HoldsT M ι t)
     (h : OOCert.checkRefutationFast G r = true) (ha : r.steps.all armOK = true) : False := by
   simp only [OOCert.checkRefutationFast, OOCert.checkRefutationWith, Bool.and_eq_true] at h

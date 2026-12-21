@@ -11,3 +11,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 "$W3C/check.py" --doc ds --lean \
   --module OwlRlPr1.Full.Pinned.DirectSemantics --project "$(pwd)"
 PYTHONDONTWRITEBYTECODE=1 python3 "$W3C/check.py" --doc profiles --lean \
   --module OwlRlPr1.Full.Pinned.Rules --project "$(pwd)"
+# The bridge gate: pr1-cert certifies its positive fixtures and refuses
+# each negative test with the named check (scripts/bridge/selftest.py).
+lake build pr1-cert
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/bridge/selftest.py

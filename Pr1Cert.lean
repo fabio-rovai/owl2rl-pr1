@@ -1,5 +1,5 @@
 import Lean.Data.Json
-import OwlRlPr1.Bridge.Hyp
+import OwlRlPr1.Bridge.Guarded
 import OwlRlPr1.Bridge.Saturate
 import OOCert.Parse
 import OOCert.Refute
@@ -12,17 +12,24 @@ blank nodes of RDF(O1) labelled `_:n0`, `_:n1`, ... in order of first
 occurrence) and the literals of both graphs, for the untrusted front end.
 
 `pr1-cert check --o1 O1.json [--o2 O2.json] --cert DIR --bij BIJ.tsv
---table TAB.json [--complete]` prints one JSON verdict:
+--table TAB.json [--complete] [--closure C.tsv] [--dump-closure C.tsv]`
+prints one JSON verdict. `--closure` replaces the engine closure (asserted
+and derived triples) by a supplied one for the no and consistency sides;
+`--complete` saturates the closure (untrusted) before checking it;
+`--dump-closure` writes the closure that was checked. The verdicts:
 
-* `certified-entailed` (`OwlRlPr1.Bridge.entailed_tab`),
+* `certified-entailed` (`OwlRlPr1.Bridge.entailed_tab`, or
+  `entailed_guarded_tab` for an O1 with anonymous individuals),
 * `certified-not-entailed` (`OwlRlPr1.Bridge.not_entailed_tab`),
-* `certified-inconsistent` (`OwlRlPr1.Bridge.inconsistent_tab`),
+* `certified-inconsistent` (`OwlRlPr1.Bridge.inconsistent_tab`, or
+  `inconsistent_guarded_tab`),
 * `certified-consistent` (`OwlRlPr1.Bridge.consistent_tab`),
 * `refused`, with the failing check named.
 
 Each verdict holds for every datatype map that agrees with the literal table.
 The trusted step is the compiled execution of the checker functions the
-theorems are about (`hypCheck`, `o1Check`, `yesCheck`, `noCheck`,
+theorems are about (`hypCheck`, `o1Check`, `hypCheckGuarded`,
+`o1CheckGuarded`, `yesCheck`, `noCheck`,
 `refuteCheck`, `consCheck`, and `OOCert.checkCert` and
 `OOCert.checkRefutationFast` inside them): the Lean compiler and runtime
 evaluate them, and no proof uses `native_decide`. Everything else in this
@@ -310,6 +317,8 @@ structure Args where
   bij : Option String := none
   table : Option String := none
   complete : Bool := false
+  closure : Option String := none
+  dump : Option String := none
   test : String := ""
 
 partial def parseArgs : List String → Args → Args
@@ -320,6 +329,8 @@ partial def parseArgs : List String → Args → Args
   | "--table" :: v :: r, a => parseArgs r { a with table := some v }
   | "--test" :: v :: r, a => parseArgs r { a with test := v }
   | "--complete" :: r, a => parseArgs r { a with complete := true }
+  | "--closure" :: v :: r, a => parseArgs r { a with closure := some v }
+  | "--dump-closure" :: v :: r, a => parseArgs r { a with dump := some v }
   | _ :: r, a => parseArgs r a
   | [], a => a
 
@@ -358,25 +369,41 @@ def trustedNote : String :=
 `o1Check` are the conjunctions the theorems use; these parts only name the
 conjunct that failed. -/
 def o1Parts (tab : LitTable) (O1 : Ontology) : List (String × Bool) :=
-  [("O1.InRL", decide O1.InRL), ("O1.OverMap (decided from the table)", tab.mapOK O1),
+  [("O1.InRL: WellFormed", decide O1.WellFormed), ("O1.InRL: RLGrammar", decide O1.RLGrammar),
+   ("O1.InRL: Typing", decide O1.Typing), ("O1.InRL: GlobalRestrictions", decide O1.GlobalRestrictions),
+   ("O1.InRL", decide O1.InRL), ("O1.OverMap (decided from the table)", tab.mapOK O1),
    ("O1.NoPunning", decide O1.NoPunning),
    ("O1.NoAnnotationPropertyAxioms", decide O1.NoAnnotationPropertyAxioms),
    ("O1.NoImports", decide O1.NoImports),
-   ("O1.AnonFree (repair (a): OO's engine runs prp-key unguarded on blank nodes, so its certificates are covered by pr1Corrected, which needs O1 without anonymous individuals, and not by pr1CorrectedGuarded)", decide O1.AnonFree),
+   ("O1.AnonFree (repair (a), first variant)", decide O1.AnonFree),
    ("O1.NoQualifiedDataMax (repair (b))", decide O1.NoQualifiedDataMax),
    ("O1.FreshDatatypes (decided from the table, repair (e))", tab.freshOK O1),
    ("O1.ReservedOK (Gap A)", decide O1.ReservedOK),
    ("D.SeparatesCards (decided from the table, Gap B)", tab.separates)]
 
 def o2Parts (tab : LitTable) (O2 : Ontology) : List (String × Bool) :=
-  [("O2.InRL", decide O2.InRL), ("O2.OverMap (decided from the table)", tab.mapOK O2),
+  [("O2.InRL: WellFormed", decide O2.WellFormed), ("O2.InRL: RLGrammar", decide O2.RLGrammar),
+   ("O2.InRL: Typing", decide O2.Typing), ("O2.InRL: GlobalRestrictions", decide O2.GlobalRestrictions),
+   ("O2.InRL", decide O2.InRL), ("O2.OverMap (decided from the table)", tab.mapOK O2),
    ("O2.NoPunning", decide O2.NoPunning), ("O2.NoImports", decide O2.NoImports),
    ("O2.RepairedO2 (repairs (c) and (d))", decide O2.RepairedO2)]
 
-def firstFalse (parts : List (String × Bool)) (whole : String) : CM Unit :=
+/-- The guarded variant of repair (a) replaces `O1.AnonFree` by
+`O1.DeclaresIndividuals`. -/
+def guardedParts (parts : List (String × Bool)) (O1 : Ontology) : List (String × Bool) :=
+  parts.map fun p => if p.1.startsWith "O1.AnonFree" then
+    ("O1.DeclaresIndividuals (repair (a), guarded variant)", decide O1.DeclaresIndividuals) else p
+
+def firstFalse (parts : List (String × Bool)) (whole : String) (detail : String := "decided false") :
+    CM Unit :=
   match parts.find? (fun p => !p.2) with
-  | some (n, _) => fail s!"hypothesis {n}" "decided false"
-  | none => fail whole "decided false"
+  | some (n, _) => fail s!"hypothesis {n}" detail
+  | none => fail whole detail
+
+def firstFalseName (parts : List (String × Bool)) : String :=
+  match parts.find? (fun p => !p.2) with
+  | some (n, _) => n
+  | none => "none"
 
 def lenJ (n : Nat) : Json := Lean.toJson n
 
@@ -425,18 +452,32 @@ def check (a : Args) : CM (List (String × Json)) := do
   let aset := Std.HashSet.ofList (A.map (decT τ))
   let extra := A.filter fun t => !g1set.contains (decT τ t)
   let missing := G1.filter fun t => !aset.contains t
+  if !extra.isEmpty || !missing.isEmpty then
+    let ex := ((extra.filter fun t => isGround (decT τ t)) ++ extra.filter fun t => !isGround (decT τ t)).take 3
+      |>.map fun t => Json.str s!"{t.s} {t.p} {t.o}"
+    let mi := ((missing.filter isGround) ++ missing.filter fun t => !isGround t).take 3
+      |>.map fun t => Json.str (showTriple blanks t)
+    let gx := (extra.filter fun t => isGround (decT τ t)).length
+    let gm := (missing.filter isGround).length
+    fail "structural: asserted graph = RDF(O1)"
+      s!"{extra.length} asserted triples are not in RDF(O1) ({gx} without blank nodes), {missing.length} triples of RDF(O1) are not asserted ({gm} without blank nodes)"
+      [("not_in_rdf_o1", Json.arr ex.toArray), ("not_asserted", Json.arr mi.toArray)]
   if targets.size != blanks.size then
     fail "structural: bijection" s!"{blanks.size - targets.size} blank nodes of RDF(O1) have no preimage"
-  if !extra.isEmpty || !missing.isEmpty then
-    let ex := (extra.take 3).map fun t => Json.str s!"{t.s} {t.p} {t.o}"
-    let mi := (missing.take 3).map fun t => Json.str (showTriple blanks t)
-    fail "structural: asserted graph = RDF(O1)"
-      s!"{extra.length} asserted triples are not in RDF(O1), {missing.length} triples of RDF(O1) are not asserted"
-      [("not_in_rdf_o1", Json.arr ex.toArray), ("not_asserted", Json.arr mi.toArray)]
   -- the hypotheses
-  match O2 with
-  | some O2 => unless hypCheck tab O1 O2 do firstFalse (o1Parts tab O1 ++ o2Parts tab O2) "hypCheck"
-  | none => unless o1Check tab O1 do firstFalse (o1Parts tab O1) "o1Check"
+  -- pr1Corrected (O1.AnonFree) or the soundness half of pr1CorrectedGuarded
+  -- (O1.DeclaresIndividuals): OOCert has no prp-key arm, so its certificates
+  -- are instances of both rule sets. The no and consistency sides need the
+  -- first.
+  let partsC := o1Parts tab O1 ++ ((O2.map (o2Parts tab)).getD [])
+  let partsG := guardedParts partsC O1
+  let corr := match O2 with | some O2 => hypCheck tab O1 O2 | none => o1Check tab O1
+  let guard := match O2 with | some O2 => hypCheckGuarded tab O1 O2 | none => o1CheckGuarded tab O1
+  unless corr || guard do
+    firstFalse partsC (if O2.isSome then "hypCheck" else "o1Check")
+      s!"decided false; the guarded variant fails too, at {firstFalseName partsG}"
+  let route : List (String × Json) := if corr then [("hypotheses", Json.str "PR1CorrectedHyp")]
+    else [("hypotheses", Json.str "PR1CorrectedGuardedHyp (O1 has anonymous individuals and declares its named individuals; OOCert has no prp-key arm)")]
   let t2 ← IO.monoMsNow
   let common : List (String × Json) :=
     [("datatype_map", Json.str datatypeMapNote), ("literal_table", Json.str tableNote),
@@ -448,19 +489,38 @@ def check (a : Args) : CM (List (String × Json)) := do
       ("verdict_ms", lenJ (t3 - t2))]
   -- inconsistency
   if let some r := refutation then
-    unless o1Check tab O1 do firstFalse (o1Parts tab O1) "o1Check"
+    let c1 := o1Check tab O1
+    unless c1 || o1CheckGuarded tab O1 do firstFalse (o1Parts tab O1) "o1Check"
     if !r.steps.all armOK then fail "armOK" "a refutation prefix step is cls-int1 over rdf:nil (Finding 10)"
     if !OOCert.checkRefutationFast A r then
       fail "OOCert.checkRefutationFast" "OOCert's refutation checker rejects the refutation"
     if refuteCheck τ G1 A r then
       return common ++ [("verdict", Json.str "certified-inconsistent"),
-        ("theorem", Json.str "OwlRlPr1.Bridge.inconsistent_tab"),
+        ("theorem", Json.str (if c1 then "OwlRlPr1.Bridge.inconsistent_tab"
+          else "OwlRlPr1.Bridge.inconsistent_guarded_tab"))] ++
+        (if c1 then [("hypotheses", Json.str "O1Hyp")] else [("hypotheses", Json.str "O1GuardedHyp")]) ++ [
         ("refute_rule", Json.str r.final.rule.name), ("timings", ← timing)]
     fail "refuteCheck" "refuteCheck rejects the refutation"
   if !steps.all armOK then fail "armOK" "a step is cls-int1 over rdf:nil (Finding 10)"
   if !OOCert.checkCert A steps then fail "OOCert.checkCert" "OOCert's checker rejects the certificate"
   -- the engine closure: asserted and derived, decoded
-  let C0 := dedupT (A.map (decT τ) ++ steps.map fun st => decT τ st.conclusion)
+  -- the closure: the engine's (asserted and derived, decoded), or one supplied
+  let C0 ← match a.closure with
+    | none => pure (dedupT (A.map (decT τ) ++ steps.map fun st => decT τ st.conclusion))
+    | some p => do
+      let ts ← orFail "closure file" (OOCert.Parse.parseTriples (← readText p))
+      pure (dedupT (ts.map (decT τ)))
+  let inv : Std.HashMap Node String := bijF.fold (fun m k v => m.insert v k) {}
+  let termOf (n : Node) : String := match n with
+    | .bnode _ => inv.getD n (showNode blanks n)
+    | n => showNode blanks n
+  let dump (C : Graph) : CM Unit := match a.dump with
+    | none => pure ()
+    | some p => do
+      let body := String.intercalate "\n" (C.map fun t => s!"{termOf t.s}\t{termOf t.p}\t{termOf t.o}")
+      match ← (IO.FS.writeFile p (body ++ "\n")).toBaseIO with
+      | .ok _ => pure ()
+      | .error e => fail "arguments" s!"cannot write {p}: {e}"
   let diagnose (C : Graph) (L : List Literal) : String :=
     let I := Idx.build C
     match firstFailingRule I with
@@ -468,8 +528,8 @@ def check (a : Args) : CM (List (String × Json)) := do
     | none => if !dtCheck tab I.mem L then "fails the datatype rules dt-type2, dt-eq, dt-diff or dt-not-type"
       else "closed"
   let closureJ (completed : Bool) (C : Graph) : List (String × Json) :=
-    [("closure", Json.str (if completed then "engine closure completed by untrusted saturation"
-        else "engine closure")),
+    [("closure", Json.str ((if a.closure.isSome then "supplied closure" else "engine closure") ++
+        (if completed then " completed by untrusted saturation" else ""))),
      ("closure_size", lenJ C.length), ("added_by_saturation", lenJ (C.length - C0.length))] ++
     (if completed then [("engine_incomplete", Json.str (diagnose C0 (if O2.isSome then Graph.lits (G1 ++ G2) else Graph.lits G1))),
       ("engine_failing_rules", Json.arr ((failingRules (Idx.build C0)).map Json.str).toArray)] else [])
@@ -480,12 +540,17 @@ def check (a : Args) : CM (List (String × Json)) := do
       | b => .bnode b
     if yesCheck τ θ G1 G2 A steps then
       return common ++ [("verdict", Json.str "certified-entailed"),
-        ("theorem", Json.str "OwlRlPr1.Bridge.entailed_tab"), ("timings", ← timing)]
+        ("theorem", Json.str (if corr then "OwlRlPr1.Bridge.entailed_tab"
+          else "OwlRlPr1.Bridge.entailed_guarded_tab"))] ++ route ++ [("timings", ← timing)]
+    unless corr do
+      firstFalse partsC "hypCheck"
+        "decided false; the certificate does not derive RDF(O2), and the no side needs PR1CorrectedHyp: its closure check is against RLTheoryOn, whose completeness half (Complete.pr1Repaired2_complete_on) has no guarded variant"
     let L := Graph.lits (G1 ++ G2)
     let C ← if noCheck tab G1 G2 C0 || !a.complete then pure C0 else
       match saturate tab L 200 C0 with
       | some C => pure C
       | none => fail "saturation" s!"engine closure {diagnose C0 L}; saturation found an rdf:rest cycle or ran out of rounds"
+    dump C
     if noCheck tab G1 G2 C then
       return common ++ [("verdict", Json.str "certified-not-entailed"),
         ("theorem", Json.str "OwlRlPr1.Bridge.not_entailed_tab")] ++ closureJ (C.length != C0.length) C ++
@@ -499,16 +564,21 @@ def check (a : Args) : CM (List (String × Json)) := do
     let g1 := Std.HashSet.ofList G1
     let der := Std.HashSet.ofList (steps.map fun st => decT τ st.conclusion)
     let notDerived := (G2.map (substT θ)).filter fun t => !g1.contains t && !der.contains t
-    fail (if a.complete then "noCheck (completed closure)" else "noCheck (engine closure)") why
+    let cname := if a.closure.isSome then "supplied closure" else "engine closure"
+    fail (if a.complete then s!"noCheck ({cname}, completed)" else s!"noCheck ({cname})") why
       [("engine_closure", Json.str (diagnose C0 L)),
        ("engine_failing_rules", Json.arr ((failingRules (Idx.build C0)).map Json.str).toArray),
        ("not_derived", Json.arr ((notDerived.take 5).map (Json.str ∘ showTriple blanks)).toArray)]
   | none =>
+    unless corr do
+      firstFalse partsC "o1Check"
+        "decided false; the consistency side needs O1Hyp: its closure check is against RLTheoryOn, whose completeness half has no guarded variant"
     let L := Graph.lits G1
     let C ← if consCheck tab G1 C0 || !a.complete then pure C0 else
       match saturate tab L 200 C0 with
       | some C => pure C
       | none => fail "saturation" s!"engine closure {diagnose C0 L}; saturation found an rdf:rest cycle or ran out of rounds"
+    dump C
     if consCheck tab G1 C then
       return common ++ [("verdict", Json.str "certified-consistent"),
         ("theorem", Json.str "OwlRlPr1.Bridge.consistent_tab")] ++ closureJ (C.length != C0.length) C ++
@@ -516,7 +586,8 @@ def check (a : Args) : CM (List (String × Json)) := do
     let fired := firedBot (Idx.build C) ((walkBound C).getD 1)
     let why := if !fired.isEmpty then s!"a false-headed rule fires: {fired.map RuleName.label}"
       else s!"the closure is {diagnose C L}"
-    fail (if a.complete then "consCheck (completed closure)" else "consCheck (engine closure)") why
+    let cname := if a.closure.isSome then "supplied closure" else "engine closure"
+    fail (if a.complete then s!"consCheck ({cname}, completed)" else s!"consCheck ({cname})") why
       [("engine_closure", Json.str (diagnose C0 L)),
        ("engine_failing_rules", Json.arr ((failingRules (Idx.build C0)).map Json.str).toArray)]
 

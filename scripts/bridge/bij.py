@@ -145,6 +145,20 @@ def main():
         return None
     m = solve({n: 0 for n in nodes})
     if m is None:
+        # The graphs differ in triples without blank nodes; match the blank
+        # structure without them, so that pr1-cert names the difference.
+        ga = {t for t in asserted if all(x[0] != "b" for x in t)}
+        go = {t for t in ours if all(x[0] != "b" for x in t)}
+        if ga != go:
+            asserted = [t for t in asserted if t not in ga - go]
+            ours = [t for t in ours if t not in go - ga]
+            oset = set(ours)
+            both[:] = lift(asserted, tag_a) + lift(ours, tag_o)
+            m = solve({n: 0 for n in nodes})
+            if m is not None:
+                print(f"bijection found after setting aside {len(ga - go)} asserted and "
+                      f"{len(go - ga)} RDF(O1) triples without blank nodes", file=sys.stderr)
+    if m is None:
         print("no bijection makes the asserted graph equal to RDF(O1)", file=sys.stderr)
         sys.exit(1)
     with open(sys.argv[3], "w", encoding="utf-8") as f:

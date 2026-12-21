@@ -221,16 +221,16 @@ variable (hv : Voc M ι)
 include hv
 
 /-- rdfs2 is prp-dom (t5_r3). -/
-theorem arm_rdfs2 (h : Pinned.Rules.T5 M) {s p o c : OOCert.Term}
+theorem arm_rdfs2 (h : T5K M) {s p o c : OOCert.Term}
     (h1 : HoldsT M ι ⟨s, p, o⟩) (h2 : HoldsT M ι ⟨p, OOCert.V.domain, c⟩) :
     HoldsT M ι ⟨s, OOCert.V.type, c⟩ := by
-  simp only [HoldsT, hv.type, hv.domain] at *; exact prpDom_ap (T5K.of_T5 h) h2 h1
+  simp only [HoldsT, hv.type, hv.domain] at *; exact prpDom_ap h h2 h1
 
 /-- rdfs3 is prp-rng (t5_r4). -/
-theorem arm_rdfs3 (h : Pinned.Rules.T5 M) {s p o c : OOCert.Term}
+theorem arm_rdfs3 (h : T5K M) {s p o c : OOCert.Term}
     (h1 : HoldsT M ι ⟨s, p, o⟩) (h2 : HoldsT M ι ⟨p, OOCert.V.range, c⟩) :
     HoldsT M ι ⟨o, OOCert.V.type, c⟩ := by
-  simp only [HoldsT, hv.type, hv.range] at *; exact prpRng_ap (T5K.of_T5 h) h2 h1
+  simp only [HoldsT, hv.type, hv.range] at *; exact prpRng_ap h h2 h1
 
 /-- rdfs5 is scm-spo (t9_r8). -/
 theorem arm_rdfs5 (h : Pinned.Rules.T9 M) {a b c : OOCert.Term}
@@ -240,10 +240,10 @@ theorem arm_rdfs5 (h : Pinned.Rules.T9 M) {a b c : OOCert.Term}
   simp only [HoldsT, hv.subPropertyOf] at *; exact scmSpo_ap h h1 h2
 
 /-- rdfs7 is prp-spo1 (t5_r11). -/
-theorem arm_rdfs7 (h : Pinned.Rules.T5 M) {s p o q : OOCert.Term}
+theorem arm_rdfs7 (h : T5K M) {s p o q : OOCert.Term}
     (h1 : HoldsT M ι ⟨s, p, o⟩) (h2 : HoldsT M ι ⟨p, OOCert.V.subPropertyOf, q⟩) :
     HoldsT M ι ⟨s, q, o⟩ := by
-  simp only [HoldsT, hv.subPropertyOf] at *; exact prpSpo1_ap (T5K.of_T5 h) h2 h1
+  simp only [HoldsT, hv.subPropertyOf] at *; exact prpSpo1_ap h h2 h1
 
 /-- rdfs9 is cax-sco (t7_r2). -/
 theorem arm_rdfs9 (h : Pinned.Rules.T7 M) {x a b : OOCert.Term}
@@ -258,28 +258,28 @@ theorem arm_rdfs11 (h : Pinned.Rules.T9 M) {a b c : OOCert.Term}
   simp only [HoldsT, hv.subClassOf] at *; exact scmSco_ap h h1 h2
 
 /-- prp-trp is prp-trp (t5_r10). -/
-theorem arm_prpTrp (h : Pinned.Rules.T5 M) {p x y z : OOCert.Term}
+theorem arm_prpTrp (h : T5K M) {p x y z : OOCert.Term}
     (h1 : HoldsT M ι ⟨p, OOCert.V.type, OOCert.V.transitiveProperty⟩)
     (h2 : HoldsT M ι ⟨x, p, y⟩) (h3 : HoldsT M ι ⟨y, p, z⟩) : HoldsT M ι ⟨x, p, z⟩ := by
-  simp only [HoldsT, hv.type, hv.transitiveProperty] at *; exact prpTrp_ap (T5K.of_T5 h) h1 h2 h3
+  simp only [HoldsT, hv.type, hv.transitiveProperty] at *; exact prpTrp_ap h h1 h2 h3
 
 /-- prp-symp is prp-symp (t5_r8). -/
-theorem arm_prpSymp (h : Pinned.Rules.T5 M) {p x y : OOCert.Term}
+theorem arm_prpSymp (h : T5K M) {p x y : OOCert.Term}
     (h1 : HoldsT M ι ⟨p, OOCert.V.type, OOCert.V.symmetricProperty⟩)
     (h2 : HoldsT M ι ⟨x, p, y⟩) : HoldsT M ι ⟨y, p, x⟩ := by
-  simp only [HoldsT, hv.type, hv.symmetricProperty] at *; exact prpSymp_ap (T5K.of_T5 h) h1 h2
+  simp only [HoldsT, hv.type, hv.symmetricProperty] at *; exact prpSymp_ap h h1 h2
 
 /-- prp-inv1 is prp-inv1 (t5_r17). -/
-theorem arm_prpInv1 (h : Pinned.Rules.T5 M) {p q x y : OOCert.Term}
+theorem arm_prpInv1 (h : T5K M) {p q x y : OOCert.Term}
     (h1 : HoldsT M ι ⟨p, OOCert.V.inverseOf, q⟩) (h2 : HoldsT M ι ⟨x, p, y⟩) :
     HoldsT M ι ⟨y, q, x⟩ := by
-  simp only [HoldsT, hv.inverseOf] at *; exact prpInv1_ap (T5K.of_T5 h) h1 h2
+  simp only [HoldsT, hv.inverseOf] at *; exact prpInv1_ap h h1 h2
 
 /-- prp-inv2 is prp-inv2 (t5_r18). -/
-theorem arm_prpInv2 (h : Pinned.Rules.T5 M) {p q x y : OOCert.Term}
+theorem arm_prpInv2 (h : T5K M) {p q x y : OOCert.Term}
     (h1 : HoldsT M ι ⟨p, OOCert.V.inverseOf, q⟩) (h2 : HoldsT M ι ⟨x, q, y⟩) :
     HoldsT M ι ⟨y, p, x⟩ := by
-  simp only [HoldsT, hv.inverseOf] at *; exact prpInv2_ap (T5K.of_T5 h) h1 h2
+  simp only [HoldsT, hv.inverseOf] at *; exact prpInv2_ap h h1 h2
 
 /-- eq-sym is eq-sym (t4_r3). -/
 theorem arm_eqSym (h : Pinned.Rules.T4 M) {a b : OOCert.Term}

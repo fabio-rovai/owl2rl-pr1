@@ -1,0 +1,7 @@
+_:e1edb05e75b0af65154be2794bd90616	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://example.org/A>
+<http://example.org/a>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://example.org/A>
+<http://example.org/A>	<http://www.w3.org/2000/01/rdf-schema#subClassOf>	<http://example.org/B>
+<http://example.org/a>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/2002/07/owl#NamedIndividual>
+<http://example.org/B>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/2002/07/owl#Class>
+<http://example.org/A>	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/2002/07/owl#Class>
+_:d7bb33dc130356e3560fd1d65c31634a	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>	<http://www.w3.org/2002/07/owl#Ontology>

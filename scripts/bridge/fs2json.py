@@ -35,7 +35,7 @@ TOKEN = re.compile(r'''
   | (?P<lang>@[A-Za-z]+(?:-[A-Za-z0-9]+)*)
   | (?P<node>_:[A-Za-z0-9_\-.]+)
   | (?P<num>[0-9]+(?![A-Za-z_:]))
-  | (?P<pname>[A-Za-z_][A-Za-z0-9_\-.]*:[^\s()"]*|:[^\s()"]*)
+  | (?P<pname>[A-Za-z_][A-Za-z0-9_\-.]*:[^\s()"=<>]*|:[^\s()"=<>]*)
   | (?P<kw>[A-Za-z][A-Za-z0-9]*)
 ''', re.X)
 

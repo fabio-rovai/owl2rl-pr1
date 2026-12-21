@@ -1,0 +1,8 @@
+Prefix(:=<http://example.org/>)
+Ontology(
+Declaration(Class(:A))
+Declaration(Class(:B))
+SubClassOf(:A :B)
+ClassAssertion(:A :a)
+ClassAssertion(:A _:x)
+)
